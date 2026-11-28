@@ -11,10 +11,20 @@
     }
   },
   "rewrites": [
-    { "source": "/(.*)", "destination": "/api/index.php" }
+    {
+      "source": "/",
+      "destination": "/api/index.php"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/api/index.php"
+    }
   ],
   "crons": [
-    { "path": "/cron/import-news", "schedule": "0 23 * * *" }
+    {
+      "path": "/cron/import-news",
+      "schedule": "0 23 * * *"
+    }
   ],
   "env": {
     "APP_ENV": "production",
