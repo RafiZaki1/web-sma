@@ -25,7 +25,6 @@ Kami percaya setiap murid memiliki potensi unik. Melalui pendampingan akademik y
         'active_students' => ['Jumlah siswa aktif', '1.080+', 'text'],
         'certified_teachers' => ['Guru tersertifikasi', '100%', 'text'],
         'ptn_accepted' => ['Siswa lolos PTN (tahun terakhir)', '88', 'text'],
-        'extracurricular_count' => ['Jumlah ekstrakurikuler', '18', 'text'],
         'accreditation' => ['Akreditasi', 'A (Unggul)', 'text'],
         'npsn' => ['NPSN', '20534176', 'text'],
         'founded_year' => ['Tahun berdiri', '1960', 'text'],

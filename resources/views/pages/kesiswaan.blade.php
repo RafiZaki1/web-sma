@@ -30,32 +30,51 @@
     </div>
 </section>
 
-<section style="background:var(--sky)">
+<section id="ekskul" style="background:var(--sky)">
     <div class="wrap">
-        <div class="head">
+        <div class="head" data-reveal>
             <div>
-                <h2>18 Wadah Ekstrakurikuler Aktif</h2>
-                <p class="lead">Setiap siswa didorong memilih ekstrakurikuler sesuai passion akademik maupun non-akademik.</p>
+                <h2>{{ $extracurriculars->count() }} Ekstrakurikuler Aktif</h2>
+                <p class="lead">Wadah olahraga, keagamaan, seni, media, dan ilmiah yang bisa dipilih setiap siswa Smansa.</p>
             </div>
         </div>
 
-        <div class="grid-3">
+        @php($icons = [
+            'ball' => '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+            'book' => '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 1 2-2h13M9 7h6M9 11h4"/>',
+            'music' => '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+            'dance' => '<circle cx="12" cy="4" r="2"/><path d="M12 6v6l-4 4M12 12l4 4M8 9l4-2 4 2M9 21l3-5 3 5"/>',
+            'pen' => '<path d="M4 20h16M14.5 4.5l5 5L9 20H4v-5L14.5 4.5Z"/>',
+            'camera' => '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="m8 7 1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.5"/>',
+            'flask' => '<path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/>',
+            'chat' => '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 12h7M8.5 9h4"/>',
+        ])
+
+        <div class="ekskul-grid">
             @foreach($extracurriculars as $ekskul)
-            <div class="surface-card" style="background:#fff;display:grid;gap:10px;align-content:space-between">
-                <div>
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-                        <span class="src">{{ $ekskul->category }}</span>
-                        <span style="font-size:12px;color:var(--muted)">{{ $ekskul->schedule }}</span>
-                    </div>
-                    <h3 style="margin-top:12px">{{ $ekskul->name }}</h3>
-                    <p style="font-size:14px;color:var(--muted);margin-top:6px">{{ $ekskul->description }}</p>
+            <article class="ekskul-card" data-reveal style="--d: {{ ($loop->index % 3) * 80 }}ms">
+                <div class="ekskul-media {{ $ekskul->image_url ? '' : 'is-cover' }}">
+                    @if($ekskul->image_url)
+                        <img src="{{ $ekskul->image_url }}" alt="Dokumentasi ekstrakurikuler {{ $ekskul->name }} SMAN 1 Kota Mojokerto" loading="lazy">
+                    @else
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $icons[$ekskul->icon] !!}</svg>
+                    @endif
+                    <span class="ekskul-cat">{{ $ekskul->category }}</span>
                 </div>
-                @if($ekskul->achievement_highlight)
-                <div style="margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--sun-soft);color:#5E4800;font-size:12px;font-weight:600">
-                    🏆 {{ $ekskul->achievement_highlight }}
+                <div class="ekskul-body">
+                    <h3>{{ $ekskul->name }}</h3>
+                    <p>{{ $ekskul->description }}</p>
+                    @if($ekskul->schedule || $ekskul->coach)
+                    <p class="ekskul-meta">{{ collect([$ekskul->schedule, $ekskul->coach])->filter()->join(' · ') }}</p>
+                    @endif
+                    @if($ekskul->achievement_highlight)
+                    <p class="ekskul-award">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>
+                        {{ $ekskul->achievement_highlight }}
+                    </p>
+                    @endif
                 </div>
-                @endif
-            </div>
+            </article>
             @endforeach
         </div>
     </div>

@@ -10,7 +10,8 @@
     <meta property="og:description" content="@yield('meta_description', 'Informasi SPMB, berita, prestasi, dan agenda SMAN 1 Kota Mojokerto.')">
     <meta property="og:image" content="https://sman1mojokerto.sch.id/wp-content/uploads/2026/05/2.-Kepala-sekolah-dan-Wakil-Kepala-Sekolah-scaled.jpg">
     <meta property="og:type" content="website">
-    <link rel="icon" href="https://sman1mojokerto.sch.id/wp-content/uploads/2025/05/cropped-images.jpeg">
+    <link rel="icon" href="/images/logo-smansa.svg" type="image/svg+xml">
+    <script>document.documentElement.classList.add('js')</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -50,7 +51,7 @@
 <header>
     <div class="wrap nav">
         <a href="{{ route('home') }}" class="brand">
-            <img src="https://sman1mojokerto.sch.id/wp-content/uploads/2025/05/cropped-images.jpeg" alt="Logo SMAN 1 Kota Mojokerto" width="44" height="44">
+            <img src="/images/logo-smansa.svg" alt="Logo SMAN 1 Kota Mojokerto" width="52" height="47">
             <div>
                 <strong>SMAN 1 Kota Mojokerto</strong>
                 <span>Sekolah Adiwiyata Nasional</span>

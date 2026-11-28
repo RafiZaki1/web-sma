@@ -48,25 +48,45 @@
     </div>
 </nav>
 
-<!-- Key Figures -->
-<div class="figures">
+<!-- Key Figures: angka naik saat terlihat (pola StatCounter JHIC) -->
+@php($figures = [
+    ['label' => 'Siswa aktif', 'value' => $stats['active_students'], 'icon' => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>'],
+    ['label' => 'Guru bersertifikat pendidik', 'value' => $stats['certified_teachers'], 'icon' => '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h6M7 12h4"/>'],
+    ['label' => 'Lolos PTN 2025', 'value' => $stats['ptn_accepted'], 'icon' => '<path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>'],
+    ['label' => 'Ekstrakurikuler', 'value' => $stats['extracurricular_count'], 'icon' => '<circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/>'],
+    ['label' => 'Tahun berdiri', 'value' => $stats['founded_year'], 'plain' => true, 'icon' => '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>'],
+])
+<section class="figures" aria-labelledby="figures-title">
     <div class="wrap">
-        <div>
-            <h2>Sekolah yang tumbuh dari tahun ke tahun</h2>
+        <div class="figures-head" data-reveal>
+            <span class="eyebrow">Smansa dalam angka</span>
+            <h2 id="figures-title">Sekolah yang tumbuh dari tahun ke tahun</h2>
         </div>
-        <dl>
-            <div><dt>Siswa aktif</dt><dd>{{ $stats['active_students'] }}</dd></div>
-            <div><dt>Guru bersertifikat</dt><dd>{{ $stats['certified_teachers'] }}</dd></div>
-            <div><dt>Lolos PTN 2025</dt><dd>{{ $stats['ptn_accepted'] }}</dd></div>
-            <div><dt>Ekstrakurikuler</dt><dd>{{ $stats['extracurricular_count'] }}</dd></div>
-        </dl>
+        <ul class="stat-row">
+            @foreach($figures as $fig)
+            @php(preg_match('/^(\D*?)([\d.,]+)(.*)$/u', trim($fig['value']), $m))
+            <li data-reveal style="--d: {{ $loop->index * 90 }}ms">
+                <p class="stat-num">
+                    @if($m)
+                    {{ $m[1] }}<span data-count="{{ (int) str_replace(['.', ','], '', $m[2]) }}" @if(!empty($fig['plain'])) data-plain @endif>{{ $m[2] }}</span>@if($m[3] !== '')<span class="stat-suffix">{{ $m[3] }}</span>@endif
+                    @else
+                    {{ $fig['value'] }}
+                    @endif
+                </p>
+                <p class="stat-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $fig['icon'] !!}</svg>
+                    {{ $fig['label'] }}
+                </p>
+            </li>
+            @endforeach
+        </ul>
     </div>
-</div>
+</section>
 
 <!-- Featured News Highlight + Side News -->
 <section id="berita">
     <div class="wrap">
-        <div class="head">
+        <div class="head" data-reveal>
             <div>
                 <h2>Kabar dari Smansa</h2>
                 <p class="lead">Kabar dari humas sekolah dan liputan media tentang SMAN 1 Kota Mojokerto, diperbarui otomatis.</p>
@@ -76,7 +96,7 @@
 
         @if($featuredNews)
         <div class="news">
-            <a href="{{ route('berita.show', $featuredNews->slug) }}" class="card big">
+            <a href="{{ route('berita.show', $featuredNews->slug) }}" class="card big" data-reveal>
                 <div class="ph">
                     <img src="{{ $featuredNews->image_url }}" alt="{{ $featuredNews->title }}" loading="lazy">
                 </div>
@@ -102,7 +122,7 @@
 
             <div class="news-side">
                 @foreach($sideNews as $item)
-                <a href="{{ route('berita.show', $item->slug) }}" class="card">
+                <a href="{{ route('berita.show', $item->slug) }}" class="card" data-reveal style="--d: {{ ($loop->index + 1) * 100 }}ms">
                     <div class="ph">
                         <img src="{{ $item->image_url }}" alt="{{ $item->title }}" loading="lazy">
                     </div>
@@ -133,10 +153,10 @@
 <!-- Sambutan Kepala Sekolah -->
 <section class="welcome welcome-principal">
     <div class="wrap">
-        <figure>
+        <figure data-reveal>
             <img src="{{ $stats['principal_photo'] }}" alt="Foto {{ $stats['principal_name'] }}, {{ $stats['principal_role'] }}" loading="lazy">
         </figure>
-        <div>
+        <div data-reveal style="--d: 120ms">
             <span class="pill-leaf">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14Z"/><path d="M5 19 13 11"/></svg>
                 Sekolah Adiwiyata Nasional
@@ -152,24 +172,24 @@
 <section id="prestasi">
     <div class="wrap two">
         <div>
-            <div class="head">
+            <div class="head" data-reveal>
                 <h2>Prestasi terbaru</h2>
                 <a href="{{ route('kesiswaan') }}" class="more-link">Semua prestasi &rarr;</a>
             </div>
             <!-- Vue 3 Interactive Achievement Filter Island -->
             <div
-                id="vue-achievement-board"
+                id="vue-achievement-board" data-reveal
                 data-prop-initial-achievements='@json($achievements)'
                 data-prop-limit="5"
             ></div>
         </div>
 
         <div id="agenda">
-            <div class="head">
+            <div class="head" data-reveal>
                 <h2>Agenda</h2>
                 <a href="{{ route('akademik') }}#kalender" class="more-link">Kalender &rarr;</a>
             </div>
-            <ul class="list agenda">
+            <ul class="list agenda" data-reveal style="--d: 120ms">
                 @foreach($agendas->take(4) as $agenda)
                 <li>
                     <div class="day">
@@ -190,7 +210,7 @@
 <!-- Galeri Kegiatan (Vue 3 Filterable Lightbox Component) -->
 <section style="padding-top:0">
     <div class="wrap">
-        <div class="head">
+        <div class="head" data-reveal>
             <div>
                 <h2>Galeri kegiatan</h2>
                 <p class="lead">Klik foto untuk memperbesar dan melihat cerita di balik setiap kegiatan Smansa.</p>
@@ -199,7 +219,7 @@
         </div>
 
         <div
-            id="vue-gallery-lightbox"
+            id="vue-gallery-lightbox" data-reveal
             data-prop-initial-galleries='@json($galleries)'
         ></div>
     </div>
@@ -208,7 +228,7 @@
 <!-- SPMB CTA Band -->
 <section class="spmb" id="spmb">
     <div class="wrap">
-        <div>
+        <div data-reveal>
             <h2>Mau jadi bagian dari Smansa?</h2>
             <p>Semua informasi SPMB ada di satu tempat: jalur, kuota, simulasi rekomendasi jalur, dan persyaratan. Ada pertanyaan? Tim kami siap membantu lewat WhatsApp.</p>
             <div class="spmb-actions">
@@ -216,7 +236,7 @@
                 <a href="https://wa.me/{{ $stats['whatsapp_number'] }}" target="_blank" rel="noopener" class="btn btn-wa">Tanya via WhatsApp</a>
             </div>
         </div>
-        <ol class="steps">
+        <ol class="steps" data-reveal style="--d: 150ms">
             <li>Pilih jalur: domisili, afirmasi, prestasi, atau mutasi</li>
             <li>Siapkan dokumen dan daftar di spmbjatim.net</li>
             <li>Pantau pengumuman dan lakukan daftar ulang</li>

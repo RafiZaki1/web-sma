@@ -20,7 +20,7 @@ class SchoolPortalController extends Controller
 {
     private function schoolStats(): array
     {
-        return Setting::values();
+        return array_merge(Setting::values(), ['extracurricular_count' => (string) Extracurricular::count()]);
     }
 
     public function home(): View
@@ -69,7 +69,7 @@ class SchoolPortalController extends Controller
         return view('pages.kesiswaan', [
             'stats' => $this->schoolStats(),
             'achievements' => Achievement::orderBy('rank')->orderByDesc('year')->get(),
-            'extracurriculars' => Extracurricular::all(),
+            'extracurriculars' => Extracurricular::orderBy('sort_order')->orderBy('name')->get(),
         ]);
     }
 

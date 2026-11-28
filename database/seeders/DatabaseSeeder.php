@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Models\Achievement;
 use App\Models\Agenda;
-use App\Models\Extracurricular;
 use App\Models\Gallery;
 use App\Models\News;
 use App\Models\SpmbTrack;
@@ -242,21 +241,8 @@ class DatabaseSeeder extends Seeder
             Gallery::create($gal);
         }
 
-        // 5. Seed Extracurriculars
-        $ekskuls = [
-            ['name' => 'Basket Smansa (Smansa Basketball)', 'category' => 'Olahraga', 'schedule' => 'Selasa & Jumat, 15.30 WIB', 'coach' => 'Coach Hendra', 'description' => 'Pembinaan atlet bola basket putra dan putri untuk kompetisi DBL dan turnamen regional.', 'achievement_highlight' => 'Runner-up Ramadhan League Piala Radar Mojokerto'],
-            ['name' => 'Korfball Smansa', 'category' => 'Olahraga', 'schedule' => 'Rabu & Sabtu, 15.00 WIB', 'coach' => 'Pembina Olahraga Prestasi', 'description' => 'Cabang olahraga bola keranjang campuran yang rutin menyumbang atlet tingkat Provinsi Jawa Timur.', 'achievement_highlight' => 'Juara 2 Kejurprov Korfball Jawa Timur'],
-            ['name' => 'Sinematografi & Jurnalistik (Smansa Media)', 'category' => 'Seni & Media', 'schedule' => 'Kamis, 15.30 WIB', 'coach' => 'Tim Humas & Bahasa', 'description' => 'Wadah produksi film pendek, fotografi, majalah sekolah, dan liputan konten media sosial.', 'achievement_highlight' => 'Juara 1 Film Pendek Festival Pemuda Kota Mojokerto'],
-            ['name' => 'Kader Adiwiyata & Green Club', 'category' => 'Sains & Lingkungan', 'schedule' => 'Jumat, 14.30 WIB', 'coach' => 'Pokja Adiwiyata', 'description' => 'Penggerak utama konservasi energi, hidroponik, kompos mandiri, dan inovasi daur ulang sekolah.', 'achievement_highlight' => 'Penghargaan Sekolah Adiwiyata Nasional'],
-            ['name' => 'KIR & Klub Olimpiade Sains (OSN)', 'category' => 'Sains & Lingkungan', 'schedule' => 'Senin & Rabu, 15.15 WIB', 'coach' => 'Tim Pembina Olimpiade', 'description' => 'Pembinaan riset karya ilmiah remaja dan persiapan intensif 9 bidang Olimpiade Sains Nasional.', 'achievement_highlight' => 'Medali Emas Kompetisi Esai Ilmiah Nasional'],
-            ['name' => 'Paskibra Satria Smansa', 'category' => 'Kepemimpinan', 'schedule' => 'Selasa & Kamis, 15.30 WIB', 'coach' => 'Pembina Kesiswaan', 'description' => 'Pelatihan baris-berbaris, tata upacara bendera, dan pembentukan disiplin kepemimpinan.', 'achievement_highlight' => 'Anggota Paskibraka Kota & Provinsi Jawa Timur'],
-            ['name' => 'Palang Merah Remaja (PMR Wira)', 'category' => 'Kepemimpinan', 'schedule' => 'Rabu, 15.30 WIB', 'coach' => 'UKS & PMI Kota Mojokerto', 'description' => 'Pelatihan pertolongan pertama, kesehatan remaja, dan aksi donor darah sukarela.', 'achievement_highlight' => 'Juara Umum Jumbara PMR Kota Mojokerto'],
-            ['name' => 'Sanggar Tari & Karawitan', 'category' => 'Seni & Media', 'schedule' => 'Jumat, 15.00 WIB', 'coach' => 'Guru Seni Budaya', 'description' => 'Pelestarian seni tari tradisional Majapahitan, tari kreasi baru, dan musik gamelan.', 'achievement_highlight' => 'Juara 1 FLS2N Tari Kreasi Tingkat Kota'],
-        ];
-
-        foreach ($ekskuls as $eks) {
-            Extracurricular::create($eks);
-        }
+        // 5. Seed Extracurriculars (daftar resmi sekolah)
+        $this->call(ExtracurricularSeeder::class);
 
         // 6. Seed SPMB Tracks
         $tracks = [

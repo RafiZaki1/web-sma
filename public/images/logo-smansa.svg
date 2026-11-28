@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" role="img" aria-label="Logo SMA Negeri 1 Kota Mojokerto">
+  <defs>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7C9BD6"/>
+      <stop offset="1" stop-color="#2D57A6"/>
+    </linearGradient>
+    <radialGradient id="globe" cx="0.4" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#A9C2EC"/>
+      <stop offset="0.55" stop-color="#5A80C6"/>
+      <stop offset="1" stop-color="#28509C"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFEE55"/>
+      <stop offset="1" stop-color="#F3BA10"/>
+    </linearGradient>
+    <path id="arc" d="M34 133 Q100 108 166 133"/>
+  </defs>
+
+  <!-- pentagon frame -->
+  <path d="M100 6 L194 56 L179 172 L21 172 L6 56 Z" fill="#fff" stroke="url(#ring)" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- blue globe -->
+  <circle cx="100" cy="76" r="42" fill="url(#globe)"/>
+
+  <!-- gold flames -->
+  <g fill="url(#gold)">
+    <path d="M66 92 C57 82 55 68 60 55 C62 67 67 77 75 84 Z"/>
+    <path d="M64 78 C52 73 47 61 49 50 C54 60 61 66 70 71 Z"/>
+    <path d="M70 102 C59 99 52 90 50 80 C57 88 66 93 76 95 Z"/>
+    <path d="M134 92 C143 82 145 68 140 55 C138 67 133 77 125 84 Z"/>
+    <path d="M136 78 C148 73 153 61 151 50 C146 60 139 66 130 71 Z"/>
+    <path d="M130 102 C141 99 148 90 150 80 C143 88 134 93 124 95 Z"/>
+  </g>
+
+  <!-- twin gate towers -->
+  <g fill="url(#gold)" stroke="#C99A0A" stroke-width="0.7">
+    <path d="M86 56 V36 L89 36 V32 L92 32 V28 L97 28 V56 Z"/>
+    <path d="M114 56 V36 L111 36 V32 L108 32 V28 L103 28 V56 Z"/>
+  </g>
+
+  <!-- sun in red ring -->
+  <circle cx="100" cy="72" r="21" fill="#FFE600" stroke="#E3262B" stroke-width="6"/>
+
+  <!-- base steps -->
+  <g fill="url(#gold)">
+    <rect x="74" y="99" width="22" height="5" rx="1"/>
+    <rect x="104" y="99" width="22" height="5" rx="1"/>
+    <rect x="82" y="107" width="36" height="5" rx="1"/>
+  </g>
+
+  <!-- wordmark -->
+  <text font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="17" fill="#111" letter-spacing="0.6">
+    <textPath href="#arc" startOffset="50%" text-anchor="middle">SMA NEGERI 1</textPath>
+  </text>
+  <text x="100" y="152" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#222" letter-spacing="0.9">KOTA MOJOKERTO</text>
+</svg>
