@@ -27,7 +27,7 @@ Kami percaya setiap murid memiliki potensi unik. Melalui pendampingan akademik y
         'ptn_accepted' => ['Siswa lolos PTN (tahun terakhir)', '88', 'text'],
         'accreditation' => ['Akreditasi', 'A (Unggul)', 'text'],
         'npsn' => ['NPSN', '20534176', 'text'],
-        'founded_year' => ['Tahun berdiri', '1960', 'text'],
+        'founded_year' => ['Tahun berdiri', '1981', 'text'],
         'address' => ['Alamat', 'Jl. Irian Jaya No. 1, Kranggan, Kec. Kranggan, Kota Mojokerto, Jawa Timur 61321', 'textarea'],
         'office_hours' => ['Jam pelayanan', 'Senin–Jumat, 07.00–15.00 WIB', 'text'],
         'whatsapp_number' => ['Nomor WhatsApp (format 62…)', '6281330243882', 'text'],

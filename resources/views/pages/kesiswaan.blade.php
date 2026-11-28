@@ -47,6 +47,7 @@
             'pen' => '<path d="M4 20h16M14.5 4.5l5 5L9 20H4v-5L14.5 4.5Z"/>',
             'camera' => '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="m8 7 1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.5"/>',
             'flask' => '<path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/>',
+            'tent' => '<path d="M12 3 2 21h20L12 3Z"/><path d="m12 13-4 8h8l-4-8Z"/>',
             'chat' => '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 12h7M8.5 9h4"/>',
         ])
 

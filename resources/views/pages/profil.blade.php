@@ -1,28 +1,198 @@
 @extends('layouts.app')
 
-@section('title', 'Profil & Sejarah — SMAN 1 Kota Mojokerto')
+@section('title', 'Mengenal Smansa: Profil & Sejarah — SMAN 1 Kota Mojokerto')
+@section('meta_description', 'Kenali SMAN 1 Kota Mojokerto: sejarah sejak 1981, arti lambang, visi misi, prestasi, dan alasan memilih Smansa.')
 
 @section('content')
-<div class="page-hero">
+@php
+    $wiki = 'https://id.wikipedia.org/wiki/SMA_Negeri_1_Mojokerto';
+    $bab2 = 'https://sman1mojokerto.sch.id/wp-content/uploads/2025/05/BAB-II.pdf';
+    $radarSnbp = 'https://radarmojokerto.jawapos.com/nasional/2304270002/sman-1-kota-mojokerto-sekolah-dengan-siswa-lolos-snbp-terbanyak';
+    $home = 'https://sman1mojokerto.sch.id/';
+
+    $reasons = [
+        ['tag' => 'Tembus PTN', 'title' => 'Lolos PTN di 2025',
+         'text' => '44 siswa lewat SNBP dan 44 siswa lewat SNBT. Pada 2023, Smansa menjadi sekolah dengan siswa lolos SNBP terbanyak se-Kota Mojokerto (49 siswa).',
+         'src' => $radarSnbp, 'icon' => '<path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>'],
+        ['tag' => 'Guru', 'title' => 'Guru bersertifikat pendidik',
+         'text' => 'Seluruh guru Smansa telah memiliki sertifikat pendidik (Serdik), termasuk pengajar Bahasa Jepang dan Bahasa Jawa.',
+         'src' => $home, 'icon' => '<circle cx="12" cy="8" r="5"/><path d="M15.5 12.5 17 22l-5-3-5 3 1.5-9.5"/>'],
+        ['tag' => 'Lingkungan', 'title' => 'Sekolah Adiwiyata Nasional',
+         'text' => 'Peduli lingkungan jadi budaya. Pramuka Smansa meraih Juara 1 Wirausaha Lingkungan Hidup Kwarda Jatim 2025 lewat program daur ulang "EcoPreneur".',
+         'src' => 'https://sman1mojokerto.sch.id/uncategorized/sman-1-mojokerto-raih-juara-lomba-wirausaha-lingkungan-hidup-pramuka-tingkat-jawa-timur/',
+         'icon' => '<path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14Z"/><path d="M5 19 13 11"/>'],
+        ['tag' => 'Olahraga', 'title' => 'Arena prestasi olahraga',
+         'text' => 'Basket di Honda DBL dan KAJARI Cup, voli di Kapolres Cup, Juara 2 Kejurprov Korfball, dan deretan medali Kejurkot Atletik 2025.',
+         'src' => route('kesiswaan').'#ekskul', 'icon' => '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'],
+        ['tag' => 'Kreativitas', 'title' => 'Ruang untuk berkarya',
+         'text' => 'Juara 1 Lomba Film Pendek Festival Pemuda dan Juara 1 Yel-Yel Sumpah Pemuda 2025. Suporter Ultras Smansa juga Juara 1 Best Koreo KAJARI Cup 2025.',
+         'src' => 'https://sman1mojokerto.sch.id/uncategorized/siswa-sman-1-mojokerto-raih-juara-1-lomba-film-pendek-festival-pemuda-kota-mojokerto/',
+         'icon' => '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="m8 7 1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.5"/>'],
+        ['tag' => 'Lokasi', 'title' => 'Di jantung Kota Mojokerto',
+         'text' => 'Berada di tengah kota, mudah dijangkau angkutan umum, dan bersebelahan dengan TK, SD, SMP, SMK, hingga perguruan tinggi seperti satu kawasan pendidikan.',
+         'src' => $bab2, 'icon' => '<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/>'],
+    ];
+
+    $timeline = [
+        ['year' => '1960', 'title' => 'Akar sejarah', 'text' => 'SMA Negeri Mojokerto, satu-satunya SMA negeri di Kabupaten dan Kotamadya Mojokerto saat itu, belajar di Gedung Bhinneka Tunggal Ika di timur alun-alun. Kompleks sekolah inilah yang kelak menjadi rumah Smansa.', 'src' => $wiki],
+        ['year' => '1981', 'title' => 'Lahir sebagai SMA 2 Filial', 'text' => 'Dibuka pemerintah di kompleks SMA Negeri Mojokerto, Jl. Irian Jaya No. 1, dengan 4 ruang kelas.', 'src' => $bab2],
+        ['year' => '1982', 'title' => 'Gedung baru', 'text' => 'Januari 1982 sekolah menempati gedung baru dengan 6 ruang kelas.', 'src' => $bab2],
+        ['year' => '1983', 'title' => 'SMA Negeri 2 Mojokerto', 'text' => 'September 1983 status "filial" dilepas karena sekolah sudah memiliki kepala sekolah sendiri.', 'src' => $bab2],
+        ['year' => '1997', 'title' => 'SMU Negeri 2 Kota Mojokerto', 'text' => 'Perubahan nama sesuai SK Mendikbud No. 035/O/1997 tanggal 7 Maret 1997.', 'src' => $bab2],
+        ['year' => '2004', 'title' => 'SMA Negeri 1 Kota Mojokerto', 'text' => 'Nama yang dipakai hingga kini, sesuai SK Wali Kota Mojokerto No. 188.45/7/417.104/2004 tanggal 12 Januari 2004.', 'src' => $bab2],
+        ['year' => 'Kini', 'title' => 'Smansa Pasti Bisa', 'text' => 'Sekolah Adiwiyata Nasional dengan seluruh guru bersertifikat pendidik, dan 88 siswa lolos PTN pada 2025.', 'src' => $home],
+    ];
+
+    $emblem = [
+        ['part' => 'Segi lima biru', 'meaning' => 'Ketaatan kepada Pancasila, dasar negara Indonesia.'],
+        ['part' => 'Lingkaran biru', 'meaning' => 'Satu keutuhan dalam kedamaian.'],
+        ['part' => 'Matahari kuning', 'meaning' => 'Setia memberi pencerahan kepada sesama dengan semangat berani dan patriotik.'],
+        ['part' => 'Sayap kuning', 'meaning' => 'Optimisme untuk berkembang maju menggapai cita-cita.'],
+        ['part' => 'Pilar kuning', 'meaning' => 'Wahana untuk memasuki gerbang kesuksesan.'],
+        ['part' => 'Buku', 'meaning' => 'Sumber ilmu bagi siswa.'],
+    ];
+
+    $misi = [
+        'Menciptakan suasana kondusif untuk pembelajaran yang menghasilkan peserta didik cerdas, terampil, sehat jasmani dan rohani, kreatif, inovatif, produktif, dan berdaya saing.',
+        'Menumbuhkan kesadaran warga sekolah akan manfaat positif teknologi dalam aktivitas di sekolah maupun di masyarakat.',
+        'Meningkatkan kompetensi peserta didik dalam ilmu pengetahuan yang berwawasan regional, nasional, dan global.',
+        'Mengembangkan kompetensi peserta didik dalam ilmu pengetahuan dan teknologi yang peduli serta berbudaya lingkungan.',
+        'Mengembangkan bakat, potensi, dan kemampuan peserta didik melalui kegiatan intrakurikuler, ekstrakurikuler, dan pengembangan diri sebagai bekal hidup mandiri.',
+        'Mencetak generasi yang terbuka pada pembaruan namun tetap memegang teguh nilai luhur jati diri bangsa.',
+        'Mencetak generasi yang melestarikan nilai luhur, kultur, dan budaya daerah setempat.',
+        'Meningkatkan kesadaran dan kepedulian warga sekolah dalam melestarikan lingkungan yang sehat, di sekolah maupun di masyarakat.',
+        'Mengembangkan pembelajaran berbasis iman dan takwa serta menjunjung nilai luhur budaya masyarakat setempat.',
+        'Mengamalkan nilai keagamaan dalam kehidupan sehari-hari di sekolah, keluarga, dan masyarakat.',
+    ];
+
+    $principals = [
+        ['Soejito, BA', 'Masa SMA Filial'],
+        ['Soekamto', '1981–1983'],
+        ['Setijono, BA', '1985–1986'],
+        ['Kastoeri, BA', '1986–1992'],
+        ['Drs. Boediharso', '1992–1994'],
+        ['Rr. Soewarno, BA', '1994–1996'],
+        ['Drs. Arifin Subkhi, M.Si', '1996–2002'],
+        ['Drs. Hj. Choirun Nisa', '2002–2006'],
+        ['Drs. Agus Effendy, M.Si', '2006–2007'],
+        ['Drs. Hj. Moch. Dahlan, MMP', '2007–2011'],
+        ['Suhariyono, S.Pd', 'Mulai 2011'],
+        ['Raden Imam Wahjudi, S.Pd., M.M.', 'Menjabat 2023'],
+        [$stats['principal_name'], 'Sekarang'],
+    ];
+
+    $slogans = ['Smansa Pasti Bisa', 'Selalu Gembira, Tidak Mengeluh', 'Smansa Berbenah', 'Smansa Ramah', 'My Smansa Go To The Top'];
+@endphp
+
+<div class="page-hero profile-hero">
     <div class="wrap">
         <div class="breadcrumb">
             <a href="{{ route('home') }}">Beranda</a> &rsaquo; <span>Profil Sekolah</span>
         </div>
-        <h1>Mengenal SMAN 1 Kota Mojokerto</h1>
-        <p>Berdiri sejak {{ $stats['founded_year'] }}, menjadi rumah tumbuh ribuan alumni yang berkiprah di tingkat nasional maupun global dengan semangat "Smansa Pasti Bisa".</p>
+        <h1>Mengenal Smansa</h1>
+        <p>Lebih dari empat dekade di jantung Kota Mojokerto, SMAN 1 Kota Mojokerto tumbuh dari 4 ruang kelas menjadi sekolah Adiwiyata Nasional yang mengantar puluhan siswanya ke PTN setiap tahun.</p>
+        <nav class="profile-jump" aria-label="Isi halaman profil">
+            <a href="#kenapa">Kenapa Smansa</a>
+            <a href="#sejarah">Sejarah</a>
+            <a href="#lambang">Arti lambang</a>
+            <a href="#visi-misi">Visi &amp; misi</a>
+            <a href="#pimpinan">Kepala sekolah</a>
+        </nav>
     </div>
 </div>
 
-<section id="pimpinan">
+<div class="slogan-band" aria-label="Semboyan sekolah">
+    <div class="slogan-track">
+        @foreach([false, true] as $copy)
+        <ul @if($copy) aria-hidden="true" @endif>
+            @foreach($slogans as $slogan)<li>{{ $slogan }}</li>@endforeach
+        </ul>
+        @endforeach
+    </div>
+</div>
+
+<section id="kenapa">
+    <div class="wrap">
+        <div class="head" data-reveal>
+            <div>
+                <span class="eyebrow">Untuk calon siswa</span>
+                <h2>Enam alasan memilih Smansa</h2>
+                <p class="lead">Bukan janji brosur: setiap poin di bawah punya bukti, dan sumbernya bisa kamu buka sendiri.</p>
+            </div>
+        </div>
+        <div class="why-grid">
+            @foreach($reasons as $r)
+            <article class="why-card" data-reveal style="--d: {{ ($loop->index % 3) * 90 }}ms">
+                <div class="why-top">
+                    <span class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $r['icon'] !!}</svg></span>
+                    <span class="why-tag">{{ $r['tag'] }}</span>
+                </div>
+                <h3>{{ $r['title'] }}</h3>
+                <p>{{ $r['text'] }}</p>
+                <a href="{{ $r['src'] }}" class="why-src" @if(str_starts_with($r['src'], 'http')) target="_blank" rel="noopener" @endif>Lihat buktinya &rarr;</a>
+            </article>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+<section id="sejarah" style="background:var(--sky)">
+    <div class="wrap">
+        <div class="head" data-reveal>
+            <div>
+                <span class="eyebrow">Jejak perjalanan</span>
+                <h2>Dari 4 ruang kelas di Jl. Irian Jaya</h2>
+                <p class="lead">Empat nama, satu alamat yang sama sejak 1981.</p>
+            </div>
+        </div>
+        <ol class="timeline">
+            @foreach($timeline as $t)
+            <li data-reveal style="--d: {{ min($loop->index, 3) * 70 }}ms">
+                <span class="timeline-year">{{ $t['year'] }}</span>
+                <div class="timeline-body">
+                    <h3>{{ $t['title'] }}</h3>
+                    <p>{{ $t['text'] }} <a href="{{ $t['src'] }}" target="_blank" rel="noopener" class="cite">sumber</a></p>
+                </div>
+            </li>
+            @endforeach
+        </ol>
+    </div>
+</section>
+
+<section id="lambang">
+    <div class="wrap emblem">
+        <figure class="emblem-logo" data-reveal>
+            <img src="/images/logo-smansa.png" alt="Lambang SMA Negeri 1 Kota Mojokerto" width="240" height="210" loading="lazy">
+        </figure>
+        <div>
+            <div data-reveal>
+                <span class="eyebrow">Makna di balik lambang</span>
+                <h2>Setiap warna punya pesan</h2>
+                <p class="lead">Berlandaskan Pancasila, siswa Smansa dibina untuk bercita-cita tinggi, maju, dan memberi pencerahan bagi bangsa dengan semangat yang berapi namun tetap damai.</p>
+            </div>
+            <ol class="emblem-list">
+                @foreach($emblem as $e)
+                <li data-reveal style="--d: {{ $loop->index * 70 }}ms">
+                    <b>{{ $e['part'] }}</b>
+                    <span>{{ $e['meaning'] }}</span>
+                </li>
+                @endforeach
+            </ol>
+            <p class="source-note">Sumber: <a href="{{ $bab2 }}" target="_blank" rel="noopener">dokumen profil SMAN 1 Kota Mojokerto</a></p>
+        </div>
+    </div>
+</section>
+
+<section id="pimpinan" style="background:var(--sky)">
     <div class="wrap">
         <div class="welcome welcome-principal" style="background:transparent;padding:0">
             <div class="wrap" style="padding:0">
-                <figure>
-                    <img src="{{ $stats['principal_photo'] }}" alt="Foto {{ $stats['principal_name'] }}, {{ $stats['principal_role'] }}">
+                <figure data-reveal>
+                    <img src="{{ $stats['principal_photo'] }}" alt="Foto {{ $stats['principal_name'] }}, {{ $stats['principal_role'] }}" loading="lazy">
                 </figure>
-                <div>
+                <div data-reveal style="--d: 120ms">
                     <span class="pill-leaf">Sambutan Kepala Sekolah</span>
-                    <h2 style="margin-top:12px">Pendidikan Bermutu yang Berakar pada Karakter &amp; Lingkungan</h2>
+                    <h2 style="margin-top:12px">Pendidikan bermutu yang berakar pada karakter &amp; lingkungan</h2>
                     @foreach(preg_split('/\R{2,}/', trim($stats['principal_message'])) as $paragraph)
                         <p style="margin-top:14px;color:var(--muted)">{!! nl2br(e($paragraph)) !!}</p>
                     @endforeach
@@ -31,74 +201,88 @@
                 </div>
             </div>
         </div>
+
+        <div class="principals" data-reveal>
+            <h3>Kepala sekolah dari masa ke masa</h3>
+            <ol>
+                @foreach($principals as [$name, $period])
+                <li class="{{ $loop->last ? 'is-current' : '' }}"><b>{{ $name }}</b><span>{{ $period }}</span></li>
+                @endforeach
+            </ol>
+            <p class="source-note">Sumber: <a href="{{ $bab2 }}" target="_blank" rel="noopener">dokumen profil sekolah</a> (hingga 2011) dan <a href="{{ $radarSnbp }}" target="_blank" rel="noopener">Radar Mojokerto</a> (2023). Periode di antaranya belum terdokumentasi.</p>
+        </div>
+    </div>
+</section>
+
+<section id="visi-misi">
+    <div class="wrap">
+        <div class="vision" data-reveal>
+            <span class="eyebrow">Visi sekolah</span>
+            <blockquote>Meningkatnya kecerdasan, penguasaan IPTEK, keterampilan, budi pekerti luhur, wawasan lingkungan dan global dengan berlandaskan iman dan takwa.</blockquote>
+        </div>
+        <div class="head" data-reveal style="margin-top:48px">
+            <h2>Sepuluh misi Smansa</h2>
+        </div>
+        <ol class="misi-list">
+            @foreach($misi as $m)
+            <li data-reveal style="--d: {{ ($loop->index % 2) * 80 }}ms">{{ $m }}</li>
+            @endforeach
+        </ol>
+        <p class="source-note">Sumber: <a href="https://sman1mojokerto.sch.id/visi-misi/" target="_blank" rel="noopener">sman1mojokerto.sch.id/visi-misi</a></p>
     </div>
 </section>
 
 <section style="background:var(--sky)">
     <div class="wrap">
-        <div class="head">
-            <div>
-                <h2>Visi, Misi &amp; Identitas Sekolah</h2>
-                <p class="lead">Landasan filosofis dalam mendidik generasi unggul di Kota Mojokerto.</p>
-            </div>
+        <div class="head" data-reveal>
+            <h2>Data pokok sekolah</h2>
         </div>
-
-        <div class="grid-3">
-            <div class="surface-card" style="background:#fff">
-                <span class="src">Visi Sekolah</span>
-                <h3 style="margin-top:12px">Unggul dalam Prestasi, Berkarakter Pancasila, dan Berbudaya Lingkungan</h3>
-                <p style="color:var(--muted);margin-top:10px;font-size:15px">
-                    Terwujudnya insan akademis yang beriman, menguasai ilmu pengetahuan dan teknologi, kompetitif di tingkat nasional, serta pelopor pelestarian lingkungan hidup.
-                </p>
-            </div>
-
-            <div class="surface-card" style="background:#fff">
-                <span class="src">Misi Utama</span>
-                <h3 style="margin-top:12px">Transformasi Akademik &amp; Bina Minat Bakat</h3>
-                <ul style="margin-top:10px;padding-left:18px;color:var(--muted);font-size:14px;display:grid;gap:6px">
-                    <li>Melaksanakan pembelajaran berbasis teknologi dan riset ilmiah.</li>
-                    <li>Mengoptimalkan bimbingan masuk PTN (SNBP, SNBT, Kedinasan).</li>
-                    <li>Mengembangkan potensi olahraga, seni, dan kepemimpinan siswa.</li>
+        <div class="grid-2">
+            <div class="surface-card" style="background:#fff" data-reveal>
+                <h3>Identitas resmi</h3>
+                <ul class="list" style="margin-top:14px">
+                    <li style="grid-template-columns:160px 1fr"><span>Nama sekolah</span><b>SMA Negeri 1 Kota Mojokerto</b></li>
+                    <li style="grid-template-columns:160px 1fr"><span>NPSN</span><b>{{ $stats['npsn'] }}</b></li>
+                    <li style="grid-template-columns:160px 1fr"><span>Akreditasi</span><b>{{ $stats['accreditation'] }}</b></li>
+                    <li style="grid-template-columns:160px 1fr"><span>Status</span><b>Negeri</b></li>
+                    <li style="grid-template-columns:160px 1fr"><span>Kurikulum</span><b>Kurikulum Merdeka</b></li>
+                    <li style="grid-template-columns:160px 1fr"><span>Alamat</span><b>{{ $stats['address'] }}</b></li>
+                    <li style="grid-template-columns:160px 1fr"><span>Telepon</span><b>(0321) 322735</b></li>
+                    <li style="grid-template-columns:160px 1fr"><span>Email</span><b><a href="mailto:smanegeri1mojokerto@gmail.com">smanegeri1mojokerto@gmail.com</a></b></li>
                 </ul>
             </div>
-
-            <div class="surface-card" style="background:#fff">
-                <span class="pill-leaf">Adiwiyata Nasional</span>
-                <h3 style="margin-top:12px">Gerakan Sekolah Hijau &amp; Ramah Anak</h3>
-                <p style="color:var(--muted);margin-top:10px;font-size:15px">
-                    Menerapkan konservasi energi, pengelolaan bank sampah terpilah, rumah kompos mandiri, serta hutan sekolah sebagai laboratorium alam biologi dan geografi.
-                </p>
+            <div class="surface-card" style="background:#fff;--d: 120ms" data-reveal>
+                <h3>Lingkungan belajar</h3>
+                <p style="color:var(--muted);margin-top:14px">Smansa terletak di tengah kota, di kawasan perumahan yang berdampingan langsung dengan TK, SD, SMP, SMK, dan perguruan tinggi. Penataan sekolahnya modern, asri, dan penuh cita rasa seni, sehingga sekolah ini terus diminati dari tahun ke tahun.</p>
+                <p style="color:var(--muted);margin-top:12px">Selain kelas reguler Kurikulum Merdeka, siswa bisa memilih {{ $stats['extracurricular_count'] }} ekstrakurikuler, dari basket dan Pramuka sampai KIR dan multimedia.</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
+                    <a href="{{ route('kesiswaan') }}#ekskul" class="btn btn-ink">Lihat ekstrakurikuler</a>
+                    <a href="{{ route('spmb') }}" class="btn btn-sun">Info SPMB</a>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
-<section>
+<section class="spmb">
     <div class="wrap">
-        <div class="head">
-            <h2>Data Pokok Satuan Pendidikan</h2>
+        <div data-reveal>
+            <h2>Siap jadi bagian dari cerita Smansa?</h2>
+            <p>Cek jalur pendaftaran, kuota, dan simulasi rekomendasi jalur SPMB. Masih ragu? Tanyakan langsung ke tim kami lewat WhatsApp.</p>
+            <div class="spmb-actions">
+                <a href="{{ route('spmb') }}" class="btn btn-ink">Buka panduan SPMB</a>
+                <a href="https://wa.me/{{ $stats['whatsapp_number'] }}" target="_blank" rel="noopener" class="btn btn-wa">Tanya via WhatsApp</a>
+            </div>
         </div>
-        <div class="grid-2">
-            <div class="surface-card">
-                <h3>Identitas Resmi</h3>
-                <ul class="list" style="margin-top:14px">
-                    <li style="grid-template-columns:160px 1fr"><span>Nama Sekolah</span><b>SMA Negeri 1 Kota Mojokerto</b></li>
-                    <li style="grid-template-columns:160px 1fr"><span>NPSN</span><b>{{ $stats['npsn'] }}</b></li>
-                    <li style="grid-template-columns:160px 1fr"><span>Peringkat Akreditasi</span><b>{{ $stats['accreditation'] }} — BAN-PDM</b></li>
-                    <li style="grid-template-columns:160px 1fr"><span>Kurikulum</span><b>Kurikulum Merdeka</b></li>
-                    <li style="grid-template-columns:160px 1fr"><span>Alamat</span><b>{{ $stats['address'] }}</b></li>
-                </ul>
-            </div>
-            <div class="surface-card">
-                <h3>Sarana &amp; Fasilitas Unggulan</h3>
-                <ul class="list" style="margin-top:14px">
-                    <li style="grid-template-columns:1fr auto"><b>36 Ruang Kelas Representatif Ber-LCD &amp; Wi-Fi</b><span class="level">Aktif</span></li>
-                    <li style="grid-template-columns:1fr auto"><b>Laboratorium Fisika, Kimia, Biologi &amp; Komputer CBT</b><span class="level">Lengkap</span></li>
-                    <li style="grid-template-columns:1fr auto"><b>Perpustakaan Digital &amp; Ruang Baca Terbuka</b><span class="level">Terintegrasi</span></li>
-                    <li style="grid-template-columns:1fr auto"><b>Masjid Sekolah, Aula Utama &amp; Lapangan Basket/Korfball</b><span class="level">Standar</span></li>
-                    <li style="grid-template-columns:1fr auto"><b>Greenhouse Hidroponik &amp; Rumah Kompos Adiwiyata</b><span class="level">Adiwiyata</span></li>
-                </ul>
-            </div>
+        <div class="sources" data-reveal style="--d: 150ms">
+            <h3>Sumber halaman ini</h3>
+            <ul>
+                <li><a href="{{ $bab2 }}" target="_blank" rel="noopener">Dokumen profil SMAN 1 Kota Mojokerto (BAB II)</a></li>
+                <li><a href="https://sman1mojokerto.sch.id/visi-misi/" target="_blank" rel="noopener">Visi &amp; misi, situs resmi sekolah</a></li>
+                <li><a href="{{ $wiki }}" target="_blank" rel="noopener">Wikipedia: SMA Negeri 1 Mojokerto</a></li>
+                <li><a href="{{ $radarSnbp }}" target="_blank" rel="noopener">Radar Mojokerto, 27 April 2023</a></li>
+                <li><a href="{{ $home }}" target="_blank" rel="noopener">Beranda situs resmi sekolah</a></li>
+            </ul>
         </div>
     </div>
 </section>

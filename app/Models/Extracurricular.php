@@ -34,6 +34,7 @@ class Extracurricular extends Model
             str_contains($n, 'jurnal') => 'pen',
             str_contains($n, 'multimedia') => 'camera',
             str_contains($n, 'kir') => 'flask',
+            str_contains($n, 'pramuka') => 'tent',
             default => 'chat',
         };
     }

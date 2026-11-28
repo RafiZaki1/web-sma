@@ -83,6 +83,25 @@
     </div>
 </section>
 
+<!-- Pengenalan singkat untuk calon siswa -->
+<section class="intro-teaser">
+    <div class="wrap">
+        <div class="intro-card" data-reveal>
+            <div>
+                <span class="eyebrow">Sejak 1981 di Jl. Irian Jaya</span>
+                <h2>Dari 4 ruang kelas menjadi sekolah Adiwiyata Nasional</h2>
+                <p>Kenali sejarah Smansa, makna lambangnya, visi misi, dan enam alasan kenapa ribuan siswa memilih belajar di sini.</p>
+                <a href="{{ route('profil') }}#kenapa" class="btn btn-sun">Kenapa memilih Smansa? &rarr;</a>
+            </div>
+            <ul class="intro-points">
+                <li><b>88 siswa</b><span>lolos PTN 2025 lewat SNBP &amp; SNBT</span></li>
+                <li><b>100% guru</b><span>bersertifikat pendidik</span></li>
+                <li><b>Juara 1 Jatim</b><span>Wirausaha Lingkungan Hidup Pramuka 2025</span></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
 <!-- Featured News Highlight + Side News -->
 <section id="berita">
     <div class="wrap">

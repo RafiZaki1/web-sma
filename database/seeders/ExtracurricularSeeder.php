@@ -6,7 +6,8 @@ use App\Models\Extracurricular;
 use Illuminate\Database\Seeder;
 
 /**
- * Daftar ekstrakurikuler resmi sesuai https://sman1mojokerto.sch.id/extrakulikuler/.
+ * Daftar ekstrakurikuler resmi sesuai https://sman1mojokerto.sch.id/extrakulikuler/,
+ * ditambah Pramuka (Ambalan Hayam Wuruk – Srikandi) yang aktif menurut berita sekolah.
  * Foto hanya dipasang bila ada dokumentasi asli dari sekolah; sisanya diunggah lewat admin.
  * Jadwal & pembina dikosongkan karena belum dipublikasikan sekolah.
  */
@@ -21,6 +22,9 @@ class ExtracurricularSeeder extends Seeder
             ['name' => 'Volly', 'category' => 'Olahraga', 'image_url' => '/images/ekskul/voli.webp',
                 'description' => 'Pembinaan bola voli putra dan putri: teknik dasar, strategi tim, dan persiapan kejuaraan antarpelajar.',
                 'achievement_highlight' => 'Juara 2 putri & Juara 3 putra Kapolres Mojokerto Kota Cup XII 2024'],
+            ['name' => 'Pramuka', 'category' => 'Kepemimpinan', 'image_url' => '/images/ekskul/pramuka.webp',
+                'description' => 'Gugus depan Smansa dengan Ambalan Hayam Wuruk – Srikandi: latihan kepemimpinan, kemandirian, dan aksi peduli lingkungan.',
+                'achievement_highlight' => 'Juara 1 Lomba Wirausaha Lingkungan Hidup Kwarda Jawa Timur 2025'],
             ['name' => 'Futsal', 'category' => 'Olahraga',
                 'description' => 'Latihan futsal untuk membangun kerja sama tim, kebugaran, dan sportivitas siswa.'],
             ['name' => "Baca Tulis Qur'an", 'category' => 'Keagamaan', 'image_url' => '/images/ekskul/btq.webp',
