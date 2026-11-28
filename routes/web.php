@@ -62,7 +62,7 @@ Route::controller(SchoolPortalController::class)->group(function () {
     Route::post('/api/portal/spmb-inquiry', 'apiStoreInquiry')->name('api.spmb.inquiry')->middleware('throttle:5,10');
 });
 
-// Vercel Cron (see vercel.json) or any external scheduler: GET with "Authorization: Bearer <CRON_SECRET>".
+// External scheduler (e.g. hosting panel cron hitting a URL): GET with "Authorization: Bearer <CRON_SECRET>".
 Route::get('/cron/import-news', CronController::class)->middleware('throttle:10,1')->name('cron.import-news');
 // One-time database setup on hosts without a shell (POST, same bearer secret). CSRF-exempt in bootstrap/app.php.
 Route::post('/cron/setup', [CronController::class, 'setup'])->middleware('throttle:3,1')->name('cron.setup');

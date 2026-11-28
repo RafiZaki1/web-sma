@@ -25,4 +25,9 @@ return [
 
     // ...and must not be about a same-named school in Kabupaten Mojokerto or a directory page.
     'exclude' => '/\b(Sooko|Puri|Bangsal|Trawas|Gondang|Ngoro|Mojosari|Jetis|Dawarblandong|Kemlagi|Pacet|Gedeg|Mojoanyar|Kutorejo|Dlanggu|Pungging|Jatirejo|Trowulan|Mojokerto\s+Profile)\b|\bProfile\s*-\s*DBL/i',
+
+    // Headlines already covered by a curated story (same event, different outlet).
+    'skip_titles' => [
+        'Keren! Dancer SMAN 1 Mojokerto di DBL Ternyata Atlet Peraih Medali Lempar Cakram',
+    ],
 ];

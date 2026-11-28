@@ -7,9 +7,8 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /**
- * Admin image uploads. Locally they go to the "public" disk; on serverless hosts
- * (read-only filesystem) set UPLOAD_DISK=s3 and the S3 credentials (Supabase Storage,
- * Cloudflare R2, AWS S3...). Without that, upload fields are hidden and admins paste URLs.
+ * Admin image uploads, stored on the "public" disk by default (storage/app/public,
+ * served via `php artisan storage:link`). Set UPLOAD_DISK=s3 to use object storage instead.
  */
 class Uploads
 {
@@ -20,7 +19,7 @@ class Uploads
 
     public static function enabled(): bool
     {
-        return ! (getenv('VERCEL') && self::disk() === 'public');
+        return true;
     }
 
     public static function store(UploadedFile $file, string $dir): string

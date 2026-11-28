@@ -1,70 +1,44 @@
-# Deploy ke Vercel
+# Menjalankan & Deploy (MySQL)
 
-Aplikasi ini Laravel (PHP), jadi di Vercel dijalankan lewat runtime komunitas
-[`vercel-php`](https://github.com/vercel-community/php) (PHP 8.5, versi tertinggi yang tersedia).
-Semua konfigurasi sudah ada di `vercel.json` dan `api/index.php`.
+## Lokal (Laragon)
 
-## 1. Siapkan database PostgreSQL
+1. Start Laragon (Apache/Nginx + MySQL).
+2. Buat database `sman1_mojokerto` (HeidiSQL/phpMyAdmin, atau
+   `mysql -uroot -e "CREATE DATABASE sman1_mojokerto CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"`).
+3. Salin `.env.example` ke `.env`, lalu:
+   ```
+   composer install
+   npm install && npm run build
+   php artisan key:generate
+   php artisan migrate --seed
+   php artisan storage:link
+   ```
+   Seeder menampilkan password admin sekali (kecuali `ADMIN_PASSWORD` diisi di `.env`).
+4. Buka `http://sman1-mojokerto.test` (atau `php artisan serve` → `http://localhost:8000`).
+   Admin: `/admin`.
 
-Filesystem Vercel hanya-baca, jadi SQLite tidak bisa dipakai. Cara termudah:
+## Hosting (cPanel / VPS)
 
-1. Di dashboard Vercel buka project → **Storage** → **Create Database** → pilih **Neon (Postgres)**.
-2. Hubungkan ke project. Vercel otomatis menambah variabel `POSTGRES_URL` / `DATABASE_URL`.
+1. Buat database MySQL dan user-nya di panel hosting.
+2. Upload project (tanpa `vendor`, `node_modules`, `.env`), arahkan document root domain ke folder `public/`.
+   Aset CSS/JS sudah ter-build di `public/build`, jadi Node tidak wajib di server.
+3. Buat `.env` dari `.env.example`, isi:
+   `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://domain-sekolah`,
+   `DB_HOST`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`.
+4. Lewat Terminal/SSH:
+   ```
+   composer install --no-dev --optimize-autoloader
+   php artisan key:generate
+   php artisan migrate --seed --force
+   php artisan storage:link
+   php artisan optimize
+   ```
+5. Cron (menu *Cron Jobs* di cPanel), tiap menit:
+   ```
+   * * * * * cd /home/USER/sman1-mojokerto && php artisan schedule:run >> /dev/null 2>&1
+   ```
+   Ini menjalankan impor berita otomatis setiap jam.
 
-Bisa juga memakai Supabase atau penyedia Postgres/MySQL lain; yang dibutuhkan hanya connection URL.
-
-## 2. Isi Environment Variables
-
-Project → **Settings → Environment Variables** (Production):
-
-| Variabel | Nilai |
-|---|---|
-| `APP_KEY` | hasil `php artisan key:generate --show` di komputer lokal |
-| `APP_URL` | `https://nama-project.vercel.app` (atau domain sekolah) |
-| `DB_CONNECTION` | `pgsql` |
-| `DB_URL` | salin nilai `POSTGRES_URL` dari langkah 1 |
-| `CRON_SECRET` | string acak panjang, mis. hasil `php -r "echo bin2hex(random_bytes(24));"` |
-| `ADMIN_EMAIL` | email admin |
-| `ADMIN_PASSWORD` | password admin yang kuat (atau kosongkan untuk dibuatkan acak) |
-
-Variabel lain (cache di `/tmp`, session cookie, log ke stderr, `APP_DEBUG=false`) sudah diatur di `vercel.json`.
-
-**Upload foto dari admin (opsional).** Tanpa pengaturan ini, form admin memakai URL gambar.
-Untuk mengaktifkan upload, buat bucket S3-compatible (Supabase Storage, Cloudflare R2, AWS S3) lalu isi:
-`UPLOAD_DISK=s3`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_DEFAULT_REGION`, `AWS_BUCKET`,
-`AWS_ENDPOINT`, `AWS_URL` (URL publik bucket), `AWS_USE_PATH_STYLE_ENDPOINT=true`.
-
-## 3. Deploy
-
-Push ke GitHub → Vercel build otomatis. Di **Settings → Build and Deployment** pastikan
-*Framework Preset* = **Other** (nilai di `vercel.json` sudah mengatur build command dan output directory `public`).
-
-## 4. Buat tabel & data awal (sekali saja)
-
-Setelah deploy pertama berhasil, jalankan dari PowerShell:
-
-```powershell
-Invoke-RestMethod -Method Post -Uri "https://nama-project.vercel.app/cron/setup" -Headers @{ Authorization = "Bearer ISI_CRON_SECRET" }
-```
-
-atau dari terminal Linux/Mac/Git Bash:
-
-```bash
-curl -X POST https://nama-project.vercel.app/cron/setup -H "Authorization: Bearer ISI_CRON_SECRET"
-```
-
-Perintah ini menjalankan migrasi dan, bila database masih kosong, mengisi data awal.
-Jika `ADMIN_PASSWORD` dikosongkan, password admin acak tampil di respons — simpan lalu ganti di `/admin/akun`.
-Aman dipanggil ulang setelah ada perubahan migrasi (data tidak di-seed ulang).
-
-## 5. Impor berita otomatis
-
-`vercel.json` mendaftarkan Vercel Cron yang memanggil `/cron/import-news` setiap hari pukul 06.00 WIB
-(paket Hobby hanya mengizinkan cron harian; di paket Pro jadwal bisa diubah ke tiap jam: `"0 * * * *"`).
-Vercel mengirim `CRON_SECRET` otomatis. Admin juga bisa menekan **↻ Impor sekarang** di `/admin/berita`.
-
-## Hosting selain Vercel
-
-Di hosting PHP biasa (cPanel, VPS, Railway) cukup: `composer install --no-dev`, salin `.env.example` ke `.env`,
-isi variabel di atas (boleh tetap SQLite/MySQL), `php artisan key:generate`, `php artisan migrate --seed --force`,
-`php artisan storage:link`, dan cron `* * * * * php artisan schedule:run` untuk impor berita tiap jam.
+**Tanpa akses Terminal?** Isi `CRON_SECRET` di `.env`, lalu panggil sekali
+`POST /cron/setup` dengan header `Authorization: Bearer <CRON_SECRET>` untuk migrasi & data awal,
+dan jadwalkan `GET /cron/import-news` (header yang sama) dari layanan cron URL.

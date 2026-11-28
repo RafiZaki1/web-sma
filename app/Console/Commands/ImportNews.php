@@ -152,6 +152,12 @@ class ImportNews extends Command
 
     private function exists(array $entry): bool
     {
+        foreach (config('news_import.skip_titles', []) as $skip) {
+            if (Str::lower(trim($skip)) === Str::lower(trim($entry['title']))) {
+                return true;
+            }
+        }
+
         if (News::where('source_url', $entry['source_url'])->exists()
             || News::where('slug', Str::slug($entry['title']))->exists()) {
             return true;
