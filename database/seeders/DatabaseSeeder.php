@@ -11,16 +11,23 @@ use App\Models\SpmbTrack;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // 0. Admin account for /admin (set ADMIN_EMAIL / ADMIN_PASSWORD in .env before seeding)
-        User::updateOrCreate(
-            ['email' => env('ADMIN_EMAIL', 'admin@sman1mojokerto.sch.id')],
-            ['name' => 'Admin Humas', 'password' => Hash::make(env('ADMIN_PASSWORD', 'ganti-password-ini'))]
-        );
+        // 0. Admin account for /admin. Set ADMIN_EMAIL / ADMIN_PASSWORD in .env before seeding;
+        //    without a password a random one is generated and printed once.
+        $email = env('ADMIN_EMAIL', 'admin@sman1mojokerto.sch.id');
+        $password = env('ADMIN_PASSWORD');
+        if (! User::where('email', $email)->exists() || $password) {
+            if (! $password) {
+                $password = Str::password(16, symbols: false);
+                $this->command?->warn("Akun admin dibuat: {$email} / {$password}  (simpan sekarang, ganti di /admin/akun)");
+            }
+            User::updateOrCreate(['email' => $email], ['name' => 'Admin Humas', 'password' => Hash::make($password)]);
+        }
 
         // 1. Seed News
 

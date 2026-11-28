@@ -64,13 +64,17 @@
         <div class="grid2">
             <div class="field">
                 <label for="image">Upload gambar</label>
-                <input type="file" id="image" name="image" accept="image/*">
-                <div class="hint">JPG/PNG/WebP, maks. 3 MB.{{ $editing ? ' Kosongkan jika tidak diganti.' : '' }}</div>
+                @if(\App\Support\Uploads::enabled())
+                    <input type="file" id="image" name="image" accept="image/*">
+                    <div class="hint">JPG/PNG/WebP, maks. 3 MB.{{ $editing ? ' Kosongkan jika tidak diganti.' : '' }}</div>
+                @else
+                    <div class="hint">Upload belum aktif di server ini (UPLOAD_DISK belum diatur). Tempel URL gambar di kolom sebelah.</div>
+                @endif
                 @error('image')<div class="err">{{ $message }}</div>@enderror
             </div>
             <div class="field">
                 <label for="image_url">…atau URL gambar</label>
-                <input type="url" id="image_url" name="image_url" value="{{ old('image_url', str_starts_with((string) $news->image_url, 'http') ? $news->image_url : '') }}" placeholder="https://">
+                <input type="text" id="image_url" name="image_url" value="{{ old('image_url', $news->image_url) }}" placeholder="https://… atau /images/…">
                 @error('image_url')<div class="err">{{ $message }}</div>@enderror
             </div>
         </div>

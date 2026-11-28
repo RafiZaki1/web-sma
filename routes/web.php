@@ -5,6 +5,7 @@ use App\Admin\AdminResources;
 use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Admin\ResourceController;
 use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\CronController;
 use App\Http\Controllers\SchoolPortalController;
 use Illuminate\Support\Facades\Route;
 
@@ -22,6 +23,9 @@ Route::prefix('admin')->group(function () {
             ->except('show')
             ->names('news');
         Route::post('/berita-impor', [SettingsController::class, 'importNews'])->name('news.import')->middleware('throttle:3,1');
+
+        Route::get('/akun', [AuthController::class, 'editPassword'])->name('password.edit');
+        Route::put('/akun', [AuthController::class, 'updatePassword'])->name('password.update');
 
         Route::get('/pengaturan', [SettingsController::class, 'edit'])->name('settings.edit');
         Route::put('/pengaturan', [SettingsController::class, 'update'])->name('settings.update');
@@ -55,5 +59,10 @@ Route::controller(SchoolPortalController::class)->group(function () {
 
     // Interactive JSON endpoints consumed by Vue 3 components
     Route::get('/api/portal/search', 'apiSearch')->name('api.search');
-    Route::post('/api/portal/spmb-inquiry', 'apiStoreInquiry')->name('api.spmb.inquiry');
+    Route::post('/api/portal/spmb-inquiry', 'apiStoreInquiry')->name('api.spmb.inquiry')->middleware('throttle:5,10');
 });
+
+// Vercel Cron (see vercel.json) or any external scheduler: GET with "Authorization: Bearer <CRON_SECRET>".
+Route::get('/cron/import-news', CronController::class)->middleware('throttle:10,1')->name('cron.import-news');
+// One-time database setup on hosts without a shell (POST, same bearer secret). CSRF-exempt in bootstrap/app.php.
+Route::post('/cron/setup', [CronController::class, 'setup'])->middleware('throttle:3,1')->name('cron.setup');

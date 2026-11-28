@@ -18,8 +18,12 @@
                         <div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap">
                             <img src="{{ $values[$key] }}" alt="" style="width:120px;height:150px;object-fit:cover;object-position:50% 15%;border-radius:8px;background:#e8edf3">
                             <div style="flex:1;min-width:240px">
-                                <input type="file" id="{{ $key }}" name="{{ $key }}_file" accept="image/*">
-                                <div class="hint">Upload foto baru (JPG/PNG/WebP, maks. 3 MB), atau ganti alamatnya di bawah.</div>
+                                @if(\App\Support\Uploads::enabled())
+                                    <input type="file" id="{{ $key }}" name="{{ $key }}_file" accept="image/*">
+                                    <div class="hint">Upload foto baru (JPG/PNG/WebP, maks. 3 MB), atau ganti alamatnya di bawah.</div>
+                                @else
+                                    <div class="hint">Upload belum aktif di server ini (UPLOAD_DISK belum diatur). Tempel URL gambar di kolom sebelah.</div>
+                                @endif
                                 <input type="text" name="{{ $key }}" value="{{ old($key, $values[$key]) }}" aria-label="Alamat {{ $label }}" style="margin-top:8px">
                             </div>
                         </div>

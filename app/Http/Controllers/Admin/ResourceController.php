@@ -4,11 +4,11 @@ namespace App\Http\Controllers\Admin;
 
 use App\Admin\AdminResources;
 use App\Http\Controllers\Controller;
+use App\Support\Search;
+use App\Support\Uploads;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class ResourceController extends Controller
@@ -19,11 +19,7 @@ class ResourceController extends Controller
         $query = $def['model']::query();
 
         if ($term = $request->query('q')) {
-            $query->where(function ($w) use ($def, $term) {
-                foreach ($def['search'] as $col) {
-                    $w->orWhere($col, 'like', "%{$term}%");
-                }
-            });
+            Search::any($query, $def['search'], $term);
         }
         foreach ($def['order'] as [$col, $dir]) {
             $query->orderBy($col, $dir);
@@ -83,7 +79,7 @@ class ResourceController extends Controller
 
         foreach ($def['fields'] as $name => $field) {
             if ($field['type'] === 'image') {
-                $this->deleteLocalImage($item->{$name});
+                Uploads::delete($item->{$name});
             }
         }
         $item->delete();
@@ -101,7 +97,7 @@ class ResourceController extends Controller
             if ($field['type'] === 'image') {
                 $required = str_contains($field['rules'], 'required') && ! ($item && $item->{$name});
                 $rules["{$name}_file"] = ['nullable', 'image', 'max:3072'];
-                $rules[$name] = [$required ? "required_without:{$name}_file" : 'nullable', 'nullable', 'url', 'max:500'];
+                $rules[$name] = [$required ? "required_without:{$name}_file" : 'nullable', 'nullable', 'string', 'max:500'];
                 continue;
             }
             $rules[$name] = str_replace('{id}', (string) ($item?->getKey() ?? 'NULL'), $field['rules']);
@@ -113,8 +109,8 @@ class ResourceController extends Controller
             if ($field['type'] === 'image') {
                 unset($data["{$name}_file"]);
                 if ($request->hasFile("{$name}_file")) {
-                    $this->deleteLocalImage($item?->{$name});
-                    $data[$name] = Storage::url($request->file("{$name}_file")->store($field['dir'], 'public'));
+                    Uploads::delete($item?->{$name});
+                    $data[$name] = Uploads::store($request->file("{$name}_file"), $field['dir']);
                 } elseif (empty($data[$name])) {
                     unset($data[$name]);
                 }
@@ -128,12 +124,5 @@ class ResourceController extends Controller
         }
 
         return $data;
-    }
-
-    private function deleteLocalImage(?string $url): void
-    {
-        if ($url && str_starts_with($url, '/storage/')) {
-            Storage::disk('public')->delete(Str::after($url, '/storage/'));
-        }
     }
 }

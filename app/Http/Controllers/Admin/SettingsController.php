@@ -7,7 +7,7 @@ use App\Models\Setting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
-use Illuminate\Support\Facades\Storage;
+use App\Support\Uploads;
 use Illuminate\View\View;
 
 class SettingsController extends Controller
@@ -39,7 +39,7 @@ class SettingsController extends Controller
                 continue;
             }
             if ($request->hasFile("{$key}_file")) {
-                $data[$key] = Storage::url($request->file("{$key}_file")->store('settings', 'public'));
+                $data[$key] = Uploads::store($request->file("{$key}_file"), 'settings');
             }
             unset($data["{$key}_file"]);
         }

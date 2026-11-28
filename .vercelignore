@@ -1,0 +1,10 @@
+/vendor
+/node_modules
+/.env
+/.claude
+/storage/logs/*
+/storage/framework/views/*
+/storage/framework/sessions/*
+/storage/framework/cache/*
+/database/*.sqlite
+/public/storage

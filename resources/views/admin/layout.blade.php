@@ -53,6 +53,7 @@
             <a href="{{ route('admin.resource.index', $key) }}" @class(['on' => request()->route('resource') === $key])>{{ $res['label'] }}@if($key === 'inbox-spmb' && ($baru = \App\Models\SpmbInquiry::where('status', 'Baru')->count())) <span class="tag tag-star">{{ $baru }}</span>@endif</a>
         @endforeach
         <a href="{{ route('admin.settings.edit') }}" @class(['on' => request()->routeIs('admin.settings.*')])>Pengaturan</a>
+        <a href="{{ route('admin.password.edit') }}" @class(['on' => request()->routeIs('admin.password.*')])>Akun</a>
         <a href="{{ route('home') }}" target="_blank" rel="noopener">Lihat situs</a>
         <form method="POST" action="{{ route('admin.logout') }}">@csrf<button type="submit">Keluar</button></form>
     </nav>

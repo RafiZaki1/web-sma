@@ -44,12 +44,16 @@
                         <label for="{{ $name }}_file">{{ $field['label'] }}</label>
                         <div class="grid2">
                             <div>
-                                <input type="file" id="{{ $name }}_file" name="{{ $name }}_file" accept="image/*">
-                                <div class="hint">Upload JPG/PNG/WebP, maks. 3 MB.</div>
+                                @if(\App\Support\Uploads::enabled())
+                                    <input type="file" id="{{ $name }}_file" name="{{ $name }}_file" accept="image/*">
+                                    <div class="hint">Upload JPG/PNG/WebP, maks. 3 MB.</div>
+                                @else
+                                    <div class="hint">Upload belum aktif di server ini (UPLOAD_DISK belum diatur). Tempel URL gambar di kolom sebelah.</div>
+                                @endif
                             </div>
                             <div>
-                                <input type="url" name="{{ $name }}" aria-label="URL {{ $field['label'] }}" placeholder="…atau tempel URL gambar"
-                                       value="{{ str_starts_with((string) $value, 'http') ? $value : '' }}">
+                                <input type="text" name="{{ $name }}" aria-label="URL {{ $field['label'] }}" placeholder="…atau tempel URL gambar"
+                                       value="{{ $value }}">
                             </div>
                         </div>
                         @if($item->{$name})<img src="{{ $item->{$name} }}" alt="" style="max-width:220px;border-radius:8px;margin-top:10px">@endif

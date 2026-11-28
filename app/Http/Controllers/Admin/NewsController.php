@@ -5,9 +5,10 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\News;
 use App\Support\HtmlSanitizer;
+use App\Support\Search;
+use App\Support\Uploads;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -20,7 +21,7 @@ class NewsController extends Controller
     public function index(Request $request): View
     {
         $news = News::query()
-            ->when($request->query('q'), fn ($q, $term) => $q->where('title', 'like', "%{$term}%"))
+            ->when($request->query('q'), fn ($q, $term) => Search::any($q, ['title'], $term))
             ->when($request->query('status') === 'hidden', fn ($q) => $q->where('is_published', false))
             ->when($request->query('status') === 'imported', fn ($q) => $q->whereNotNull('source_url'))
             ->orderByDesc('published_at')
@@ -62,7 +63,7 @@ class NewsController extends Controller
 
     public function destroy(News $news): RedirectResponse
     {
-        $this->deleteLocalImage($news->image_url);
+        Uploads::delete($news->image_url);
         $news->delete();
 
         return redirect()->route('admin.news.index')->with('status', 'Berita dihapus.');
@@ -78,17 +79,17 @@ class NewsController extends Controller
             'content' => 'required|string',
             'author' => 'required|string|max:120',
             'published_at' => 'required|date',
-            'image' => [$news ? 'nullable' : 'required_without:image_url', 'nullable', 'image', 'max:3072'],
-            'image_url' => 'nullable|url|max:500',
+            'image' => [$news || ! Uploads::enabled() ? 'nullable' : 'required_without:image_url', 'nullable', 'image', 'max:3072'],
+            'image_url' => [$news || Uploads::enabled() ? 'nullable' : 'required', 'nullable', 'string', 'max:500'],
             'source_url' => 'nullable|url|max:1000',
             'image_credit' => 'nullable|string|max:255',
         ]);
 
         if ($request->hasFile('image')) {
             if ($news) {
-                $this->deleteLocalImage($news->image_url);
+                Uploads::delete($news->image_url);
             }
-            $data['image_url'] = Storage::url($request->file('image')->store('news', 'public'));
+            $data['image_url'] = Uploads::store($request->file('image'), 'news');
         } elseif (empty($data['image_url'])) {
             unset($data['image_url']);
         }
@@ -119,12 +120,5 @@ class NewsController extends Controller
         }
 
         return $slug;
-    }
-
-    private function deleteLocalImage(?string $url): void
-    {
-        if ($url && str_starts_with($url, '/storage/')) {
-            Storage::disk('public')->delete(Str::after($url, '/storage/'));
-        }
     }
 }

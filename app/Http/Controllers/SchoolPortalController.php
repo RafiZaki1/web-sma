@@ -11,6 +11,7 @@ use App\Models\Setting;
 use App\Models\SpmbInquiry;
 use App\Models\SpmbTrack;
 use App\Models\Teacher;
+use App\Support\Search;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -148,20 +149,15 @@ class SchoolPortalController extends Controller
 
         return response()->json([
             'news' => News::published()
-                ->where(fn ($w) => $w->where('title', 'like', "%{$q}%")
-                    ->orWhere('excerpt', 'like', "%{$q}%")
-                    ->orWhere('category', 'like', "%{$q}%"))
+                ->where(fn ($w) => Search::any($w, ['title', 'excerpt', 'category'], $q))
                 ->orderByDesc('published_at')
                 ->take(5)
                 ->get(['id', 'title', 'slug', 'category', 'published_at']),
-            'achievements' => Achievement::where('title', 'like', "%{$q}%")
-                ->orWhere('student_name', 'like', "%{$q}%")
-                ->orWhere('level', 'like', "%{$q}%")
+            'achievements' => Achievement::where(fn ($w) => Search::any($w, ['title', 'student_name', 'level'], $q))
                 ->orderBy('rank')
                 ->take(5)
                 ->get(['id', 'title', 'student_name', 'medal_label', 'level']),
-            'agendas' => Agenda::where('title', 'like', "%{$q}%")
-                ->orWhere('location', 'like', "%{$q}%")
+            'agendas' => Agenda::where(fn ($w) => Search::any($w, ['title', 'location'], $q))
                 ->orderBy('event_date')
                 ->take(4)
                 ->get(['id', 'title', 'event_date', 'location']),
