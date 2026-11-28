@@ -1,0 +1,75 @@
+@extends('layouts.app')
+
+@section('title', $news->title . ' — SMAN 1 Kota Mojokerto')
+@section('meta_description', $news->excerpt)
+
+@section('content')
+<div class="page-hero">
+    <div class="wrap">
+        <div class="breadcrumb">
+            <a href="{{ route('home') }}">Beranda</a> &rsaquo;
+            <a href="{{ route('berita.index') }}">Berita</a> &rsaquo;
+            <span>{{ $news->category }}</span>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px">
+            <span class="badge">{{ $news->category }}</span>
+            <span class="badge">{{ match($news->source) { 'instagram' => 'Sinkronisasi Instagram', 'media' => 'Liputan Media', default => 'Redaksi Humas' } }}</span>
+        </div>
+        <h1 style="max-width:24ch;font-size:clamp(28px,3.8vw,46px)">{{ $news->title }}</h1>
+        <p style="font-size:14px;margin-top:14px;color:rgba(255,255,255,.78)">
+            Dipublikasikan pada {{ $news->published_at->translatedFormat('d F Y') }} &bull; Oleh {{ $news->author }} &bull; Dibaca {{ $news->views }} kali
+        </p>
+    </div>
+</div>
+
+<section>
+    <div class="wrap two" style="align-items:start">
+        <article style="background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden">
+            <figure style="margin:0">
+                <div style="aspect-ratio:16/9;background:var(--sky);overflow:hidden">
+                    <img src="{{ $news->image_url }}" alt="{{ $news->image_credit ? \Illuminate\Support\Str::before($news->image_credit, ' Foto:') : $news->title }}" style="width:100%;height:100%;object-fit:cover">
+                </div>
+                @if($news->image_credit)
+                    <figcaption style="padding:10px 32px 0;font-size:13px;color:var(--muted)">{{ $news->image_credit }}</figcaption>
+                @endif
+            </figure>
+            <div style="padding:32px;display:grid;gap:18px;font-size:17px;line-height:1.75;color:var(--text)">
+                <p style="font-weight:600;color:var(--ink);font-size:18px">{{ $news->excerpt }}</p>
+                {!! $news->content !!}
+
+                <div style="margin-top:16px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+                    <a href="{{ route('berita.index') }}" class="btn btn-outline">&larr; Kembali ke semua berita</a>
+                    <a href="https://wa.me/?text={{ urlencode($news->title . ' - ' . request()->fullUrl()) }}" target="_blank" rel="noopener" class="btn btn-sun">
+                        Bagikan via WhatsApp
+                    </a>
+                </div>
+            </div>
+        </article>
+
+        <aside style="display:grid;gap:24px">
+            <div class="surface-card">
+                <h3>Berita Lainnya</h3>
+                <div style="display:grid;gap:18px;margin-top:16px">
+                    @foreach($relatedNews as $rel)
+                    <a href="{{ route('berita.show', $rel->slug) }}" style="display:grid;grid-template-columns:88px 1fr;gap:14px;align-items:center">
+                        <img src="{{ $rel->image_url }}" alt="{{ $rel->title }}" style="width:88px;height:68px;object-fit:cover;border-radius:10px">
+                        <div>
+                            <h4 style="font-size:15px;line-height:1.3">{{ $rel->title }}</h4>
+                            <span class="date">{{ $rel->published_at->translatedFormat('d M Y') }}</span>
+                        </div>
+                    </a>
+                    @endforeach
+                </div>
+            </div>
+
+            <div class="surface-card" style="background:var(--sun)">
+                <h3>Info SPMB 2027</h3>
+                <p style="font-size:14px;color:#3A3208;margin-top:6px">
+                    Cek simulasi rekomendasi jalur pendaftaran dan syarat berkas SPMB SMAN 1 Kota Mojokerto.
+                </p>
+                <a href="{{ route('spmb') }}" class="btn btn-ink" style="margin-top:14px;width:100%">Buka Portal SPMB</a>
+            </div>
+        </aside>
+    </div>
+</section>
+@endsection

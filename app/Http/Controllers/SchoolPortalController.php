@@ -1,0 +1,188 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Achievement;
+use App\Models\Agenda;
+use App\Models\Extracurricular;
+use App\Models\Gallery;
+use App\Models\News;
+use App\Models\Setting;
+use App\Models\SpmbInquiry;
+use App\Models\SpmbTrack;
+use App\Models\Teacher;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class SchoolPortalController extends Controller
+{
+    private function schoolStats(): array
+    {
+        return Setting::values();
+    }
+
+    public function home(): View
+    {
+        $featuredNews = News::published()->where('is_featured', true)->first() ?? News::published()->latest('published_at')->first();
+        $sideNews = News::published()->where('id', '!=', optional($featuredNews)->id)
+            ->orderByDesc('published_at')
+            ->take(2)
+            ->get();
+
+        $allNews = News::published()->orderByDesc('published_at')->take(30)->get();
+        $achievements = Achievement::orderBy('rank')->orderByDesc('year')->get();
+        $agendas = Agenda::orderBy('event_date')->get();
+        $galleries = Gallery::orderByDesc('taken_at')->get();
+        $spmbTracks = SpmbTrack::all();
+
+        return view('pages.home', [
+            'stats' => $this->schoolStats(),
+            'featuredNews' => $featuredNews,
+            'sideNews' => $sideNews,
+            'allNews' => $allNews,
+            'achievements' => $achievements,
+            'agendas' => $agendas,
+            'galleries' => $galleries,
+            'spmbTracks' => $spmbTracks,
+        ]);
+    }
+
+    public function profil(): View
+    {
+        return view('pages.profil', [
+            'stats' => $this->schoolStats(),
+        ]);
+    }
+
+    public function akademik(): View
+    {
+        return view('pages.akademik', [
+            'stats' => $this->schoolStats(),
+            'agendas' => Agenda::orderBy('event_date')->get(),
+        ]);
+    }
+
+    public function kesiswaan(): View
+    {
+        return view('pages.kesiswaan', [
+            'stats' => $this->schoolStats(),
+            'achievements' => Achievement::orderBy('rank')->orderByDesc('year')->get(),
+            'extracurriculars' => Extracurricular::all(),
+        ]);
+    }
+
+    public function guru(): View
+    {
+        $teachers = Teacher::where('is_active', true)->orderBy('sort_order')->orderBy('name')->get();
+
+        return view('pages.guru', [
+            'stats' => $this->schoolStats(),
+            'teachers' => $teachers,
+            'subjects' => $teachers->map(fn ($t) => $this->subjectGroup($t->role))->unique()->values(),
+        ]);
+    }
+
+    /** "Guru Bahasa Indonesia dan Bahasa Jawa" -> "Bahasa Indonesia" (first subject, used for filter chips). */
+    private function subjectGroup(string $role): string
+    {
+        $subject = trim(preg_replace('/^Guru\s+/i', '', $role));
+
+        return trim(preg_split('/\s+(dan|&)\s+/i', $subject)[0]);
+    }
+
+    public function beritaIndex(): View
+    {
+        return view('pages.berita.index', [
+            'stats' => $this->schoolStats(),
+            'allNews' => News::published()->orderByDesc('published_at')->take(30)->get(),
+        ]);
+    }
+
+    public function beritaShow(string $slug): View
+    {
+        $news = News::published()->where('slug', $slug)->firstOrFail();
+        if (! session()->has("viewed_news.{$news->id}")) {
+            $news->increment('views');
+            session()->put("viewed_news.{$news->id}", true);
+        }
+
+        $relatedNews = News::published()->where('id', '!=', $news->id)
+            ->orderByDesc('published_at')
+            ->take(3)
+            ->get();
+
+        return view('pages.berita.show', [
+            'stats' => $this->schoolStats(),
+            'news' => $news,
+            'relatedNews' => $relatedNews,
+        ]);
+    }
+
+    public function spmb(): View
+    {
+        return view('pages.spmb', [
+            'stats' => $this->schoolStats(),
+            'spmbTracks' => SpmbTrack::all(),
+        ]);
+    }
+
+    public function kontak(): View
+    {
+        return view('pages.kontak', [
+            'stats' => $this->schoolStats(),
+        ]);
+    }
+
+    // JSON API endpoints for Vue components
+    public function apiSearch(Request $request): JsonResponse
+    {
+        $q = trim((string) $request->query('q', ''));
+        if (mb_strlen($q) < 2) {
+            return response()->json([
+                'news' => News::published()->orderByDesc('published_at')->take(3)->get(['id', 'title', 'slug', 'category', 'published_at']),
+                'achievements' => Achievement::orderBy('rank')->take(3)->get(['id', 'title', 'student_name', 'medal_label', 'level']),
+                'agendas' => Agenda::orderBy('event_date')->take(2)->get(['id', 'title', 'event_date', 'location']),
+            ]);
+        }
+
+        return response()->json([
+            'news' => News::published()
+                ->where(fn ($w) => $w->where('title', 'like', "%{$q}%")
+                    ->orWhere('excerpt', 'like', "%{$q}%")
+                    ->orWhere('category', 'like', "%{$q}%"))
+                ->orderByDesc('published_at')
+                ->take(5)
+                ->get(['id', 'title', 'slug', 'category', 'published_at']),
+            'achievements' => Achievement::where('title', 'like', "%{$q}%")
+                ->orWhere('student_name', 'like', "%{$q}%")
+                ->orWhere('level', 'like', "%{$q}%")
+                ->orderBy('rank')
+                ->take(5)
+                ->get(['id', 'title', 'student_name', 'medal_label', 'level']),
+            'agendas' => Agenda::where('title', 'like', "%{$q}%")
+                ->orWhere('location', 'like', "%{$q}%")
+                ->orderBy('event_date')
+                ->take(4)
+                ->get(['id', 'title', 'event_date', 'location']),
+        ]);
+    }
+
+    public function apiStoreInquiry(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:120',
+            'school_origin' => 'required|string|max:120',
+            'whatsapp' => 'required|string|max:30',
+            'track_interest' => 'required|string|max:60',
+            'question' => 'required|string|max:1000',
+        ]);
+
+        $inquiry = SpmbInquiry::create($validated);
+
+        return response()->json([
+            'message' => 'Pertanyaan Anda telah tercatat oleh Panitia SPMB SMAN 1 Kota Mojokerto.',
+            'inquiry' => $inquiry->only(['id', 'name', 'track_interest', 'status']),
+        ], 201);
+    }
+}

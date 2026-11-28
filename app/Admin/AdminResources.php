@@ -1,0 +1,157 @@
+<?php
+
+namespace App\Admin;
+
+use App\Models\Achievement;
+use App\Models\Agenda;
+use App\Models\Extracurricular;
+use App\Models\Gallery;
+use App\Models\SpmbInquiry;
+use App\Models\SpmbTrack;
+use App\Models\Teacher;
+
+/**
+ * Field definitions that drive the generic admin CRUD screens.
+ * Field types: text, textarea, number, date, select, image, lines, readonly.
+ */
+class AdminResources
+{
+    public static function all(): array
+    {
+        return [
+            'prestasi' => [
+                'model' => Achievement::class,
+                'label' => 'Prestasi',
+                'singular' => 'prestasi',
+                'order' => [['year', 'desc'], ['rank', 'asc']],
+                'search' => ['title', 'student_name'],
+                'columns' => ['title' => 'Lomba', 'student_name' => 'Siswa', 'medal_label' => 'Peringkat', 'level' => 'Tingkat', 'year' => 'Tahun'],
+                'fields' => [
+                    'title' => ['type' => 'text', 'label' => 'Nama lomba', 'rules' => 'required|string|max:255'],
+                    'student_name' => ['type' => 'text', 'label' => 'Nama siswa / tim', 'rules' => 'required|string|max:255'],
+                    'student_class' => ['type' => 'text', 'label' => 'Kelas', 'rules' => 'nullable|string|max:60'],
+                    'rank' => ['type' => 'select', 'label' => 'Urutan juara', 'options' => ['1' => '1', '2' => '2', '3' => '3', '4' => 'Harapan / lainnya'], 'rules' => 'required|integer|between:1,4'],
+                    'medal_label' => ['type' => 'text', 'label' => 'Label peringkat', 'rules' => 'required|string|max:60', 'hint' => 'Contoh: Juara 1, Medali Emas, Juara Harapan'],
+                    'level' => ['type' => 'select', 'label' => 'Tingkat', 'options' => self::opts(['Kota', 'Kabupaten', 'Provinsi', 'Nasional', 'Internasional']), 'rules' => 'required|string'],
+                    'category' => ['type' => 'select', 'label' => 'Kategori', 'options' => self::opts(['Akademik', 'Olahraga', 'Seni & Media', 'Keagamaan', 'Non-Akademik']), 'rules' => 'required|string'],
+                    'organizer' => ['type' => 'text', 'label' => 'Penyelenggara', 'rules' => 'nullable|string|max:255'],
+                    'year' => ['type' => 'number', 'label' => 'Tahun', 'rules' => 'required|integer|between:1960,2100', 'default' => (int) date('Y')],
+                    'image_url' => ['type' => 'image', 'label' => 'Foto', 'rules' => 'nullable', 'dir' => 'achievements'],
+                ],
+            ],
+            'guru' => [
+                'model' => Teacher::class,
+                'label' => 'Pendidik',
+                'singular' => 'pendidik',
+                'order' => [['sort_order', 'asc'], ['name', 'asc']],
+                'search' => ['name', 'role'],
+                'columns' => ['photo_url' => 'Foto', 'name' => 'Nama', 'role' => 'Jabatan / mapel', 'motto' => 'Kata motivasi'],
+                'fields' => [
+                    'name' => ['type' => 'text', 'label' => 'Nama lengkap & gelar', 'rules' => 'required|string|max:255'],
+                    'role' => ['type' => 'text', 'label' => 'Jabatan / mata pelajaran', 'rules' => 'required|string|max:120', 'hint' => 'Contoh: Guru Bahasa Inggris, Kepala Sekolah'],
+                    'nip' => ['type' => 'text', 'label' => 'NIP (opsional)', 'rules' => 'nullable|string|max:30', 'hint' => 'Tampil di kartu bila diisi.'],
+                    'photo_url' => ['type' => 'image', 'label' => 'Foto (potret)', 'rules' => 'nullable', 'dir' => 'teachers'],
+                    'motto' => ['type' => 'textarea', 'label' => 'Kata motivasi (sisi belakang kartu)', 'rules' => 'nullable|string|max:300', 'hint' => 'Tulis kata-kata dari guru yang bersangkutan, maks. 300 karakter. Kosong = menampilkan semboyan sekolah.'],
+                    'sort_order' => ['type' => 'number', 'label' => 'Urutan tampil', 'rules' => 'required|integer|min:0|max:9999', 'default' => 500, 'hint' => 'Angka kecil tampil lebih dulu.'],
+                    'is_active' => ['type' => 'select', 'label' => 'Status', 'options' => ['1' => 'Tampil', '0' => 'Disembunyikan'], 'rules' => 'required|boolean', 'default' => 1],
+                ],
+            ],
+            'agenda' => [
+                'model' => Agenda::class,
+                'label' => 'Agenda',
+                'singular' => 'agenda',
+                'order' => [['event_date', 'desc']],
+                'search' => ['title', 'location'],
+                'columns' => ['title' => 'Kegiatan', 'event_date' => 'Tanggal', 'location' => 'Lokasi', 'category' => 'Kategori'],
+                'fields' => [
+                    'title' => ['type' => 'text', 'label' => 'Nama kegiatan', 'rules' => 'required|string|max:255'],
+                    'event_date' => ['type' => 'date', 'label' => 'Tanggal', 'rules' => 'required|date'],
+                    'time_range' => ['type' => 'text', 'label' => 'Waktu', 'rules' => 'required|string|max:60', 'hint' => 'Contoh: 07.00 – 12.00 WIB'],
+                    'location' => ['type' => 'text', 'label' => 'Lokasi', 'rules' => 'required|string|max:255'],
+                    'category' => ['type' => 'select', 'label' => 'Kategori', 'options' => self::opts(['Akademik', 'Kesiswaan', 'SPMB', 'Upacara', 'Libur']), 'rules' => 'required|string'],
+                    'description' => ['type' => 'textarea', 'label' => 'Keterangan', 'rules' => 'nullable|string|max:2000'],
+                ],
+            ],
+            'galeri' => [
+                'model' => Gallery::class,
+                'label' => 'Galeri',
+                'singular' => 'foto',
+                'order' => [['taken_at', 'desc']],
+                'search' => ['title', 'caption'],
+                'columns' => ['image_url' => 'Foto', 'title' => 'Judul', 'category' => 'Kategori', 'taken_at' => 'Tanggal'],
+                'fields' => [
+                    'title' => ['type' => 'text', 'label' => 'Judul', 'rules' => 'required|string|max:255'],
+                    'category' => ['type' => 'select', 'label' => 'Kategori', 'options' => self::opts(['Kegiatan', 'Prestasi', 'Adiwiyata', 'GTK', 'Ekstrakurikuler']), 'rules' => 'required|string'],
+                    'caption' => ['type' => 'textarea', 'label' => 'Keterangan', 'rules' => 'nullable|string|max:1000'],
+                    'image_url' => ['type' => 'image', 'label' => 'Foto', 'rules' => 'required', 'dir' => 'gallery'],
+                    'grid_class' => ['type' => 'select', 'label' => 'Ukuran di beranda', 'options' => ['' => 'Normal', 'g1' => 'Besar (kiri)', 'g2' => 'Tinggi', 'g3' => 'Lebar', 'g5' => 'Lebar bawah'], 'rules' => 'nullable|in:g1,g2,g3,g5'],
+                    'taken_at' => ['type' => 'date', 'label' => 'Tanggal foto', 'rules' => 'nullable|date'],
+                ],
+            ],
+            'ekskul' => [
+                'model' => Extracurricular::class,
+                'label' => 'Ekstrakurikuler',
+                'singular' => 'ekskul',
+                'order' => [['name', 'asc']],
+                'search' => ['name', 'coach'],
+                'columns' => ['name' => 'Nama', 'category' => 'Kategori', 'schedule' => 'Jadwal'],
+                'fields' => [
+                    'name' => ['type' => 'text', 'label' => 'Nama ekskul', 'rules' => 'required|string|max:255'],
+                    'category' => ['type' => 'select', 'label' => 'Kategori', 'options' => self::opts(['Olahraga', 'Seni & Media', 'Sains & Lingkungan', 'Kepemimpinan', 'Keagamaan']), 'rules' => 'required|string'],
+                    'schedule' => ['type' => 'text', 'label' => 'Jadwal latihan', 'rules' => 'required|string|max:120'],
+                    'coach' => ['type' => 'text', 'label' => 'Pembina / pelatih', 'rules' => 'nullable|string|max:120'],
+                    'description' => ['type' => 'textarea', 'label' => 'Deskripsi', 'rules' => 'required|string|max:2000'],
+                    'achievement_highlight' => ['type' => 'text', 'label' => 'Prestasi unggulan', 'rules' => 'nullable|string|max:255'],
+                ],
+            ],
+            'jalur-spmb' => [
+                'model' => SpmbTrack::class,
+                'label' => 'Jalur SPMB',
+                'singular' => 'jalur',
+                'order' => [['quota_percent', 'desc']],
+                'search' => ['name'],
+                'columns' => ['name' => 'Jalur', 'quota_percent' => 'Kuota %', 'quota_seats' => 'Kursi', 'schedule' => 'Jadwal'],
+                'fields' => [
+                    'code' => ['type' => 'text', 'label' => 'Kode', 'rules' => 'required|alpha_dash|max:60|unique:spmb_tracks,code,{id}', 'hint' => 'Huruf kecil tanpa spasi, contoh: domisili. Dipakai simulator SPMB.'],
+                    'name' => ['type' => 'text', 'label' => 'Nama jalur', 'rules' => 'required|string|max:255'],
+                    'quota_percent' => ['type' => 'number', 'label' => 'Kuota (%)', 'rules' => 'required|integer|between:0,100'],
+                    'quota_seats' => ['type' => 'number', 'label' => 'Jumlah kursi', 'rules' => 'required|integer|min:0'],
+                    'schedule' => ['type' => 'text', 'label' => 'Jadwal pendaftaran', 'rules' => 'required|string|max:120'],
+                    'min_score_info' => ['type' => 'text', 'label' => 'Dasar seleksi', 'rules' => 'required|string|max:255'],
+                    'description' => ['type' => 'textarea', 'label' => 'Deskripsi', 'rules' => 'required|string|max:2000'],
+                    'requirements' => ['type' => 'lines', 'label' => 'Persyaratan', 'rules' => 'required|string', 'hint' => 'Satu syarat per baris.'],
+                ],
+            ],
+            'inbox-spmb' => [
+                'model' => SpmbInquiry::class,
+                'label' => 'Inbox SPMB',
+                'singular' => 'pertanyaan',
+                'creatable' => false,
+                'order' => [['created_at', 'desc']],
+                'search' => ['name', 'school_origin', 'question'],
+                'columns' => ['name' => 'Nama', 'school_origin' => 'Asal sekolah', 'track_interest' => 'Jalur', 'status' => 'Status', 'created_at' => 'Masuk'],
+                'fields' => [
+                    'name' => ['type' => 'readonly', 'label' => 'Nama'],
+                    'school_origin' => ['type' => 'readonly', 'label' => 'Asal sekolah'],
+                    'whatsapp' => ['type' => 'readonly', 'label' => 'WhatsApp', 'whatsapp' => true],
+                    'track_interest' => ['type' => 'readonly', 'label' => 'Jalur diminati'],
+                    'question' => ['type' => 'readonly', 'label' => 'Pertanyaan'],
+                    'status' => ['type' => 'select', 'label' => 'Status', 'options' => self::opts(['Baru', 'Diproses', 'Selesai']), 'rules' => 'required|in:Baru,Diproses,Selesai'],
+                ],
+            ],
+        ];
+    }
+
+    public static function get(string $key): array
+    {
+        $all = self::all();
+        abort_unless(isset($all[$key]), 404);
+
+        return $all[$key] + ['key' => $key, 'creatable' => true];
+    }
+
+    private static function opts(array $values): array
+    {
+        return array_combine($values, $values);
+    }
+}

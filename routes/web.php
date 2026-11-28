@@ -1,0 +1,59 @@
+<?php
+
+use App\Http\Controllers\Admin\AuthController;
+use App\Admin\AdminResources;
+use App\Http\Controllers\Admin\NewsController;
+use App\Http\Controllers\Admin\ResourceController;
+use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\SchoolPortalController;
+use Illuminate\Support\Facades\Route;
+
+Route::prefix('admin')->group(function () {
+    Route::middleware('guest')->group(function () {
+        Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+        Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
+    });
+
+    Route::middleware('auth')->name('admin.')->group(function () {
+        Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+        Route::redirect('/', '/admin/berita');
+        Route::resource('berita', NewsController::class)
+            ->parameters(['berita' => 'news'])
+            ->except('show')
+            ->names('news');
+        Route::post('/berita-impor', [SettingsController::class, 'importNews'])->name('news.import')->middleware('throttle:3,1');
+
+        Route::get('/pengaturan', [SettingsController::class, 'edit'])->name('settings.edit');
+        Route::put('/pengaturan', [SettingsController::class, 'update'])->name('settings.update');
+
+        $resources = implode('|', array_keys(AdminResources::all()));
+        Route::controller(ResourceController::class)
+            ->prefix('{resource}')
+            ->where(['resource' => $resources, 'id' => '[0-9]+'])
+            ->name('resource.')
+            ->group(function () {
+                Route::get('/', 'index')->name('index');
+                Route::get('/tambah', 'create')->name('create');
+                Route::post('/', 'store')->name('store');
+                Route::get('/{id}/ubah', 'edit')->name('edit');
+                Route::put('/{id}', 'update')->name('update');
+                Route::delete('/{id}', 'destroy')->name('destroy');
+            });
+    });
+});
+
+Route::controller(SchoolPortalController::class)->group(function () {
+    Route::get('/', 'home')->name('home');
+    Route::get('/profil', 'profil')->name('profil');
+    Route::get('/akademik', 'akademik')->name('akademik');
+    Route::get('/kesiswaan', 'kesiswaan')->name('kesiswaan');
+    Route::get('/guru', 'guru')->name('guru');
+    Route::get('/berita', 'beritaIndex')->name('berita.index');
+    Route::get('/berita/{slug}', 'beritaShow')->name('berita.show');
+    Route::get('/spmb', 'spmb')->name('spmb');
+    Route::get('/kontak', 'kontak')->name('kontak');
+
+    // Interactive JSON endpoints consumed by Vue 3 components
+    Route::get('/api/portal/search', 'apiSearch')->name('api.search');
+    Route::post('/api/portal/spmb-inquiry', 'apiStoreInquiry')->name('api.spmb.inquiry');
+});

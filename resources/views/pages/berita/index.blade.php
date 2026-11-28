@@ -1,0 +1,25 @@
+@extends('layouts.app')
+
+@section('title', 'Berita & Kabar Sekolah — SMAN 1 Kota Mojokerto')
+
+@section('content')
+<div class="page-hero">
+    <div class="wrap">
+        <div class="breadcrumb">
+            <a href="{{ route('home') }}">Beranda</a> &rsaquo; <span>Berita Sekolah</span>
+        </div>
+        <h1>Kabar dari Smansa</h1>
+        <p>Arsip berita kegiatan akademik, prestasi siswa, gerakan Adiwiyata, serta liputan media tentang SMAN 1 Kota Mojokerto.</p>
+    </div>
+</div>
+
+<section>
+    <div class="wrap">
+        <!-- Vue 3 Interactive News Explorer (Search, Category Filter, Source Filter) -->
+        <div
+            id="vue-news-explorer"
+            data-prop-initial-news='@json($allNews)'
+        ></div>
+    </div>
+</section>
+@endsection

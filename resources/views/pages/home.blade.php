@@ -1,0 +1,226 @@
+@extends('layouts.app')
+
+@section('title', 'SMAN 1 Kota Mojokerto — Smansa Pasti Bisa | Sekolah Adiwiyata Nasional')
+
+@section('content')
+<!-- Hero Section -->
+<section class="hero">
+    <img src="https://sman1mojokerto.sch.id/wp-content/uploads/2026/05/2.-Kepala-sekolah-dan-Wakil-Kepala-Sekolah-scaled.jpg" alt="Kepala sekolah dan wakil kepala sekolah SMAN 1 Kota Mojokerto di depan gedung sekolah" fetchpriority="high">
+    <a href="{{ route('spmb') }}" class="stamp" aria-label="Pendaftaran SPMB 2027 segera dibuka">
+        <small>Pendaftaran</small>
+        <strong>SPMB<br>2027</strong>
+        <em>segera dibuka</em>
+    </a>
+    <div class="wrap">
+        <div class="hero-badges">
+            <span class="badge">Akreditasi {{ $stats['accreditation'] }}</span>
+            <span class="badge">NPSN {{ $stats['npsn'] }}</span>
+            <span class="badge">Berdiri Sejak {{ $stats['founded_year'] }}</span>
+        </div>
+        <h1>Smansa pasti bisa.</h1>
+        <p>Sekolah menengah atas negeri di tengah Kota Mojokerto yang menyiapkan siswanya menembus perguruan tinggi, unggul berprestasi, dan peduli lingkungan.</p>
+        <div class="cta">
+            <a href="{{ route('spmb') }}" class="btn btn-sun">Lihat jalur pendaftaran</a>
+            <a href="{{ route('profil') }}" class="btn btn-ghost">Kenali sekolah kami</a>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Access Bar -->
+<nav class="quick" aria-label="Akses cepat layanan digital">
+    <div class="wrap">
+        <a href="{{ route('akademik') }}#layanan">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>
+            <div><b>E-Learning</b><span>Materi dan tugas kelas</span></div>
+        </a>
+        <a href="{{ route('akademik') }}#cbt">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 2.5 2.5L16 9"/></svg>
+            <div><b>Ujian CBT</b><span>Masuk ke ruang ujian</span></div>
+        </a>
+        <a href="{{ route('akademik') }}#kalender">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+            <div><b>Kalender akademik</b><span>Jadwal semester ini</span></div>
+        </a>
+        <a href="{{ route('akademik') }}#unduhan">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg>
+            <div><b>Unduhan</b><span>SK, jadwal, brosur</span></div>
+        </a>
+    </div>
+</nav>
+
+<!-- Key Figures -->
+<div class="figures">
+    <div class="wrap">
+        <div>
+            <h2>Sekolah yang tumbuh dari tahun ke tahun</h2>
+        </div>
+        <dl>
+            <div><dt>Siswa aktif</dt><dd>{{ $stats['active_students'] }}</dd></div>
+            <div><dt>Guru bersertifikat</dt><dd>{{ $stats['certified_teachers'] }}</dd></div>
+            <div><dt>Lolos PTN 2025</dt><dd>{{ $stats['ptn_accepted'] }}</dd></div>
+            <div><dt>Ekstrakurikuler</dt><dd>{{ $stats['extracurricular_count'] }}</dd></div>
+        </dl>
+    </div>
+</div>
+
+<!-- Featured News Highlight + Side News -->
+<section id="berita">
+    <div class="wrap">
+        <div class="head">
+            <div>
+                <h2>Kabar dari Smansa</h2>
+                <p class="lead">Kabar dari humas sekolah dan liputan media tentang SMAN 1 Kota Mojokerto, diperbarui otomatis.</p>
+            </div>
+            <a href="{{ route('berita.index') }}" class="more-link">Semua berita &rarr;</a>
+        </div>
+
+        @if($featuredNews)
+        <div class="news">
+            <a href="{{ route('berita.show', $featuredNews->slug) }}" class="card big">
+                <div class="ph">
+                    <img src="{{ $featuredNews->image_url }}" alt="{{ $featuredNews->title }}" loading="lazy">
+                </div>
+                <div style="display:flex;gap:8px;align-items:center">
+                    <span class="src {{ $featuredNews->source !== 'instagram' ? 'manual' : '' }}">
+                        @if($featuredNews->source === 'instagram')
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                        Dari Instagram
+                        @elseif($featuredNews->source === 'media')
+                        Liputan {{ $featuredNews->author }}
+                        @else
+                        Berita Sekolah
+                        @endif
+                    </span>
+                    <span class="level">{{ $featuredNews->category }}</span>
+                </div>
+                <h3>{{ $featuredNews->title }}</h3>
+                <p style="color:var(--muted);font-size:15px">{{ $featuredNews->excerpt }}</p>
+                <time class="date" datetime="{{ $featuredNews->published_at->format('Y-m-d') }}">
+                    {{ $featuredNews->published_at->translatedFormat('d F Y') }}
+                </time>
+            </a>
+
+            <div class="news-side">
+                @foreach($sideNews as $item)
+                <a href="{{ route('berita.show', $item->slug) }}" class="card">
+                    <div class="ph">
+                        <img src="{{ $item->image_url }}" alt="{{ $item->title }}" loading="lazy">
+                    </div>
+                    <div style="display:grid;gap:8px">
+                        <span class="src {{ $item->source !== 'instagram' ? 'manual' : '' }}" style="justify-self:start">
+                            @if($item->source === 'instagram')
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                            Dari Instagram
+                            @elseif($item->source === 'media')
+                            Liputan {{ $item->author }}
+                            @else
+                            Berita Sekolah
+                            @endif
+                        </span>
+                        <h3>{{ $item->title }}</h3>
+                        <time class="date" datetime="{{ $item->published_at->format('Y-m-d') }}">
+                            {{ $item->published_at->translatedFormat('d F Y') }}
+                        </time>
+                    </div>
+                </a>
+                @endforeach
+            </div>
+        </div>
+        @endif
+    </div>
+</section>
+
+<!-- Sambutan Kepala Sekolah -->
+<section class="welcome welcome-principal">
+    <div class="wrap">
+        <figure>
+            <img src="{{ $stats['principal_photo'] }}" alt="Foto {{ $stats['principal_name'] }}, {{ $stats['principal_role'] }}" loading="lazy">
+        </figure>
+        <div>
+            <span class="pill-leaf">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14Z"/><path d="M5 19 13 11"/></svg>
+                Sekolah Adiwiyata Nasional
+            </span>
+            <blockquote>“{{ $stats['principal_quote'] }}”</blockquote>
+            <cite>{{ $stats['principal_name'] }}<span>{{ $stats['principal_role'] }}</span></cite>
+            <a href="{{ route('profil') }}" class="btn btn-ink" style="margin-top:24px">Baca profil &amp; sambutan lengkap</a>
+        </div>
+    </div>
+</section>
+
+<!-- Prestasi (Vue Filterable Component) + Agenda -->
+<section id="prestasi">
+    <div class="wrap two">
+        <div>
+            <div class="head">
+                <h2>Prestasi terbaru</h2>
+                <a href="{{ route('kesiswaan') }}" class="more-link">Semua prestasi &rarr;</a>
+            </div>
+            <!-- Vue 3 Interactive Achievement Filter Island -->
+            <div
+                id="vue-achievement-board"
+                data-prop-initial-achievements='@json($achievements)'
+                data-prop-limit="5"
+            ></div>
+        </div>
+
+        <div id="agenda">
+            <div class="head">
+                <h2>Agenda</h2>
+                <a href="{{ route('akademik') }}#kalender" class="more-link">Kalender &rarr;</a>
+            </div>
+            <ul class="list agenda">
+                @foreach($agendas->take(4) as $agenda)
+                <li>
+                    <div class="day">
+                        <strong>{{ $agenda->event_date->format('d') }}</strong>
+                        <small>{{ $agenda->event_date->translatedFormat('M') }}</small>
+                    </div>
+                    <div>
+                        <b>{{ $agenda->title }}</b>
+                        <span>{{ $agenda->time_range }} &bull; {{ $agenda->location }}</span>
+                    </div>
+                </li>
+                @endforeach
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Galeri Kegiatan (Vue 3 Filterable Lightbox Component) -->
+<section style="padding-top:0">
+    <div class="wrap">
+        <div class="head">
+            <div>
+                <h2>Galeri kegiatan</h2>
+                <p class="lead">Klik foto untuk memperbesar dan melihat cerita di balik setiap kegiatan Smansa.</p>
+            </div>
+            <a href="{{ route('kesiswaan') }}" class="more-link">Kegiatan siswa &rarr;</a>
+        </div>
+
+        <div
+            id="vue-gallery-lightbox"
+            data-prop-initial-galleries='@json($galleries)'
+        ></div>
+    </div>
+</section>
+
+<!-- SPMB CTA Band -->
+<section class="spmb" id="spmb">
+    <div class="wrap">
+        <div>
+            <h2>Mau jadi bagian dari Smansa?</h2>
+            <p>Semua informasi SPMB ada di satu tempat: jalur, kuota, simulasi rekomendasi jalur, dan persyaratan. Ada pertanyaan? Tim kami siap membantu lewat WhatsApp.</p>
+            <div class="spmb-actions">
+                <a href="{{ route('spmb') }}" class="btn btn-ink">Buka panduan &amp; simulasi SPMB</a>
+                <a href="https://wa.me/{{ $stats['whatsapp_number'] }}" target="_blank" rel="noopener" class="btn btn-wa">Tanya via WhatsApp</a>
+            </div>
+        </div>
+        <ol class="steps">
+            <li>Pilih jalur: domisili, afirmasi, prestasi, atau mutasi</li>
+            <li>Siapkan dokumen dan daftar di spmbjatim.net</li>
+            <li>Pantau pengumuman dan lakukan daftar ulang</li>
+        </ol>
+    </div>
+</section>
+@endsection
