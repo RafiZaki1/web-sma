@@ -43,6 +43,25 @@ class LatestNewsSeeder extends Seeder
 
         return [
             [
+                'title' => 'SMAN 1 Kota Mojokerto, Sekolah dengan Siswa Lolos SNBP Terbanyak',
+                'match' => ['SMAN 1 Kota Mojokerto, sekolah dengan siswa lolos SNBP'],
+                'category' => 'Prestasi',
+                'source' => 'media',
+                'source_url' => 'https://radarmojokerto.jawapos.com/nasional/2304270002/sman-1-kota-mojokerto-sekolah-dengan-siswa-lolos-snbp-terbanyak',
+                'publisher' => 'Radar Mojokerto',
+                'author' => 'Radar Mojokerto',
+                'published_at' => '2023-04-27',
+                'featured' => true,
+                'image_url' => '/images/berita/snbp-2023.webp',
+                'image_credit' => 'Gedung SMAN 1 Kota Mojokerto. Foto: Sofan Kurniawan/JPRM',
+                'excerpt' => '49 siswa SMAN 1 Kota Mojokerto lolos SNBP 2023, terbanyak di Kota Mojokerto dan naik dua kali lipat dibanding tahun sebelumnya.',
+                'paragraphs' => [
+                    'Sebanyak 49 siswa SMAN 1 Kota Mojokerto diterima di perguruan tinggi negeri melalui Seleksi Nasional Berbasis Prestasi (SNBP) 2023. Menurut Kepala SMAN 1 Kota Mojokerto saat itu, Raden Imam Wahjudi, jumlah tersebut menjadikan Smansa sekolah dengan siswa terbanyak yang diterima SNBP di wilayah Kota Mojokerto.',
+                    'Para siswa diterima di Universitas Airlangga, Politeknik Elektronika Negeri Surabaya, Universitas Negeri Malang, UPN Veteran Jatim, Politeknik Negeri Malang, Universitas Negeri Surabaya, Universitas Trunojoyo Madura, Institut Teknologi Sepuluh Nopember, dan Universitas Negeri Jember. Program studinya beragam, antara lain Kebidanan, Rekayasa Multimedia, Pendidikan Fisika, Teknik Listrik, Sastra Inggris, Gizi, Farmasi, Hukum, Sistem Informasi, Teknik Sipil, Desain Komunikasi Visual, Akuntansi, dan Ilmu Komunikasi.',
+                    'Imam menyebut persentase kelolosan ini tertinggi se-Kota Mojokerto, dan jumlah siswa yang diterima naik dua kali lipat dibanding tahun sebelumnya, meski jumlah rombel Smansa lebih sedikit dibanding sekolah lain. Ia berharap capaian ini menambah semangat siswa kelas X dan XI agar jumlah siswa yang lolos PTN terus meningkat.',
+                ],
+            ],
+            [
                 'title' => 'SMAN 1 Mojokerto Torehkan Rentetan Prestasi Membanggakan',
                 'match' => ['SMAN 1 Mojokerto torehkan rentetan prestasi'],
                 'category' => 'Prestasi',
@@ -246,7 +265,13 @@ class LatestNewsSeeder extends Seeder
         if ($existing) {
             $existing->update($data);
         } else {
-            News::create($data + ['slug' => $this->uniqueSlug($item['title']), 'is_featured' => false, 'views' => 0]);
+            $existing = News::create($data + ['slug' => $this->uniqueSlug($item['title']), 'is_featured' => false, 'views' => 0]);
+        }
+
+        // Berita utama beranda: hanya satu yang boleh aktif.
+        if (! empty($item['featured'])) {
+            News::where('id', '!=', $existing->id)->update(['is_featured' => false]);
+            $existing->update(['is_featured' => true]);
         }
     }
 

@@ -3,7 +3,7 @@
 @section('title', 'Data Pendidik — SMAN 1 Kota Mojokerto')
 @section('meta_description', 'Kenali guru dan tenaga pendidik SMAN 1 Kota Mojokerto beserta mata pelajaran dan kata motivasi mereka.')
 
-@php($logo = '/images/logo-smansa.svg')
+@php($logo = '/images/logo-smansa.png')
 
 @section('content')
 <div class="page-hero">
