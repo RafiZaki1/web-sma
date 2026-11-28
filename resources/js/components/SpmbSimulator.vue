@@ -80,7 +80,7 @@
         </div>
 
         <div style="margin-top:16px;padding:16px;border-radius:14px;background:var(--sun-soft);border:1.5px solid var(--sun)">
-          <small style="font-weight:700;text-transform:uppercase;color:#6B5300">Rekomendasi Utama Anda:</small>
+          <small style="font-weight:700;text-transform:uppercase;color:var(--gold-ink)">Rekomendasi Utama Anda:</small>
           <h4 style="font-size:19px;margin-top:4px;color:var(--ink)">{{ recommendation.title }}</h4>
           <p style="font-size:14px;color:#3A3208;margin-top:4px">{{ recommendation.desc }}</p>
         </div>
