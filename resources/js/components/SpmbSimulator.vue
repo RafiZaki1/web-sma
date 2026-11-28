@@ -123,6 +123,9 @@
           <div v-if="submitSuccess" style="padding:12px 14px;border-radius:12px;background:var(--leaf-soft);color:var(--leaf);font-size:14px;font-weight:600;margin-bottom:14px">
             {{ submitSuccess }}
           </div>
+          <div v-if="submitError" role="alert" style="padding:12px 14px;border-radius:12px;background:var(--sun-soft);color:#5c4400;font-size:14px;font-weight:600;margin-bottom:14px">
+            {{ submitError }}
+          </div>
 
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <button type="submit" class="btn btn-ink" :disabled="submitting">
@@ -208,10 +211,12 @@ const form = reactive({
 
 const submitting = ref(false);
 const submitSuccess = ref('');
+const submitError = ref('');
 
 const submitInquiry = async () => {
   submitting.value = true;
   submitSuccess.value = '';
+  submitError.value = '';
   try {
     const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
     const res = await fetch('/api/portal/spmb-inquiry', {
@@ -223,11 +228,15 @@ const submitInquiry = async () => {
       },
       body: JSON.stringify(form),
     });
+    const data = await res.json().catch(() => ({}));
     if (res.ok) {
-      const data = await res.json();
       submitSuccess.value = data.message;
       form.question = '';
+    } else {
+      submitError.value = data.message || 'Pertanyaan belum terkirim. Silakan coba lagi atau hubungi lewat WhatsApp.';
     }
+  } catch (e) {
+    submitError.value = 'Koneksi bermasalah. Silakan hubungi Panitia SPMB lewat WhatsApp.';
   } finally {
     submitting.value = false;
   }

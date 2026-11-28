@@ -15,6 +15,9 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
+    // True on Vercel: content comes from a published snapshot; admin & forms are disabled.
+    'read_only' => (bool) env('READ_ONLY_MODE', false),
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment

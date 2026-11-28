@@ -19,6 +19,10 @@ class AuthController extends Controller
 
     public function login(Request $request): RedirectResponse
     {
+        if (config('app.read_only')) {
+            return back()->withErrors(['email' => 'Panel admin hanya tersedia di server lokal. Web online ini menampilkan salinan konten.']);
+        }
+
         $credentials = $request->validate([
             'email' => 'required|email',
             'password' => 'required|string',

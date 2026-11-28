@@ -22,4 +22,8 @@ $app = Application::configure(basePath: dirname(__DIR__))
         //
     })->create();
 
+if (getenv('VERCEL')) {
+    \App\Support\VercelRuntime::configure($app);
+}
+
 return $app;

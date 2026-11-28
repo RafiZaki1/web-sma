@@ -5,6 +5,12 @@
 @section('content')
 <div class="card" style="max-width:400px;margin:60px auto">
     <h1>Masuk Panel Admin</h1>
+    @if(config('app.read_only'))
+        <div class="flash" style="background:#fff4d1;border-color:#f5c518;color:#5c4400">
+            Ini web versi online (baca saja). Kelola konten lewat panel admin di komputer lokal,
+            lalu jalankan <code>php artisan portal:snapshot</code> dan push ke GitHub untuk memperbarui web ini.
+        </div>
+    @endif
     <form method="POST" action="{{ route('login') }}">
         @csrf
         <div class="field">

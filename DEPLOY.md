@@ -1,4 +1,33 @@
-# Menjalankan & Deploy (MySQL)
+# Menjalankan & Deploy
+
+Database utama: **MySQL** (Laragon di komputer lokal). Web online di **Vercel** membaca salinan isi
+database yang ikut di repo, tanpa database online.
+
+## Vercel (tanpa database online)
+
+Vercel tidak punya server database dan filesystem-nya hanya-baca, jadi web di sana berjalan
+**baca saja**: semua halaman tampil, tetapi login admin dan formulir SPMB dinonaktifkan
+(pengunjung diarahkan ke WhatsApp). Isi web dikelola di admin lokal.
+
+Pengaturan Vercel (sekali saja): Settings → Build and Deployment → *Framework Preset* = **Other**.
+Tidak perlu environment variable apa pun; semuanya sudah diatur di `vercel.json`.
+
+**Alur update konten:**
+
+1. Ubah isi lewat admin lokal (`http://localhost/sman1-mojokerto/public/admin` atau `php artisan serve`).
+   Untuk mengambil berita terbaru, tekan **↻ Impor sekarang** di menu Berita.
+2. Ekspor isi ke file database untuk Vercel:
+   ```
+   php artisan portal:snapshot
+   ```
+   (menyalin semua konten + foto upload; akun admin dan pertanyaan SPMB tidak ikut)
+3. Kirim ke GitHub, Vercel otomatis deploy ulang:
+   ```
+   git add -A
+   git commit -m "Update konten"
+   git push
+   ```
+
 
 ## Lokal (Laragon)
 

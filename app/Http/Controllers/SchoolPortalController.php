@@ -166,6 +166,12 @@ class SchoolPortalController extends Controller
 
     public function apiStoreInquiry(Request $request): JsonResponse
     {
+        if (config('app.read_only')) {
+            return response()->json([
+                'message' => 'Formulir online sedang tidak aktif. Silakan kirim pertanyaan lewat tombol WhatsApp Panitia SPMB.',
+            ], 503);
+        }
+
         $validated = $request->validate([
             'name' => 'required|string|max:120',
             'school_origin' => 'required|string|max:120',
