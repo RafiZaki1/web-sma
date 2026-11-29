@@ -3,60 +3,77 @@
 @section('title', 'Kelola Berita')
 
 @section('content')
-<div class="card">
-    <div class="row">
-        <h1 style="margin:0">Berita ({{ $news->total() }})</h1>
-        <div class="actions">
-            <form method="GET" class="actions">
-                <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari judul…" aria-label="Cari judul berita" style="width:200px">
-                <select name="status" aria-label="Filter status" style="width:auto">
-                    <option value="">Semua</option>
-                    <option value="imported" @selected(request('status') === 'imported')>Hasil impor</option>
-                    <option value="hidden" @selected(request('status') === 'hidden')>Disembunyikan</option>
-                </select>
-                <button class="btn btn-light" type="submit">Cari</button>
-            </form>
+<div class="stack">
+    <div class="pagetitle">
+        <div>
+            <h1 class="pagetitle__title">Berita</h1>
+            <p class="pagetitle__subtitle">Tulis berita sekolah atau impor otomatis dari situs sekolah &amp; Google News.</p>
+        </div>
+        <div class="pagetitle__action">
             <form method="POST" action="{{ route('admin.news.import') }}">
                 @csrf
-                <button class="btn btn-light" type="submit" title="Ambil berita terbaru dari situs sekolah &amp; Google News">↻ Impor sekarang</button>
+                <button class="adm-btn adm-btn--ghost" type="submit" title="Ambil berita terbaru dari situs sekolah &amp; Google News"><x-admin.icon name="refresh" :size="18" />Impor sekarang</button>
             </form>
-            <a href="{{ route('admin.news.create') }}" class="btn">+ Tambah berita</a>
+            <a href="{{ route('admin.news.create') }}" class="adm-btn adm-btn--normal"><x-admin.icon name="plus" :size="18" />Tambah berita</a>
         </div>
     </div>
 
-    <table>
-        <thead>
-            <tr><th class="hide-sm">Gambar</th><th>Judul</th><th class="hide-sm">Kategori</th><th>Tanggal</th><th class="hide-sm">Dibaca</th><th></th></tr>
-        </thead>
-        <tbody>
-        @forelse($news as $item)
-            <tr>
-                <td class="hide-sm"><img src="{{ $item->image_url }}" alt=""></td>
-                <td>
-                    <a href="{{ route('berita.show', $item->slug) }}" target="_blank" rel="noopener">{{ $item->title }}</a>
-                    @if($item->is_featured) <span class="tag tag-star">Utama</span>@endif
-                    @if(!$item->is_published) <span class="tag" style="background:#fde8e8;color:#912018">Disembunyikan</span>@endif
-                    @if($item->source_url) <span class="tag">Impor: {{ $item->author }}</span>@endif
-                </td>
-                <td class="hide-sm"><span class="tag">{{ $item->category }}</span></td>
-                <td>{{ $item->published_at->translatedFormat('d M Y') }}</td>
-                <td class="hide-sm">{{ $item->views }}</td>
-                <td>
-                    <div class="actions">
-                        <a href="{{ route('admin.news.edit', $item) }}" class="btn btn-light">Ubah</a>
-                        <form method="POST" action="{{ route('admin.news.destroy', $item) }}" onsubmit="return confirm('Hapus berita ini?')">
-                            @csrf @method('DELETE')
-                            <button class="btn btn-danger" type="submit">Hapus</button>
-                        </form>
-                    </div>
-                </td>
-            </tr>
-        @empty
-            <tr><td colspan="6">Belum ada berita. <a href="{{ route('admin.news.create') }}">Tambah berita pertama</a>.</td></tr>
-        @endforelse
-        </tbody>
-    </table>
+    <section class="app-card tablelist">
+        <form method="GET" class="tablelist__toolbar">
+            <div class="tablelist__filters">
+                <div class="search-wrap">
+                    <x-admin.icon name="search" :size="18" />
+                    <input type="search" name="q" value="{{ request('q') }}" placeholder="Cari judul berita…" aria-label="Cari judul berita">
+                </div>
+                <select name="status" aria-label="Filter status" onchange="this.form.submit()">
+                    <option value="">Semua berita</option>
+                    <option value="imported" @selected(request('status') === 'imported')>Hasil impor</option>
+                    <option value="hidden" @selected(request('status') === 'hidden')>Disembunyikan</option>
+                </select>
+                <button class="adm-btn adm-btn--ghost" type="submit">Cari</button>
+            </div>
+            <span class="tablelist__count">{{ $news->total() }} berita</span>
+        </form>
 
-    <div style="margin-top:18px">{{ $news->links() }}</div>
+        <div class="tablelist__scroll">
+            <table>
+                <thead>
+                    <tr><th>Gambar</th><th>Judul</th><th>Kategori</th><th>Tanggal</th><th>Dibaca</th><th><span class="sr-only">Aksi</span></th></tr>
+                </thead>
+                <tbody>
+                @forelse($news as $item)
+                    <tr>
+                        <td><img class="thumb" src="{{ $item->image_url }}" alt="" loading="lazy"></td>
+                        <td>
+                            <a class="tablelist__title" href="{{ route('berita.show', $item->slug) }}" target="_blank" rel="noopener">{{ $item->title }}</a>
+                            @if($item->is_featured || !$item->is_published || $item->source_url)
+                                <div class="tablelist__tags">
+                                    @if($item->is_featured)<span class="badge badge--amber">Berita utama</span>@endif
+                                    @if(!$item->is_published)<span class="badge badge--red">Disembunyikan</span>@endif
+                                    @if($item->source_url)<span class="badge badge--gray">Impor: {{ $item->author }}</span>@endif
+                                </div>
+                            @endif
+                        </td>
+                        <td><span class="badge badge--blue">{{ $item->category }}</span></td>
+                        <td class="num" style="white-space:nowrap">{{ $item->published_at->translatedFormat('d M Y') }}</td>
+                        <td class="num">{{ number_format($item->views, 0, ',', '.') }}</td>
+                        <td>
+                            <div class="row-actions">
+                                <a href="{{ route('admin.news.edit', $item) }}" class="adm-icon-btn" aria-label="Ubah {{ $item->title }}" title="Ubah"><x-admin.icon name="pencil" :size="18" /></a>
+                                <form method="POST" action="{{ route('admin.news.destroy', $item) }}" onsubmit="return confirm('Hapus berita ini? Tindakan ini tidak bisa dibatalkan.')">
+                                    @csrf @method('DELETE')
+                                    <button class="adm-icon-btn adm-icon-btn--danger" type="submit" aria-label="Hapus {{ $item->title }}" title="Hapus"><x-admin.icon name="trash" :size="18" /></button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                @empty
+                    <tr><td colspan="6" class="tablelist__empty">Belum ada berita. <a href="{{ route('admin.news.create') }}">Tambah berita pertama</a>.</td></tr>
+                @endforelse
+                </tbody>
+            </table>
+        </div>
+        @if($news->hasPages())<div class="tablelist__foot">{{ $news->links('admin.partials.pagination') }}</div>@endif
+    </section>
 </div>
 @endsection

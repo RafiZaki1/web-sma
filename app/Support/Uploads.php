@@ -17,9 +17,10 @@ class Uploads
         return (string) config('filesystems.uploads', 'public');
     }
 
+    /** On Vercel the local disk lives in /tmp and is wiped, so uploads need S3-compatible storage there. */
     public static function enabled(): bool
     {
-        return true;
+        return ! getenv('VERCEL') || self::disk() !== 'public';
     }
 
     public static function store(UploadedFile $file, string $dir): string

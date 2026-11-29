@@ -1,6 +1,7 @@
 import './bootstrap';
 import { createApp } from 'vue';
 import PortalSearchModal from './components/PortalSearchModal.vue';
+import ThemeSwitcher from './components/ThemeSwitcher.vue';
 import NewsExplorer from './components/NewsExplorer.vue';
 import AchievementBoard from './components/AchievementBoard.vue';
 import GalleryLightbox from './components/GalleryLightbox.vue';
@@ -82,6 +83,7 @@ const initMotion = () => {
 
 document.addEventListener('DOMContentLoaded', () => {
     mountIsland('#vue-portal-search', PortalSearchModal);
+    mountIsland('#vue-theme-switcher', ThemeSwitcher);
     mountIsland('#vue-news-explorer', NewsExplorer);
     mountIsland('#vue-achievement-board', AchievementBoard);
     mountIsland('#vue-gallery-lightbox', GalleryLightbox);

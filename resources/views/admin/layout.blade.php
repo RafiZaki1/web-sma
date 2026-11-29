@@ -5,63 +5,127 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
     <title>@yield('title', 'Panel Admin') — SMAN 1 Kota Mojokerto</title>
-    <style>
-        *{box-sizing:border-box}
-        body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f4f6f8;color:#1c2430;font-size:15px}
-        a{color:#0b5cad}
-        .top{background:#12324f;color:#fff;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
-        .top a,.top button{color:#fff;text-decoration:none}
-        .top nav{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-        .top nav a.on{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
-        @media(max-width:900px){.top{flex-direction:column;align-items:flex-start}}
-        .top button{background:none;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:6px 12px;cursor:pointer;font:inherit}
-        main{max-width:1100px;margin:28px auto;padding:0 20px}
-        .card{background:#fff;border:1px solid #dde3ea;border-radius:10px;padding:24px}
-        h1{font-size:22px;margin:0 0 18px}
-        .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-        .btn{display:inline-block;background:#0b5cad;color:#fff;border:0;border-radius:6px;padding:9px 16px;font:inherit;cursor:pointer;text-decoration:none}
-        .btn:hover{background:#094b8e}
-        .btn-light{background:#e8edf3;color:#1c2430}.btn-light:hover{background:#d8e0e9}
-        .btn-danger{background:#b42318}.btn-danger:hover{background:#912018}
-        .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f5b70a;outline-offset:2px}
-        table{width:100%;border-collapse:collapse}
-        th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #e6eaef;vertical-align:middle}
-        th{font-size:13px;color:#5a6675;font-weight:600}
-        td img{width:72px;height:50px;object-fit:cover;border-radius:6px;background:#e8edf3}
-        .tag{display:inline-block;background:#e8f1fb;color:#0b4a8a;border-radius:99px;padding:2px 10px;font-size:12px}
-        .tag-star{background:#fff4d1;color:#7a5300}
-        label{display:block;font-weight:600;margin-bottom:6px}
-        input[type=text],input[type=email],input[type=password],input[type=url],input[type=date],select,textarea{width:100%;padding:9px 11px;border:1px solid #c5cfd9;border-radius:6px;font:inherit;background:#fff}
-        textarea{min-height:90px;resize:vertical}
-        .field{margin-bottom:16px}
-        .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-        @media(max-width:700px){.grid2{grid-template-columns:1fr}.hide-sm{display:none}}
-        .hint{font-size:13px;color:#5a6675;margin-top:4px}
-        .err{color:#b42318;font-size:13px;margin-top:4px}
-        .flash{background:#e7f6ec;border:1px solid #a6dcb7;color:#14532d;padding:10px 14px;border-radius:6px;margin-bottom:18px}
-        .actions{display:flex;gap:8px;flex-wrap:wrap}
-        nav[role=navigation] svg{width:18px}
-    </style>
+    <link rel="icon" href="/images/logo-smansa.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    @include('admin.partials.styles')
 </head>
 <body>
 @auth
-<div class="top">
-    <strong>Admin Smansa</strong>
-    <nav>
-        <a href="{{ route('admin.news.index') }}" @class(['on' => request()->routeIs('admin.news.*')])>Berita</a>
-        @foreach(\App\Admin\AdminResources::all() as $key => $res)
-            <a href="{{ route('admin.resource.index', $key) }}" @class(['on' => request()->route('resource') === $key])>{{ $res['label'] }}@if($key === 'inbox-spmb' && ($baru = \App\Models\SpmbInquiry::where('status', 'Baru')->count())) <span class="tag tag-star">{{ $baru }}</span>@endif</a>
-        @endforeach
-        <a href="{{ route('admin.settings.edit') }}" @class(['on' => request()->routeIs('admin.settings.*')])>Pengaturan</a>
-        <a href="{{ route('admin.password.edit') }}" @class(['on' => request()->routeIs('admin.password.*')])>Akun</a>
-        <a href="{{ route('home') }}" target="_blank" rel="noopener">Lihat situs</a>
-        <form method="POST" action="{{ route('admin.logout') }}">@csrf<button type="submit">Keluar</button></form>
-    </nav>
+@php
+    $user = auth()->user();
+    $initials = collect(preg_split('/\s+/', trim($user->name ?: 'Admin')))->filter()->take(2)->map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)))->implode('');
+    $inboxNew = \App\Models\SpmbInquiry::where('status', 'Baru')->count();
+    $resources = \App\Admin\AdminResources::all();
+    $res = fn (string $key, string $icon) => ['label' => $resources[$key]['label'], 'href' => route('admin.resource.index', $key), 'icon' => $icon, 'on' => request()->route('resource') === $key];
+    $menu = [
+        'Menu Utama' => [
+            ['label' => 'Dashboard', 'href' => route('admin.dashboard'), 'icon' => 'dashboard', 'on' => request()->routeIs('admin.dashboard')],
+        ],
+        'Kelola Konten' => [
+            ['label' => 'Berita', 'href' => route('admin.news.index'), 'icon' => 'news', 'on' => request()->routeIs('admin.news.*')],
+            $res('prestasi', 'trophy'),
+            $res('guru', 'users'),
+            $res('agenda', 'calendar'),
+            $res('galeri', 'image'),
+            $res('ekskul', 'run'),
+        ],
+        'SPMB' => [
+            $res('jalur-spmb', 'route'),
+            $res('inbox-spmb', 'inbox') + ['badge' => $inboxNew ? $inboxNew.' baru' : null],
+        ],
+        'Sistem' => [
+            ['label' => 'Pengaturan Sekolah', 'href' => route('admin.settings.edit'), 'icon' => 'sliders', 'on' => request()->routeIs('admin.settings.*')],
+            ['label' => 'Akun & Kata Sandi', 'href' => route('admin.password.edit'), 'icon' => 'key', 'on' => request()->routeIs('admin.password.*')],
+            ['label' => 'Lihat Website', 'href' => route('home'), 'icon' => 'external', 'on' => false, 'external' => true],
+        ],
+    ];
+@endphp
+<div class="app-shell">
+    <div class="sidebar-overlay" data-sidebar-close aria-hidden="true"></div>
+
+    <aside class="app-sidebar" id="admin-sidebar" aria-label="Menu admin">
+        <div class="sidebar-header">
+            <a href="{{ route('admin.dashboard') }}" class="sidebar-brand">
+                <img src="/images/logo-smansa.png" alt="" width="42" height="42">
+                <span><strong>SMAN 1 Mojokerto</strong><small>Panel Admin</small></span>
+            </a>
+            <button type="button" class="sidebar-close-btn" data-sidebar-close aria-label="Tutup menu"><x-admin.icon name="x" :size="18" /></button>
+        </div>
+
+        <nav class="sidebar-nav-scroll">
+            @foreach($menu as $group => $items)
+                <p class="sidebar-section-title">{{ $group }}</p>
+                <ul class="sidebar-menu">
+                    @foreach($items as $item)
+                        <li>
+                            <a href="{{ $item['href'] }}" @class(['sidebar-menu-btn', 'active' => $item['on']])
+                               @if($item['on']) aria-current="page" @endif
+                               @if(!empty($item['external'])) target="_blank" rel="noopener" @endif>
+                                <x-admin.icon :name="$item['icon']" />
+                                <span>{{ $item['label'] }}</span>
+                                @if(!empty($item['badge']))<span class="sidebar-menu-badge">{{ $item['badge'] }}</span>@endif
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
+            @endforeach
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="sidebar-user-avatar" aria-hidden="true">{{ $initials ?: 'A' }}</span>
+            <span style="min-width:0">
+                <span class="sidebar-user-name">{{ $user->name }}</span>
+                <span class="sidebar-user-role">Administrator</span>
+            </span>
+            <form method="POST" action="{{ route('admin.logout') }}">
+                @csrf
+                <button type="submit" class="sidebar-logout-btn" aria-label="Keluar" title="Keluar"><x-admin.icon name="logout" :size="18" /></button>
+            </form>
+        </div>
+    </aside>
+
+    <div class="app-content">
+        <header class="app-topbar">
+            <div class="app-topbar__left">
+                <button type="button" data-sidebar-open aria-label="Buka menu" aria-controls="admin-sidebar" aria-expanded="false"><x-admin.icon name="menu" /></button>
+                <a href="{{ route('admin.dashboard') }}" class="sidebar-brand">
+                    <img src="/images/logo-smansa.png" alt="" width="34" height="34">
+                    <span><strong>SMAN 1 Mojokerto</strong><small>Panel Admin</small></span>
+                </a>
+            </div>
+            <form method="POST" action="{{ route('admin.logout') }}">
+                @csrf
+                <button type="submit" aria-label="Keluar" title="Keluar"><x-admin.icon name="logout" :size="18" /></button>
+            </form>
+        </header>
+
+        <main class="app-main">
+            @if(session('status'))<div class="flash" role="status"><x-admin.icon name="check" :size="18" />{{ session('status') }}</div>@endif
+            @yield('content')
+        </main>
+    </div>
 </div>
-@endauth
-<main>
-    @if(session('status'))<div class="flash" role="status">{{ session('status') }}</div>@endif
+<script>
+(() => {
+    const sidebar = document.getElementById('admin-sidebar');
+    const overlay = document.querySelector('.sidebar-overlay');
+    const opener = document.querySelector('[data-sidebar-open]');
+    const setOpen = (open) => {
+        sidebar.classList.toggle('is-open', open);
+        overlay.classList.toggle('is-open', open);
+        opener?.setAttribute('aria-expanded', String(open));
+        document.body.style.overflow = open ? 'hidden' : '';
+    };
+    opener?.addEventListener('click', () => setOpen(true));
+    document.querySelectorAll('[data-sidebar-close]').forEach((el) => el.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false));
+})();
+</script>
+@stack('scripts')
+@else
     @yield('content')
-</main>
+@endauth
 </body>
 </html>

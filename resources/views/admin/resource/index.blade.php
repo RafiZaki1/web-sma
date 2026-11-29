@@ -2,63 +2,94 @@
 
 @section('title', $def['label'])
 
+@php
+    $statusVariant = ['Baru' => 'red', 'Diproses' => 'blue', 'Selesai' => 'green'];
+    $subtitles = [
+        'prestasi' => 'Daftar juara lomba siswa yang tampil di papan prestasi.',
+        'guru' => 'Kartu pendidik di halaman Guru & Tendik.',
+        'agenda' => 'Kegiatan sekolah yang tampil di kalender beranda.',
+        'galeri' => 'Foto kegiatan untuk galeri beranda.',
+        'ekskul' => 'Ekstrakurikuler resmi beserta jadwal dan pembina.',
+        'jalur-spmb' => 'Jalur penerimaan, kuota, dan persyaratan SPMB.',
+        'inbox-spmb' => 'Pertanyaan calon siswa dan orang tua dari formulir SPMB.',
+    ];
+@endphp
+
 @section('content')
-<div class="card">
-    <div class="row">
-        <h1 style="margin:0">{{ $def['label'] }} ({{ $items->total() }})</h1>
-        <div class="actions">
-            <form method="GET" class="actions">
-                <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari…" aria-label="Cari {{ $def['label'] }}" style="width:220px">
-                <button class="btn btn-light" type="submit">Cari</button>
-            </form>
-            @if($def['creatable'])
-                <a href="{{ route('admin.resource.create', $def['key']) }}" class="btn">+ Tambah {{ $def['singular'] }}</a>
-            @endif
+<div class="stack">
+    <div class="pagetitle">
+        <div>
+            <h1 class="pagetitle__title">{{ $def['label'] }}</h1>
+            @isset($subtitles[$def['key']])<p class="pagetitle__subtitle">{{ $subtitles[$def['key']] }}</p>@endisset
         </div>
+        @if($def['creatable'])
+            <div class="pagetitle__action">
+                <a href="{{ route('admin.resource.create', $def['key']) }}" class="adm-btn adm-btn--normal"><x-admin.icon name="plus" :size="18" />Tambah {{ $def['singular'] }}</a>
+            </div>
+        @endif
     </div>
 
-    <div style="overflow-x:auto">
-    <table>
-        <thead>
-            <tr>
-                @foreach($def['columns'] as $col => $heading)<th>{{ $heading }}</th>@endforeach
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-        @forelse($items as $item)
-            <tr>
-                @foreach($def['columns'] as $col => $heading)
-                    @php($val = $item->{$col})
-                    <td>
-                        @if(($def['fields'][$col]['type'] ?? null) === 'image')
-                            <img src="{{ $val }}" alt="">
-                        @elseif($val instanceof \DateTimeInterface)
-                            {{ $val->translatedFormat('d M Y') }}
-                        @elseif($col === 'status')
-                            <span class="tag {{ $val === 'Baru' ? 'tag-star' : '' }}">{{ $val }}</span>
-                        @else
-                            {{ \Illuminate\Support\Str::limit((string) $val, 70) }}
-                        @endif
-                    </td>
-                @endforeach
-                <td>
-                    <div class="actions">
-                        <a href="{{ route('admin.resource.edit', [$def['key'], $item->id]) }}" class="btn btn-light">{{ $def['creatable'] ? 'Ubah' : 'Buka' }}</a>
-                        <form method="POST" action="{{ route('admin.resource.destroy', [$def['key'], $item->id]) }}" onsubmit="return confirm('Hapus data ini?')">
-                            @csrf @method('DELETE')
-                            <button class="btn btn-danger" type="submit">Hapus</button>
-                        </form>
-                    </div>
-                </td>
-            </tr>
-        @empty
-            <tr><td colspan="{{ count($def['columns']) + 1 }}">Belum ada data.</td></tr>
-        @endforelse
-        </tbody>
-    </table>
-    </div>
+    <section class="app-card tablelist">
+        <form method="GET" class="tablelist__toolbar">
+            <div class="tablelist__filters">
+                <div class="search-wrap">
+                    <x-admin.icon name="search" :size="18" />
+                    <input type="search" name="q" value="{{ request('q') }}" placeholder="Cari {{ strtolower($def['label']) }}…" aria-label="Cari {{ $def['label'] }}">
+                </div>
+                <button class="adm-btn adm-btn--ghost" type="submit">Cari</button>
+            </div>
+            <span class="tablelist__count">{{ $items->total() }} data</span>
+        </form>
 
-    <div style="margin-top:18px">{{ $items->links() }}</div>
+        <div class="tablelist__scroll">
+            <table>
+                <thead>
+                    <tr>
+                        @foreach($def['columns'] as $col => $heading)<th>{{ $heading }}</th>@endforeach
+                        <th><span class="sr-only">Aksi</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                @forelse($items as $item)
+                    <tr>
+                        @foreach($def['columns'] as $col => $heading)
+                            @php($val = $item->{$col})
+                            <td>
+                                @if(($def['fields'][$col]['type'] ?? null) === 'image')
+                                    @if($val)<img class="thumb" src="{{ $val }}" alt="" loading="lazy">@else<span class="muted">—</span>@endif
+                                @elseif($val instanceof \DateTimeInterface)
+                                    <span class="num" style="white-space:nowrap">{{ $val->translatedFormat('d M Y') }}</span>
+                                @elseif($col === 'status')
+                                    <span class="badge badge--{{ $statusVariant[$val] ?? 'gray' }}">{{ $val }}</span>
+                                @elseif(in_array($col, ['category', 'level']))
+                                    <span class="badge badge--blue">{{ $val }}</span>
+                                @elseif($loop->first)
+                                    <span class="tablelist__title">{{ \Illuminate\Support\Str::limit((string) $val, 70) }}</span>
+                                @else
+                                    {{ \Illuminate\Support\Str::limit((string) $val, 70) }}
+                                @endif
+                            </td>
+                        @endforeach
+                        <td>
+                            <div class="row-actions">
+                                <a href="{{ route('admin.resource.edit', [$def['key'], $item->id]) }}" class="adm-icon-btn"
+                                   aria-label="{{ $def['creatable'] ? 'Ubah' : 'Buka' }}" title="{{ $def['creatable'] ? 'Ubah' : 'Buka' }}">
+                                    <x-admin.icon :name="$def['creatable'] ? 'pencil' : 'eye'" :size="18" />
+                                </a>
+                                <form method="POST" action="{{ route('admin.resource.destroy', [$def['key'], $item->id]) }}" onsubmit="return confirm('Hapus data ini? Tindakan ini tidak bisa dibatalkan.')">
+                                    @csrf @method('DELETE')
+                                    <button class="adm-icon-btn adm-icon-btn--danger" type="submit" aria-label="Hapus" title="Hapus"><x-admin.icon name="trash" :size="18" /></button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                @empty
+                    <tr><td colspan="{{ count($def['columns']) + 1 }}" class="tablelist__empty">Belum ada data{{ $def['creatable'] ? '. Tambahkan data pertama dengan tombol di atas.' : '.' }}</td></tr>
+                @endforelse
+                </tbody>
+            </table>
+        </div>
+        @if($items->hasPages())<div class="tablelist__foot">{{ $items->links('admin.partials.pagination') }}</div>@endif
+    </section>
 </div>
 @endsection

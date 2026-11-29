@@ -17,7 +17,7 @@
     <div v-if="isOpen" class="modal-backdrop" @click.self="closeModal">
       <div class="modal-card" role="dialog" aria-modal="true" aria-label="Pencarian cepat Smansa">
         <div style="display:flex;gap:12px;align-items:center;border-bottom:1.5px solid var(--line);padding-bottom:14px">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2.2">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--heading)" stroke-width="2.2">
             <circle cx="11" cy="11" r="7" />
             <path d="m20 20-3.5-3.5" />
           </svg>
@@ -27,7 +27,7 @@
             @input="onInput"
             type="search"
             placeholder="Ketik berita, prestasi, ekskul, atau jadwal SPMB..."
-            style="flex:1;border:0;font-size:17px;font-family:var(--body);outline:none;color:var(--text)"
+            style="flex:1;border:0;background:transparent;font-size:17px;font-family:var(--body);outline:none;color:var(--text)"
           />
           <button type="button" class="pill-btn" @click="closeModal">Tutup (Esc)</button>
         </div>
@@ -42,7 +42,7 @@
             <small style="font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em">Berita &amp; Artikel</small>
             <ul class="list" style="margin-top:8px">
               <li v-for="item in results.news" :key="'n-'+item.id" style="padding:12px 0;grid-template-columns:1fr auto">
-                <a :href="'/berita/' + item.slug" style="font-weight:600;color:var(--ink)">
+                <a :href="'/berita/' + item.slug" style="font-weight:600;color:var(--heading)">
                   {{ item.title }}
                 </a>
                 <span class="level">{{ item.category }}</span>

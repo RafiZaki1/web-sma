@@ -4,13 +4,20 @@
 @section('title', ($editing ? 'Ubah ' : 'Tambah ').$def['singular'])
 
 @section('content')
-<div class="card">
-    <h1>{{ $editing ? ($def['creatable'] ? 'Ubah ' : 'Detail ') : 'Tambah ' }}{{ $def['singular'] }}</h1>
+<div class="stack">
+<div class="pagetitle">
+    <div>
+        <a href="{{ route('admin.resource.index', $def['key']) }}" class="pagetitle__crumb"><x-admin.icon name="back" :size="16" />{{ $def['label'] }}</a>
+        <h1 class="pagetitle__title">{{ $editing ? ($def['creatable'] ? 'Ubah ' : 'Detail ') : 'Tambah ' }}{{ $def['singular'] }}</h1>
+    </div>
+</div>
+<div class="app-card form-card">
 
     <form method="POST" enctype="multipart/form-data"
           action="{{ $editing ? route('admin.resource.update', [$def['key'], $item->id]) : route('admin.resource.store', $def['key']) }}">
         @csrf
         @if($editing) @method('PUT') @endif
+        <div class="card-pad">
 
         @foreach($def['fields'] as $name => $field)
             @php($value = old($name, $item->{$name}))
@@ -18,7 +25,7 @@
                 @switch($field['type'])
                     @case('readonly')
                         <label>{{ $field['label'] }}</label>
-                        <div style="white-space:pre-wrap;background:#f4f6f8;border-radius:6px;padding:9px 11px">@if(!empty($field['whatsapp']))<a href="https://wa.me/{{ preg_replace('/\D/', '', preg_replace('/^0/', '62', (string) $value)) }}" target="_blank" rel="noopener">{{ $value }}</a>@else{{ $value }}@endif</div>
+                        <div class="readonly">@if(!empty($field['whatsapp']))<a href="https://wa.me/{{ preg_replace('/\D/', '', preg_replace('/^0/', '62', (string) $value)) }}" target="_blank" rel="noopener">{{ $value }}</a>@else{{ $value }}@endif</div>
                         @break
 
                     @case('textarea')
@@ -56,7 +63,7 @@
                                        value="{{ $value }}">
                             </div>
                         </div>
-                        @if($item->{$name})<img src="{{ $item->{$name} }}" alt="" style="max-width:220px;border-radius:8px;margin-top:10px">@endif
+                        @if($item->{$name})<img src="{{ $item->{$name} }}" alt="" class="preview-img">@endif
                         @error($name.'_file')<div class="err">{{ $message }}</div>@enderror
                         @break
 
@@ -70,10 +77,12 @@
             </div>
         @endforeach
 
-        <div class="actions">
-            <button type="submit" class="btn">Simpan</button>
-            <a href="{{ route('admin.resource.index', $def['key']) }}" class="btn btn-light">Kembali</a>
+        </div>
+        <div class="form-footer">
+            <a href="{{ route('admin.resource.index', $def['key']) }}" class="adm-btn adm-btn--ghost">Kembali</a>
+            <button type="submit" class="adm-btn adm-btn--normal">Simpan</button>
         </div>
     </form>
+</div>
 </div>
 @endsection

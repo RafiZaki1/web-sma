@@ -24,7 +24,7 @@
 
 <section>
     <div class="wrap two" style="align-items:start">
-        <article style="background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden">
+        <article style="background:var(--paper);border:1px solid var(--line);border-radius:24px;overflow:hidden">
             <figure style="margin:0">
                 <div style="aspect-ratio:16/9;background:var(--sky);overflow:hidden">
                     <img src="{{ $news->image_url }}" alt="{{ $news->image_credit ? \Illuminate\Support\Str::before($news->image_credit, ' Foto:') : $news->title }}" style="width:100%;height:100%;object-fit:cover">
@@ -34,7 +34,7 @@
                 @endif
             </figure>
             <div style="padding:32px;display:grid;gap:18px;font-size:17px;line-height:1.75;color:var(--text)">
-                <p style="font-weight:600;color:var(--ink);font-size:18px">{{ $news->excerpt }}</p>
+                <p style="font-weight:600;color:var(--heading);font-size:18px">{{ $news->excerpt }}</p>
                 {!! $news->content !!}
 
                 <div style="margin-top:16px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
@@ -63,7 +63,7 @@
             </div>
 
             <div class="surface-card" style="background:var(--sun)">
-                <h3>Info SPMB 2027</h3>
+                <h3 style="color:var(--sun-ink)">Info SPMB 2027</h3>
                 <p style="font-size:14px;color:#3A3208;margin-top:6px">
                     Cek simulasi rekomendasi jalur pendaftaran dan syarat berkas SPMB SMAN 1 Kota Mojokerto.
                 </p>

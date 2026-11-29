@@ -4,13 +4,23 @@
 @section('title', $editing ? 'Ubah Berita' : 'Tambah Berita')
 
 @section('content')
-<div class="card">
-    <h1>{{ $editing ? 'Ubah berita' : 'Tambah berita' }}</h1>
+<div class="stack">
+<div class="pagetitle">
+    <div>
+        <a href="{{ route('admin.news.index') }}" class="pagetitle__crumb"><x-admin.icon name="back" :size="16" />Berita</a>
+        <h1 class="pagetitle__title">{{ $editing ? 'Ubah berita' : 'Tambah berita' }}</h1>
+    </div>
+    @if($editing)
+        <div class="pagetitle__action"><a href="{{ route('berita.show', $news->slug) }}" target="_blank" rel="noopener" class="adm-btn adm-btn--ghost"><x-admin.icon name="eye" :size="18" />Lihat di situs</a></div>
+    @endif
+</div>
+<div class="app-card form-card">
 
     <form method="POST" enctype="multipart/form-data"
           action="{{ $editing ? route('admin.news.update', $news) : route('admin.news.store') }}">
         @csrf
         @if($editing) @method('PUT') @endif
+        <div class="card-pad">
 
         <div class="field">
             <label for="title">Judul</label>
@@ -86,7 +96,7 @@
         </div>
         @if($editing && $news->image_url)
             <p class="hint">Gambar saat ini:</p>
-            <img src="{{ $news->image_url }}" alt="" style="max-width:260px;border-radius:8px;margin-bottom:16px">
+            <img src="{{ $news->image_url }}" alt="" class="preview-img" style="margin:0 0 18px">
         @endif
 
         <div class="field">
@@ -97,23 +107,25 @@
         </div>
 
         <div class="field">
-            <label style="font-weight:400">
+            <label class="check">
                 <input type="checkbox" name="is_published" value="1" @checked(old('is_published', $news->is_published ?? true))>
                 Tampilkan di situs (hilangkan centang untuk menyembunyikan)
             </label>
         </div>
 
         <div class="field">
-            <label style="font-weight:400">
+            <label class="check">
                 <input type="checkbox" name="is_featured" value="1" @checked(old('is_featured', $news->is_featured))>
                 Jadikan berita utama di beranda (menggantikan berita utama sebelumnya)
             </label>
         </div>
 
-        <div class="actions">
-            <button type="submit" class="btn">Simpan</button>
-            <a href="{{ route('admin.news.index') }}" class="btn btn-light">Batal</a>
+        </div>
+        <div class="form-footer">
+            <a href="{{ route('admin.news.index') }}" class="adm-btn adm-btn--ghost">Batal</a>
+            <button type="submit" class="adm-btn adm-btn--normal">Simpan berita</button>
         </div>
     </form>
+</div>
 </div>
 @endsection

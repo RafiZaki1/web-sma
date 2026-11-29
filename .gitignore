@@ -24,3 +24,6 @@ Homestead.yaml
 Thumbs.db
 /.claude
 /.env.backup*
+
+# Database dumps contain admin accounts
+*.sql

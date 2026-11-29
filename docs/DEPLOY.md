@@ -28,6 +28,49 @@ Tidak perlu environment variable apa pun; semuanya sudah diatur di `vercel.json`
    git push
    ```
 
+## Vercel + admin online (database TiDB Cloud)
+
+Kalau environment variable database diisi di Vercel, web otomatis keluar dari mode baca saja:
+login admin, dashboard, inbox SPMB, dan formulir SPMB berjalan online. Tanpa variabel itu web tetap
+baca saja seperti di atas.
+
+**1. Buat database online (gratis)**
+1. Daftar di <https://tidbcloud.com> → *Create Cluster* → **Serverless**, region **Singapore (ap-southeast-1)**.
+2. Buka cluster → **Connect** → *Generate Password*. Catat **Host**, **Port** (4000), **User**, **Password**.
+3. Di menu *SQL Editor* jalankan: `CREATE DATABASE sman1_mojokerto;`
+
+**2. Pindahkan isi database lokal ke TiDB** (Terminal Laragon, MySQL Laragon menyala)
+```
+mysqldump -uroot --no-tablespaces sman1_mojokerto > smansa.sql
+mysql -h HOST -P 4000 -u USER -p --ssl-mode=VERIFY_IDENTITY sman1_mojokerto < smansa.sql
+```
+Ganti `HOST` dan `USER` dengan data dari langkah 1; password diminta setelah Enter.
+Akun admin ikut pindah, jadi login online memakai email & password admin lokal.
+File `smansa.sql` berisi data admin: hapus setelah selesai, jangan di-commit.
+
+**3. Isi environment variable di Vercel** (Project → Settings → Environment Variables, centang *Production*)
+
+| Nama | Isi |
+|---|---|
+| `APP_KEY` | hasil `php artisan key:generate --show` (wajib; tanpa ini web tetap baca saja) |
+| `APP_URL` | alamat web, mis. `https://sman1-mojokerto.vercel.app` |
+| `DB_HOST` | Host dari TiDB |
+| `DB_PORT` | `4000` |
+| `DB_DATABASE` | `sman1_mojokerto` |
+| `DB_USERNAME` | User dari TiDB |
+| `DB_PASSWORD` | Password dari TiDB |
+| `CRON_SECRET` | teks acak panjang (untuk impor berita otomatis tiap hari pukul 06.00 WIB) |
+
+**4. Deploy ulang**: Deployments → titik tiga di deploy terakhir → **Redeploy** (atau `git push`).
+Buka `https://alamat-web/admin`, login, dashboard tampil.
+
+Catatan:
+- Upload foto langsung belum aktif di Vercel (penyimpanan Vercel terhapus tiap restart). Di form
+  tersedia kolom **URL gambar**; tempel alamat foto dari situs sekolah, Instagram, atau Google Drive publik.
+  Untuk upload langsung perlu penyimpanan S3 (mis. Cloudflare R2): isi `AWS_ACCESS_KEY_ID`,
+  `AWS_SECRET_ACCESS_KEY`, `AWS_DEFAULT_REGION`, `AWS_BUCKET`, `AWS_ENDPOINT`, `AWS_URL`.
+- Setelah admin online aktif, kelola isi langsung di web online. `portal:snapshot` tidak dipakai lagi.
+
 
 ## Lokal (Laragon)
 

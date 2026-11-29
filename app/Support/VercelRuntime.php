@@ -5,13 +5,20 @@ namespace App\Support;
 use Illuminate\Foundation\Application;
 
 /**
- * Vercel runs PHP as a read-only serverless function: only /tmp is writable and there is
- * no database server. The site is served from database/vercel-demo.sqlite, a snapshot of
- * the content managed in the local admin (`php artisan portal:snapshot`, then git push).
- * Admin login and form submissions are disabled there (READ_ONLY_MODE).
+ * Vercel runs PHP as a read-only serverless function: only /tmp is writable.
+ *
+ * Two modes:
+ * - Live: DB_HOST and APP_KEY are set in the Vercel project's environment variables, pointing
+ *   at an online MySQL database (e.g. TiDB Cloud). Admin login works; uploads go to S3-compatible
+ *   storage when AWS_BUCKET is set (UPLOAD_DISK=s3).
+ * - Read-only (default): no online database. The site is served from database/vercel-demo.sqlite,
+ *   a snapshot made locally with `php artisan portal:snapshot`. Admin login and forms are disabled.
  */
 class VercelRuntime
 {
+    /** CA bundle on Vercel's Amazon Linux image, needed for TLS connections to cloud MySQL. */
+    private const CA_BUNDLE = '/etc/pki/tls/certs/ca-bundle.crt';
+
     public static function configure(Application $app): void
     {
         $setEnv = static function (string $key, string $value): void {
@@ -26,6 +33,21 @@ class VercelRuntime
             }
         }
         $app->useStoragePath($storage);
+
+        if (self::isLive()) {
+            $setEnv('READ_ONLY_MODE', 'false');
+            if (! getenv('DB_CONNECTION')) {
+                $setEnv('DB_CONNECTION', 'mysql');
+            }
+            if (! getenv('MYSQL_ATTR_SSL_CA') && is_file(self::CA_BUNDLE)) {
+                $setEnv('MYSQL_ATTR_SSL_CA', self::CA_BUNDLE);
+            }
+            if (getenv('AWS_BUCKET') && ! getenv('UPLOAD_DISK')) {
+                $setEnv('UPLOAD_DISK', 's3');
+            }
+
+            return;
+        }
 
         $snapshot = $app->basePath('database/vercel-demo.sqlite');
         $runtime = '/tmp/portal.sqlite';
@@ -43,5 +65,16 @@ class VercelRuntime
             $seed = getenv('VERCEL_PROJECT_ID') ?: (getenv('VERCEL_URL') ?: 'smansa-portal');
             $setEnv('APP_KEY', 'base64:'.base64_encode(hash('sha256', 'smansa-portal|'.$seed, true)));
         }
+    }
+
+    /**
+     * Live only with an online database AND a real secret key: admin sessions must never be
+     * signed with the derived fallback key used by the read-only snapshot.
+     */
+    public static function isLive(): bool
+    {
+        $host = (string) getenv('DB_HOST');
+
+        return $host !== '' && ! in_array($host, ['127.0.0.1', 'localhost'], true) && (string) getenv('APP_KEY') !== '';
     }
 }

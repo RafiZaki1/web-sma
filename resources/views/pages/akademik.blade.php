@@ -62,7 +62,7 @@
                     <p class="lead">Jadwal kegiatan resmi Tahun Ajaran 2026/2027.</p>
                 </div>
             </div>
-            <ul class="list agenda" style="background:#fff;padding:12px 24px;border-radius:20px;border:1px solid var(--line)">
+            <ul class="list agenda" style="background:var(--paper);padding:12px 24px;border-radius:20px;border:1px solid var(--line)">
                 @foreach($agendas as $agenda)
                 <li>
                     <div class="day">
@@ -91,29 +91,32 @@
                     <p class="lead">Dokumen resmi akademik dan panduan siswa.</p>
                 </div>
             </div>
-            <div style="display:grid;gap:14px">
-                <div class="surface-card" style="background:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px">
-                    <div>
-                        <h4 style="font-size:16px">Kalender Pendidikan SMAN 1 Kota Mojokerto 2026/2027</h4>
-                        <span style="font-size:13px;color:var(--muted)">PDF &bull; 1.4 MB &bull; Kurikulum</span>
+            @php $downloads = [
+                ['title' => 'Kalender Pendidikan SMAN 1 Kota Mojokerto 2026/2027', 'meta' => ['PDF', '1.4 MB', 'Kurikulum'], 'href' => route('spmb'), 'label' => 'Unduh', 'type' => 'download'],
+                ['title' => 'Brosur & Panduan Lengkap Jalur SPMB Jawa Timur 2027', 'meta' => ['PDF', '2.1 MB', 'Panitia SPMB'], 'href' => route('spmb'), 'label' => 'Lihat', 'type' => 'view'],
+                ['title' => 'Buku Saku Tata Tertib & Budaya Adiwiyata Siswa', 'meta' => ['PDF', '980 KB', 'Kesiswaan'], 'href' => route('kesiswaan'), 'label' => 'Unduh', 'type' => 'download'],
+            ]; @endphp
+            <ul class="dl-list">
+                @foreach($downloads as $doc)
+                <li class="dl-item">
+                    <span class="dl-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+                    </span>
+                    <div class="dl-text">
+                        <h4>{{ $doc['title'] }}</h4>
+                        <span>{{ implode(' • ', $doc['meta']) }}</span>
                     </div>
-                    <a href="{{ route('spmb') }}" class="pill-btn active">Unduh</a>
-                </div>
-                <div class="surface-card" style="background:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px">
-                    <div>
-                        <h4 style="font-size:16px">Brosur &amp; Panduan Lengkap Jalur SPMB Jawa Timur 2027</h4>
-                        <span style="font-size:13px;color:var(--muted)">PDF &bull; 2.1 MB &bull; Panitia SPMB</span>
-                    </div>
-                    <a href="{{ route('spmb') }}" class="pill-btn active">Lihat Info</a>
-                </div>
-                <div class="surface-card" style="background:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px">
-                    <div>
-                        <h4 style="font-size:16px">Buku Saku Tata Tertib &amp; Budaya Adiwiyata Siswa</h4>
-                        <span style="font-size:13px;color:var(--muted)">PDF &bull; 980 KB &bull; Kesiswaan</span>
-                    </div>
-                    <a href="{{ route('kesiswaan') }}" class="pill-btn active">Unduh</a>
-                </div>
-            </div>
+                    <a href="{{ $doc['href'] }}" class="dl-btn" aria-label="{{ $doc['label'] }} {{ $doc['title'] }}">
+                        @if($doc['type'] === 'download')
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+                        @else
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                        @endif
+                        <span>{{ $doc['label'] }}</span>
+                    </a>
+                </li>
+                @endforeach
+            </ul>
         </div>
     </div>
 </section>

@@ -11,3 +11,4 @@
 # PHP must only run through api/index.php; never ship it as a static file.
 /public/index.php
 /public/.htaccess
+*.sql

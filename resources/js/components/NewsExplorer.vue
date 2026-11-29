@@ -37,7 +37,7 @@
         :key="item.id"
         :href="'/berita/' + item.slug"
         class="card"
-        style="border:1px solid var(--line);border-radius:20px;padding:16px;background:#fff"
+        style="border:1px solid var(--line);border-radius:20px;padding:16px;background:var(--paper)"
       >
         <div class="ph">
           <img :src="item.image_url" :alt="item.title" loading="lazy" />

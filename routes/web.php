@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AuthController;
 use App\Admin\AdminResources;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Admin\ResourceController;
 use App\Http\Controllers\Admin\SettingsController;
@@ -17,7 +18,7 @@ Route::prefix('admin')->group(function () {
 
     Route::middleware('auth')->name('admin.')->group(function () {
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-        Route::redirect('/', '/admin/berita');
+        Route::get('/', DashboardController::class)->name('dashboard');
         Route::resource('berita', NewsController::class)
             ->parameters(['berita' => 'news'])
             ->except('show')

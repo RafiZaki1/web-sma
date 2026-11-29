@@ -12,7 +12,7 @@ $app = Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->redirectGuestsTo('/admin/login');
-        $middleware->redirectUsersTo('/admin/berita');
+        $middleware->redirectUsersTo('/admin');
         // Hosting panels and PaaS often terminate HTTPS at a proxy.
         $middleware->trustProxies(at: '*');
         // Machine-to-machine endpoint protected by CRON_SECRET instead of a session.

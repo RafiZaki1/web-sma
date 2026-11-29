@@ -20,7 +20,7 @@ class AdminDynamicContentTest extends TestCase
     {
         $this->actingAs(User::factory()->create());
 
-        foreach (['/admin/berita', '/admin/berita/create', '/admin/pengaturan', '/admin/prestasi', '/admin/prestasi/tambah',
+        foreach (['/admin', '/admin/akun', '/admin/berita', '/admin/berita/create', '/admin/pengaturan', '/admin/prestasi', '/admin/prestasi/tambah',
                   '/admin/agenda', '/admin/galeri', '/admin/ekskul', '/admin/jalur-spmb', '/admin/jalur-spmb/tambah', '/admin/inbox-spmb'] as $url) {
             $this->get($url)->assertOk();
         }

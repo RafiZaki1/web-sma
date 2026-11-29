@@ -239,7 +239,7 @@
             <h2>Data pokok sekolah</h2>
         </div>
         <div class="grid-2">
-            <div class="surface-card" style="background:#fff" data-reveal>
+            <div class="surface-card" style="background:var(--paper)" data-reveal>
                 <h3>Identitas resmi</h3>
                 <ul class="list" style="margin-top:14px">
                     <li style="grid-template-columns:160px 1fr"><span>Nama sekolah</span><b>SMA Negeri 1 Kota Mojokerto</b></li>
@@ -252,7 +252,7 @@
                     <li style="grid-template-columns:160px 1fr"><span>Email</span><b><a href="mailto:smanegeri1mojokerto@gmail.com">smanegeri1mojokerto@gmail.com</a></b></li>
                 </ul>
             </div>
-            <div class="surface-card" style="background:#fff;--d: 120ms" data-reveal>
+            <div class="surface-card" style="background:var(--paper);--d: 120ms" data-reveal>
                 <h3>Lingkungan belajar</h3>
                 <p style="color:var(--muted);margin-top:14px">Smansa terletak di tengah kota, di kawasan perumahan yang berdampingan langsung dengan TK, SD, SMP, SMK, dan perguruan tinggi. Penataan sekolahnya modern, asri, dan penuh cita rasa seni, sehingga sekolah ini terus diminati dari tahun ke tahun.</p>
                 <p style="color:var(--muted);margin-top:12px">Selain kelas reguler Kurikulum Merdeka, siswa bisa memilih {{ $stats['extracurricular_count'] }} ekstrakurikuler, dari basket dan Pramuka sampai KIR dan multimedia.</p>

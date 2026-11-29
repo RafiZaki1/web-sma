@@ -12,7 +12,34 @@
     <meta property="og:image" content="https://sman1mojokerto.sch.id/wp-content/uploads/2026/05/2.-Kepala-sekolah-dan-Wakil-Kepala-Sekolah-scaled.jpg">
     <meta property="og:type" content="website">
     <link rel="icon" href="/images/logo-smansa.png" type="image/png">
-    <script>document.documentElement.classList.add('js')</script>
+    <script>
+        (function () {
+            var root = document.documentElement;
+            root.classList.add('js');
+            try {
+                var color = localStorage.getItem('smansa_theme_color') || 'smansa';
+                var mode = localStorage.getItem('smansa_theme_mode') || 'light';
+                var resolved = mode === 'dark' ? 'dark' : 'light';
+                root.setAttribute('data-color', color);
+                root.setAttribute('data-mode', resolved);
+                var palette = {
+                    smansa: ['#1D4691', '#0B111E'],
+                    adiwiyata: ['#15603E', '#091410'],
+                    majapahit: ['#8E2429', '#160C0E'],
+                    royal: ['#4A2882', '#100C1A'],
+                    samudra: ['#0E5E6F', '#081317'],
+                    langit: ['#0B6AA8', '#07121B'],
+                    mawar: ['#A3214F', '#150A10'],
+                    jingga: ['#B4460F', '#150D08'],
+                    sawo: ['#7A4B2A', '#120E0B']
+                };
+                if (!palette[color]) { color = 'smansa'; root.setAttribute('data-color', color); }
+                var pair = palette[color] || palette.smansa;
+                var meta = document.querySelector('meta[name="theme-color"]');
+                if (meta) meta.setAttribute('content', resolved === 'dark' ? pair[1] : pair[0]);
+            } catch (e) {}
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -182,6 +209,9 @@
         <span>Berita</span>
     </a>
 </nav>
+
+<!-- Vue 3: tombol gerigi + panel Pengaturan Tema -->
+<div id="vue-theme-switcher"></div>
 
 </body>
 </html>

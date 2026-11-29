@@ -1,7 +1,7 @@
 <template>
   <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:32px">
     <!-- Tab Selector Jalur SPMB -->
-    <div class="surface-card" style="background:#fff;padding:28px">
+    <div class="surface-card" style="background:var(--paper);padding:28px">
       <div class="filter-bar">
         <button
           v-for="track in tracks"
@@ -81,8 +81,8 @@
 
         <div style="margin-top:16px;padding:16px;border-radius:14px;background:var(--sun-soft);border:1.5px solid var(--sun)">
           <small style="font-weight:700;text-transform:uppercase;color:var(--gold-ink)">Rekomendasi Utama Anda:</small>
-          <h4 style="font-size:19px;margin-top:4px;color:var(--ink)">{{ recommendation.title }}</h4>
-          <p style="font-size:14px;color:#3A3208;margin-top:4px">{{ recommendation.desc }}</p>
+          <h4 style="font-size:19px;margin-top:4px;color:var(--heading)">{{ recommendation.title }}</h4>
+          <p style="font-size:14px;color:var(--text);margin-top:4px">{{ recommendation.desc }}</p>
         </div>
       </div>
 
