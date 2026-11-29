@@ -120,6 +120,7 @@
                 <p class="lead">Bukan janji brosur: setiap poin di bawah punya bukti, dan sumbernya bisa kamu buka sendiri.</p>
             </div>
         </div>
+        <p class="swipe-hint" aria-hidden="true">Geser untuk lihat semua <span>&rarr;</span></p>
         <div class="why-grid">
             @foreach($reasons as $r)
             <article class="why-card" data-reveal style="--d: {{ ($loop->index % 3) * 90 }}ms">

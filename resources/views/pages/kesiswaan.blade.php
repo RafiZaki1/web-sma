@@ -51,9 +51,16 @@
             'chat' => '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 12h7M8.5 9h4"/>',
         ])
 
-        <div class="ekskul-grid">
+        <div class="chip-scroll" role="group" aria-label="Filter kategori ekstrakurikuler" data-filter-for="ekskul-grid">
+            <button type="button" class="pill-btn active" data-filter="*" aria-pressed="true">Semua <small>{{ $extracurriculars->count() }}</small></button>
+            @foreach($extracurriculars->groupBy('category') as $cat => $items)
+            <button type="button" class="pill-btn" data-filter="{{ $cat }}" aria-pressed="false">{{ $cat }} <small>{{ $items->count() }}</small></button>
+            @endforeach
+        </div>
+
+        <div class="ekskul-grid" id="ekskul-grid">
             @foreach($extracurriculars as $ekskul)
-            <article class="ekskul-card" data-reveal style="--d: {{ ($loop->index % 3) * 80 }}ms">
+            <article class="ekskul-card" data-category="{{ $ekskul->category }}" data-reveal style="--d: {{ ($loop->index % 3) * 80 }}ms">
                 <div class="ekskul-media {{ $ekskul->image_url ? '' : 'is-cover' }}">
                     @if($ekskul->image_url)
                         <img src="{{ $ekskul->image_url }}" alt="Dokumentasi ekstrakurikuler {{ $ekskul->name }} SMAN 1 Kota Mojokerto" loading="lazy">
@@ -63,6 +70,7 @@
                     <span class="ekskul-cat">{{ $ekskul->category }}</span>
                 </div>
                 <div class="ekskul-body">
+                    <span class="ekskul-cat-inline">{{ $ekskul->category }}</span>
                     <h3>{{ $ekskul->name }}</h3>
                     <p>{{ $ekskul->description }}</p>
                     @if($ekskul->schedule || $ekskul->coach)

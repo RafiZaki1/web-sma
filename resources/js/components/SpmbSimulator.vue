@@ -1,5 +1,5 @@
 <template>
-  <div style="display:grid;gap:32px">
+  <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:32px">
     <!-- Tab Selector Jalur SPMB -->
     <div class="surface-card" style="background:#fff;padding:28px">
       <div class="filter-bar">
@@ -99,7 +99,7 @@
             <label>Nama Lengkap Calon Siswa / Orang Tua</label>
             <input v-model="form.name" type="text" class="form-input" required placeholder="Contoh: Budi Santoso" />
           </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px">
             <div class="form-group">
               <label>Asal SMP/MTs</label>
               <input v-model="form.school_origin" type="text" class="form-input" required placeholder="SMPN 1 Mojokerto" />

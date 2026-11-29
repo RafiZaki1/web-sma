@@ -8,7 +8,7 @@
         <div class="breadcrumb">
             <a href="{{ route('home') }}">Beranda</a> &rsaquo; <span>SPMB 2027</span>
         </div>
-        <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px">
+        <div style="display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-bottom:12px">
             <span class="badge" style="background:var(--sun);color:var(--ink);border:0">Tahun Ajaran 2027/2028</span>
             <span class="badge">Daya Tampung: 320 Siswa (10 Rombel)</span>
         </div>

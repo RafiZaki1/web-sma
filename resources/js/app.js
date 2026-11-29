@@ -89,6 +89,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
     initMotion();
 
+    // Filter kategori (dipakai di grid ekstrakurikuler)
+    document.querySelectorAll('[data-filter-for]').forEach((bar) => {
+        const grid = document.getElementById(bar.dataset.filterFor);
+        if (!grid) return;
+        bar.addEventListener('click', (event) => {
+            const btn = event.target.closest('[data-filter]');
+            if (!btn) return;
+            const value = btn.dataset.filter;
+            bar.querySelectorAll('[data-filter]').forEach((b) => {
+                const on = b === btn;
+                b.classList.toggle('active', on);
+                b.setAttribute('aria-pressed', String(on));
+            });
+            grid.querySelectorAll('[data-category]').forEach((card) => {
+                const show = value === '*' || card.dataset.category === value;
+                card.hidden = !show;
+                if (show) card.classList.add('is-visible');
+            });
+        });
+    });
+
     // Mobile drawer menu toggle
     const burgerBtn = document.getElementById('burgerBtn');
     const mobileNav = document.getElementById('mobileNav');
