@@ -1,0 +1,166 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\ComplaintForm;
+use App\Http\Requests\InformationRequestForm;
+use App\Http\Requests\TracerForm;
+use App\Models\Complaint;
+use App\Models\Document;
+use App\Models\InformationRequest;
+use App\Models\Setting;
+use App\Models\TracerResponse;
+use App\Support\Uploads;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\View\View;
+
+/** Halaman layanan publik: PPID, pengaduan, layanan alumni + tracer study, sarana prasarana. */
+class PublicServiceController extends Controller
+{
+    private function common(): array
+    {
+        return ['stats' => Setting::values(), 'readOnly' => (bool) config('app.read_only')];
+    }
+
+    /** Di mode baca saja (Vercel tanpa DB online) formulir tidak menyimpan apa pun. */
+    private function guardReadOnly(): ?RedirectResponse
+    {
+        if (config('app.read_only')) {
+            return back()->withInput()->withErrors([
+                'form' => 'Formulir online sedang tidak aktif. Silakan hubungi sekolah lewat WhatsApp atau datang langsung ke kantor TU.',
+            ]);
+        }
+
+        return null;
+    }
+
+    private function done(string $kind, string $reference, string $message): RedirectResponse
+    {
+        return redirect()->route('layanan.terkirim')->with('submission', compact('kind', 'reference', 'message'));
+    }
+
+    /** Notifikasi opsional ke admin (config sekolah.notifikasi.email_admin). Gagal kirim tidak menggagalkan formulir. */
+    private function notifyAdmin(string $subject, string $body): void
+    {
+        $to = config('sekolah.notifikasi.email_admin');
+        if (! $to) {
+            return;
+        }
+
+        try {
+            Mail::raw($body."\n\nBuka panel admin: ".url('/admin'), fn ($m) => $m->to($to)->subject($subject));
+        } catch (\Throwable $e) {
+            Log::warning('Notifikasi formulir gagal dikirim: '.$e->getMessage());
+        }
+    }
+
+    public function ppid(): View
+    {
+        $documents = Document::whereIn('section', ['ppid_berkala', 'ppid_serta_merta', 'ppid_setiap_saat'])
+            ->orderBy('sort_order')->orderBy('title')->get()->groupBy('section');
+
+        return view('pages.ppid', $this->common() + ['documents' => $documents]);
+    }
+
+    public function storePpid(InformationRequestForm $request): RedirectResponse
+    {
+        if ($blocked = $this->guardReadOnly()) {
+            return $blocked;
+        }
+
+        $item = InformationRequest::create($request->safe()->except('website'));
+        $this->notifyAdmin("Permohonan informasi baru {$item->ticket}", "Dari: {$item->name}\n\n{$item->details}");
+
+        return $this->done('ppid', $item->ticket, 'Permohonan informasi Anda sudah kami terima. Jawaban paling lambat 10 hari kerja melalui email atau WhatsApp yang Anda cantumkan.');
+    }
+
+    public function pengaduan(Request $request): View
+    {
+        $lookup = null;
+        if ($ticket = strtoupper(trim((string) $request->query('tiket', '')))) {
+            $lookup = ['ticket' => $ticket, 'item' => Complaint::where('ticket', $ticket)->first(['ticket', 'category', 'status', 'created_at', 'updated_at'])];
+        }
+
+        return view('pages.pengaduan', $this->common() + ['lookup' => $lookup, 'uploadsEnabled' => Uploads::enabled()]);
+    }
+
+    public function storePengaduan(ComplaintForm $request): RedirectResponse
+    {
+        if ($blocked = $this->guardReadOnly()) {
+            return $blocked;
+        }
+
+        $data = $request->safe()->except(['website', 'attachment']);
+        $data['is_anonymous'] = $request->boolean('is_anonymous');
+        if ($data['is_anonymous']) {
+            $data['name'] = null;
+            $data['contact'] = null;
+        }
+
+        if ($request->hasFile('attachment') && Uploads::enabled()) {
+            // Lampiran disimpan privat; hanya admin yang bisa membukanya.
+            $data['attachment_path'] = $request->file('attachment')->store('pengaduan', self::privateDisk());
+        }
+
+        $item = Complaint::create($data);
+        $this->notifyAdmin("Pengaduan baru {$item->ticket} ({$item->categoryLabel()})", $item->body);
+
+        return $this->done('pengaduan', $item->ticket, 'Aduan Anda sudah tercatat. Simpan nomor tiket ini untuk memantau status di halaman Pengaduan.');
+    }
+
+    public static function privateDisk(): string
+    {
+        return Uploads::disk() === 'public' ? 'local' : Uploads::disk();
+    }
+
+    public function alumni(): View
+    {
+        return view('pages.layanan-alumni', $this->common() + [
+            'summary' => TracerResponse::summary((int) config('sekolah.alumni.tracer_min_respons', 10)),
+        ]);
+    }
+
+    public function storeTracer(TracerForm $request): RedirectResponse
+    {
+        if ($blocked = $this->guardReadOnly()) {
+            return $blocked;
+        }
+
+        $data = $request->safe()->except('website');
+        $data['contactable'] = $request->boolean('contactable');
+        if (! $data['contactable']) {
+            $data['contact'] = null;
+        }
+        $item = TracerResponse::create($data);
+
+        return $this->done('tracer', 'TS-'.str_pad((string) $item->id, 5, '0', STR_PAD_LEFT), 'Terima kasih sudah mengisi tracer study. Data Anda membantu sekolah memetakan perjalanan lulusan.');
+    }
+
+    public function sarpras(): View
+    {
+        return view('pages.sarana-prasarana', $this->common());
+    }
+
+    public function terkirim(Request $request): View|RedirectResponse
+    {
+        $submission = $request->session()->get('submission');
+        if (! $submission) {
+            return redirect()->route('home');
+        }
+
+        return view('pages.terkirim', $this->common() + ['submission' => $submission]);
+    }
+
+    /** Admin: buka lampiran pengaduan (privat). */
+    public function attachment(int $id)
+    {
+        $item = Complaint::findOrFail($id);
+        abort_unless($item->attachment_path, 404);
+
+        return Storage::disk(self::privateDisk())->response($item->attachment_path);
+    }
+}

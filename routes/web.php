@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Admin\ResourceController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\CronController;
+use App\Http\Controllers\PublicServiceController;
 use App\Http\Controllers\SchoolPortalController;
 use Illuminate\Support\Facades\Route;
 
@@ -24,6 +25,8 @@ Route::prefix('admin')->group(function () {
             ->except('show')
             ->names('news');
         Route::post('/berita-impor', [SettingsController::class, 'importNews'])->name('news.import')->middleware('throttle:3,1');
+
+        Route::get('/pengaduan-lampiran/{id}', [PublicServiceController::class, 'attachment'])->whereNumber('id')->name('complaint.attachment');
 
         Route::get('/akun', [AuthController::class, 'editPassword'])->name('password.edit');
         Route::put('/akun', [AuthController::class, 'updatePassword'])->name('password.update');
@@ -61,6 +64,17 @@ Route::controller(SchoolPortalController::class)->group(function () {
     // Interactive JSON endpoints consumed by Vue 3 components
     Route::get('/api/portal/search', 'apiSearch')->name('api.search');
     Route::post('/api/portal/spmb-inquiry', 'apiStoreInquiry')->name('api.spmb.inquiry')->middleware('throttle:5,10');
+});
+
+Route::controller(PublicServiceController::class)->group(function () {
+    Route::get('/ppid', 'ppid')->name('ppid');
+    Route::post('/ppid', 'storePpid')->middleware('throttle:5,1')->name('ppid.store');
+    Route::get('/pengaduan', 'pengaduan')->name('pengaduan');
+    Route::post('/pengaduan', 'storePengaduan')->middleware('throttle:5,1')->name('pengaduan.store');
+    Route::get('/layanan-alumni', 'alumni')->name('alumni');
+    Route::post('/layanan-alumni/tracer-study', 'storeTracer')->middleware('throttle:5,1')->name('alumni.tracer');
+    Route::get('/sarana-prasarana', 'sarpras')->name('sarpras');
+    Route::get('/terkirim', 'terkirim')->name('layanan.terkirim');
 });
 
 // External scheduler (e.g. hosting panel cron hitting a URL): GET with "Authorization: Bearer <CRON_SECRET>".

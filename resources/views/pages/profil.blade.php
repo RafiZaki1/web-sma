@@ -89,6 +89,9 @@
             <a href="#lambang">Arti lambang</a>
             <a href="#visi-misi">Visi &amp; misi</a>
             <a href="#pimpinan">Kepala sekolah</a>
+            <a href="#struktur">Struktur organisasi</a>
+            <a href="{{ route('sarpras') }}">Sarana prasarana</a>
+            <a href="{{ route('guru') }}">Data pendidik</a>
         </nav>
     </div>
 </div>
@@ -204,6 +207,19 @@
             </ol>
             <p class="source-note">Sumber: <a href="{{ $bab2 }}" target="_blank" rel="noopener">dokumen profil sekolah</a> (hingga 2011) dan <a href="{{ $radarSnbp }}" target="_blank" rel="noopener">Radar Mojokerto</a> (2023). Periode di antaranya belum terdokumentasi.</p>
         </div>
+    </div>
+</section>
+
+<section id="struktur">
+    <div class="wrap">
+        <div class="head" data-reveal>
+            <div>
+                <span class="eyebrow">Organisasi sekolah</span>
+                <h2>Struktur organisasi</h2>
+                <p class="lead">Kepala sekolah dibantu unsur tata usaha, komite, para wakil kepala sekolah, dan koordinator bidang.</p>
+            </div>
+        </div>
+        @include('partials.org-chart')
     </div>
 </section>
 

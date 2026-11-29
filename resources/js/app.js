@@ -112,6 +112,70 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // Tab PPID: tanpa JS semua panel tampil berurutan; dengan JS jadi tab yang bisa dipakai keyboard.
+    document.querySelectorAll('[data-tabs]').forEach((root) => {
+        const list = root.querySelector('[role="tablist"]');
+        const tabs = [...root.querySelectorAll('[role="tab"]')];
+        const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
+        if (!list || !tabs.length) return;
+        const select = (i, focus = false) => {
+            tabs.forEach((t, j) => {
+                t.setAttribute('aria-selected', String(i === j));
+                t.tabIndex = i === j ? 0 : -1;
+                panels[j].hidden = i !== j;
+            });
+            if (focus) tabs[i].focus();
+        };
+        list.hidden = false;
+        root.classList.add('is-enhanced');
+        tabs.forEach((t, i) => {
+            t.addEventListener('click', () => select(i));
+            t.addEventListener('keydown', (e) => {
+                const keys = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 };
+                if (!(e.key in keys)) return;
+                e.preventDefault();
+                select((keys[e.key] + tabs.length) % tabs.length, true);
+            });
+        });
+        select(0);
+    });
+
+    // Submenu header (hover/fokus sudah lewat CSS; tombol untuk layar sentuh & keyboard)
+    document.querySelectorAll('.has-sub').forEach((item) => {
+        const btn = item.querySelector('.sub-toggle');
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+            const open = item.classList.toggle('is-open');
+            btn.setAttribute('aria-expanded', String(open));
+        });
+        item.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                item.classList.remove('is-open');
+                btn.setAttribute('aria-expanded', 'false');
+                btn.focus();
+            }
+        });
+        document.addEventListener('click', (e) => {
+            if (!item.contains(e.target)) {
+                item.classList.remove('is-open');
+                btn.setAttribute('aria-expanded', 'false');
+            }
+        });
+    });
+
+    // Checkbox anonim: sembunyikan kolom identitas
+    document.querySelectorAll('[data-toggle-target]').forEach((box) => {
+        const target = document.querySelector(box.dataset.toggleTarget);
+        if (!target) return;
+        const sync = () => { target.hidden = box.checked; };
+        box.addEventListener('change', sync);
+        sync();
+    });
+
+    // Pesan error formulir: pindahkan fokus agar pengguna pembaca layar langsung tahu
+    const alertBox = document.querySelector('[data-autofocus]');
+    if (alertBox) alertBox.focus();
+
     // Mobile drawer menu toggle
     const burgerBtn = document.getElementById('burgerBtn');
     const mobileNav = document.getElementById('mobileNav');

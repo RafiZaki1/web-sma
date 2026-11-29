@@ -4,6 +4,9 @@ namespace App\Admin;
 
 use App\Models\Achievement;
 use App\Models\Agenda;
+use App\Models\Complaint;
+use App\Models\InformationRequest;
+use App\Models\TracerResponse;
 use App\Models\Document;
 use App\Models\Extracurricular;
 use App\Models\Gallery;
@@ -143,6 +146,63 @@ class AdminResources
                     'min_score_info' => ['type' => 'text', 'label' => 'Dasar seleksi', 'rules' => 'required|string|max:255'],
                     'description' => ['type' => 'textarea', 'label' => 'Deskripsi', 'rules' => 'required|string|max:2000'],
                     'requirements' => ['type' => 'lines', 'label' => 'Persyaratan', 'rules' => 'required|string', 'hint' => 'Satu syarat per baris.'],
+                ],
+            ],
+            'ppid-masuk' => [
+                'model' => InformationRequest::class,
+                'label' => 'Permohonan PPID',
+                'singular' => 'permohonan',
+                'creatable' => false,
+                'order' => [['created_at', 'desc']],
+                'search' => ['ticket', 'name', 'details'],
+                'columns' => ['ticket' => 'Tiket', 'name' => 'Pemohon', 'status' => 'Status', 'created_at' => 'Masuk'],
+                'fields' => [
+                    'ticket' => ['type' => 'readonly', 'label' => 'Nomor tiket'],
+                    'name' => ['type' => 'readonly', 'label' => 'Nama'],
+                    'nik' => ['type' => 'readonly', 'label' => 'NIK'],
+                    'email' => ['type' => 'readonly', 'label' => 'Email'],
+                    'whatsapp' => ['type' => 'readonly', 'label' => 'WhatsApp', 'whatsapp' => true],
+                    'details' => ['type' => 'readonly', 'label' => 'Rincian informasi'],
+                    'purpose' => ['type' => 'readonly', 'label' => 'Tujuan penggunaan'],
+                    'status' => ['type' => 'select', 'label' => 'Status', 'options' => self::opts(InformationRequest::STATUSES), 'rules' => 'required|in:'.implode(',', InformationRequest::STATUSES)],
+                    'admin_note' => ['type' => 'textarea', 'label' => 'Catatan petugas (internal)', 'rules' => 'nullable|string|max:2000'],
+                ],
+            ],
+            'pengaduan' => [
+                'model' => Complaint::class,
+                'label' => 'Pengaduan',
+                'singular' => 'pengaduan',
+                'creatable' => false,
+                'order' => [['created_at', 'desc']],
+                'search' => ['ticket', 'body', 'name'],
+                'columns' => ['ticket' => 'Tiket', 'category' => 'Kategori', 'status' => 'Status', 'created_at' => 'Masuk'],
+                'fields' => [
+                    'ticket' => ['type' => 'readonly', 'label' => 'Nomor tiket'],
+                    'category' => ['type' => 'readonly', 'label' => 'Kategori'],
+                    'body' => ['type' => 'readonly', 'label' => 'Isi aduan'],
+                    'attachment_path' => ['type' => 'readonly', 'label' => 'Lampiran', 'download' => 'admin.complaint.attachment'],
+                    'name' => ['type' => 'readonly', 'label' => 'Nama (kosong = anonim)'],
+                    'contact' => ['type' => 'readonly', 'label' => 'Kontak'],
+                    'status' => ['type' => 'select', 'label' => 'Status (terlihat pelapor lewat nomor tiket)', 'options' => self::opts(Complaint::STATUSES), 'rules' => 'required|in:'.implode(',', Complaint::STATUSES)],
+                    'admin_note' => ['type' => 'textarea', 'label' => 'Catatan tindak lanjut (internal)', 'rules' => 'nullable|string|max:2000'],
+                ],
+            ],
+            'tracer-study' => [
+                'model' => TracerResponse::class,
+                'label' => 'Tracer Study',
+                'singular' => 'respons',
+                'creatable' => false,
+                'order' => [['created_at', 'desc']],
+                'search' => ['name', 'institution', 'city'],
+                'columns' => ['name' => 'Nama', 'graduation_year' => 'Lulus', 'status' => 'Status', 'institution' => 'Institusi', 'created_at' => 'Masuk'],
+                'fields' => [
+                    'name' => ['type' => 'readonly', 'label' => 'Nama'],
+                    'graduation_year' => ['type' => 'readonly', 'label' => 'Tahun lulus'],
+                    'status' => ['type' => 'readonly', 'label' => 'Status'],
+                    'institution' => ['type' => 'readonly', 'label' => 'Institusi / tempat kerja'],
+                    'city' => ['type' => 'readonly', 'label' => 'Kota'],
+                    'contact' => ['type' => 'readonly', 'label' => 'Kontak (bila bersedia dihubungi)'],
+                    'testimonial' => ['type' => 'readonly', 'label' => 'Testimoni'],
                 ],
             ],
             'inbox-spmb' => [

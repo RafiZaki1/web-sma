@@ -36,6 +36,11 @@
             $res('jalur-spmb', 'route'),
             $res('inbox-spmb', 'inbox') + ['badge' => $inboxNew ? $inboxNew.' baru' : null],
         ],
+        'Layanan Publik' => [
+            $res('ppid-masuk', 'inbox') + ['badge' => ($n = \App\Models\InformationRequest::where('status', 'Baru')->count()) ? $n.' baru' : null],
+            $res('pengaduan', 'alert') + ['badge' => ($n = \App\Models\Complaint::where('status', 'Diterima')->count()) ? $n.' baru' : null],
+            $res('tracer-study', 'users'),
+        ],
         'Sistem' => [
             ['label' => 'Pengaturan Sekolah', 'href' => route('admin.settings.edit'), 'icon' => 'sliders', 'on' => request()->routeIs('admin.settings.*')],
             ['label' => 'Akun & Kata Sandi', 'href' => route('admin.password.edit'), 'icon' => 'key', 'on' => request()->routeIs('admin.password.*')],

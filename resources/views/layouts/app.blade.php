@@ -88,7 +88,21 @@
 
         <nav class="menu" aria-label="Menu utama">
             <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Beranda</a>
-            <a href="{{ route('profil') }}" class="{{ request()->routeIs('profil', 'guru') ? 'active' : '' }}">Profil</a>            <a href="{{ route('akademik') }}" class="{{ request()->routeIs('akademik') ? 'active' : '' }}">Akademik</a>
+            <div class="menu-item has-sub">
+                <a href="{{ route('profil') }}" class="{{ request()->routeIs('profil', 'guru', 'sarpras') ? 'active' : '' }}" @if(request()->routeIs('profil')) aria-current="page" @endif>Profil</a>
+                <button type="button" class="sub-toggle" aria-expanded="false" aria-controls="sub-profil">
+                    <span class="sr-only">Buka submenu Profil</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <ul class="submenu" id="sub-profil">
+                    <li><a href="{{ route('profil') }}#sejarah">Sejarah</a></li>
+                    <li><a href="{{ route('profil') }}#visi-misi">Visi &amp; Misi</a></li>
+                    <li><a href="{{ route('profil') }}#struktur">Struktur Organisasi</a></li>
+                    <li><a href="{{ route('sarpras') }}">Sarana Prasarana</a></li>
+                    <li><a href="{{ route('guru') }}">Data Pendidik</a></li>
+                </ul>
+            </div>
+            <a href="{{ route('akademik') }}" class="{{ request()->routeIs('akademik') ? 'active' : '' }}">Akademik</a>
             <a href="{{ route('kesiswaan') }}" class="{{ request()->routeIs('kesiswaan') ? 'active' : '' }}">Kesiswaan</a>
             <a href="{{ route('berita.index') }}" class="{{ request()->routeIs('berita.*') ? 'active' : '' }}">Berita</a>
             <a href="{{ route('kontak') }}" class="{{ request()->routeIs('kontak') ? 'active' : '' }}">Kontak</a>
@@ -109,11 +123,22 @@
     <nav class="mobile-nav" id="mobileNav" aria-label="Menu seluler">
         <a href="{{ route('home') }}">Beranda</a>
         <a href="{{ route('profil') }}">Profil Sekolah</a>
-        <a href="{{ route('guru') }}">Data Pendidik</a>
+        <div class="mobile-sub">
+            <a href="{{ route('profil') }}#sejarah">Sejarah</a>
+            <a href="{{ route('profil') }}#visi-misi">Visi &amp; Misi</a>
+            <a href="{{ route('profil') }}#struktur">Struktur Organisasi</a>
+            <a href="{{ route('sarpras') }}">Sarana Prasarana</a>
+            <a href="{{ route('guru') }}">Data Pendidik</a>
+        </div>
         <a href="{{ route('akademik') }}">Akademik &amp; Layanan</a>
         <a href="{{ route('kesiswaan') }}">Kesiswaan &amp; Prestasi</a>
         <a href="{{ route('berita.index') }}">Berita Terbaru</a>
         <a href="{{ route('kontak') }}">Kontak &amp; Lokasi</a>
+        <div class="mobile-sub">
+            <a href="{{ route('ppid') }}">PPID &amp; Informasi Publik</a>
+            <a href="{{ route('pengaduan') }}">Pengaduan &amp; Aspirasi</a>
+            <a href="{{ route('alumni') }}">Layanan Alumni</a>
+        </div>
         <a href="{{ route('spmb') }}" class="btn btn-sun">Info SPMB 2027</a>
     </nav>
 </header>
@@ -142,6 +167,8 @@
                 <ul>
                     <li><a href="{{ route('profil') }}">Profil &amp; Sejarah</a></li>
                     <li><a href="{{ route('profil') }}#pimpinan">Sambutan Kepala Sekolah</a></li>
+                    <li><a href="{{ route('profil') }}#struktur">Struktur Organisasi</a></li>
+                    <li><a href="{{ route('sarpras') }}">Sarana Prasarana</a></li>
                     <li><a href="{{ route('guru') }}">Data Pendidik</a></li>
                     <li><a href="{{ route('kesiswaan') }}#ekskul">Ekstrakurikuler</a></li>
                     <li><a href="{{ route('kesiswaan') }}#prestasi">Prestasi Siswa</a></li>
@@ -150,10 +177,14 @@
             <div>
                 <h4>Layanan</h4>
                 <ul>
-                    <li><a href="{{ route('spmb') }}">Informasi SPMB 2027</a></li>
+                    <li><a href="{{ route('spmb') }}">Informasi SPMB {{ config('sekolah.spmb.tahun') }}</a></li>
                     <li><a href="{{ route('akademik') }}#layanan">E-Learning &amp; CBT</a></li>
                     <li><a href="{{ route('akademik') }}#kalender">Kalender Akademik</a></li>
-                    <li><a href="{{ route('kontak') }}">PPID &amp; Pengaduan</a></li>
+                    <li><a href="{{ route('ppid') }}">PPID &amp; Informasi Publik</a></li>
+                    <li><a href="{{ route('pengaduan') }}">Pengaduan &amp; Aspirasi</a></li>
+                    <li><a href="{{ route('alumni') }}">Layanan Alumni</a></li>
+                    <li><a href="{{ route('alumni') }}#tracer">Tracer Study</a></li>
+                    <li><a href="{{ route('kontak') }}">Kontak &amp; Lokasi</a></li>
                 </ul>
             </div>
             <div>

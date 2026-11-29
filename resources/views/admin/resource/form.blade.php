@@ -25,7 +25,7 @@
                 @switch($field['type'])
                     @case('readonly')
                         <label>{{ $field['label'] }}</label>
-                        <div class="readonly">@if(!empty($field['whatsapp']))<a href="https://wa.me/{{ preg_replace('/\D/', '', preg_replace('/^0/', '62', (string) $value)) }}" target="_blank" rel="noopener">{{ $value }}</a>@else{{ $value }}@endif</div>
+                        <div class="readonly">@if(!empty($field['download']))@if($value)<a href="{{ route($field['download'], $item->getKey()) }}" target="_blank" rel="noopener">Buka lampiran</a>@else — @endif @elseif(!empty($field['whatsapp']))<a href="https://wa.me/{{ preg_replace('/\D/', '', preg_replace('/^0/', '62', (string) $value)) }}" target="_blank" rel="noopener">{{ $value }}</a>@else{{ $value }}@endif</div>
                         @break
 
                     @case('textarea')
