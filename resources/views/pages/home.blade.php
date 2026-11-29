@@ -216,20 +216,9 @@
                 <h2>Agenda</h2>
                 <a href="{{ route('akademik') }}#kalender" class="more-link">Kalender &rarr;</a>
             </div>
-            <ul class="list agenda" data-reveal style="--d: 120ms">
-                @foreach($agendas->take(4) as $agenda)
-                <li>
-                    <div class="day">
-                        <strong>{{ $agenda->event_date->format('d') }}</strong>
-                        <small>{{ $agenda->event_date->translatedFormat('M') }}</small>
-                    </div>
-                    <div>
-                        <b>{{ $agenda->title }}</b>
-                        <span>{{ $agenda->time_range }} &bull; {{ $agenda->location }}</span>
-                    </div>
-                </li>
-                @endforeach
-            </ul>
+            <div data-reveal style="--d: 120ms">
+                @include('partials.agenda-list', ['agendas' => $agendas])
+            </div>
         </div>
     </div>
 </section>
@@ -248,7 +237,7 @@
         <div
             id="vue-gallery-lightbox" data-reveal
             data-prop-initial-galleries='@json($galleries)'
-        ></div>
+        ><div class="gallery">@foreach($galleries as $g)<figure class="{{ $g->grid_class }}"><img src="{{ $g->image_url }}" alt="{{ $g->title }}" loading="lazy"><figcaption>{{ $g->title }}</figcaption></figure>@endforeach</div></div>
     </div>
 </section>
 

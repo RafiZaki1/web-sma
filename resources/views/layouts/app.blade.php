@@ -52,7 +52,7 @@
 
 @php($tickerNews = rescue(fn () => \App\Models\News::published()->orderByDesc('published_at')->orderByDesc('id')->take(8)->get(['title', 'slug', 'category', 'published_at']), collect(), false))
 @if($tickerNews->isNotEmpty())
-<div class="ticker" role="region" aria-label="Berita terbaru">
+<div class="ticker" role="region" aria-label="Berita terbaru" data-marquee>
     <a href="{{ route('berita.index') }}" class="ticker-label">
         <span class="ticker-dot" aria-hidden="true"></span>Berita terbaru
     </a>
@@ -73,6 +73,10 @@
             @endforeach
         </div>
     </div>
+    <button type="button" class="marquee-pause" aria-pressed="false" aria-label="Jeda animasi berita berjalan">
+        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>
+    </button>
 </div>
 @endif
 

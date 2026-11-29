@@ -54,10 +54,11 @@ const initMotion = () => {
     const counters = document.querySelectorAll('[data-count]');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (reduceMotion || !('IntersectionObserver' in window)) {
-        revealEls.forEach((el) => el.classList.add('is-visible'));
-        return;
-    }
+    // Tanpa dukungan animasi: konten sudah tampil apa adanya (CSS tidak menyembunyikan apa pun).
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+
+    // Elemen yang sudah terlihat saat halaman dibuka langsung ditampilkan; sisanya muncul saat digulir.
+    document.documentElement.classList.add('js-reveal');
 
     const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
@@ -68,6 +69,7 @@ const initMotion = () => {
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     revealEls.forEach((el) => revealObserver.observe(el));
 
+    // Angka asli sudah ada di HTML; hitung naik hanya tambahan dan dimulai dari 0 tepat saat terlihat.
     const countObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
@@ -75,10 +77,7 @@ const initMotion = () => {
             countObserver.unobserve(entry.target);
         });
     }, { threshold: 0.4 });
-    counters.forEach((el) => {
-        el.textContent = '0';
-        countObserver.observe(el);
-    });
+    counters.forEach((el) => countObserver.observe(el));
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -175,6 +174,16 @@ document.addEventListener('DOMContentLoaded', () => {
     // Pesan error formulir: pindahkan fokus agar pengguna pembaca layar langsung tahu
     const alertBox = document.querySelector('[data-autofocus]');
     if (alertBox) alertBox.focus();
+
+    // Tombol jeda untuk teks berjalan (WCAG 2.2.2)
+    document.querySelectorAll('[data-marquee] .marquee-pause').forEach((btn) => {
+        const box = btn.closest('[data-marquee]');
+        btn.addEventListener('click', () => {
+            const paused = box.classList.toggle('is-paused');
+            btn.setAttribute('aria-pressed', String(paused));
+            btn.setAttribute('aria-label', (paused ? 'Lanjutkan' : 'Jeda') + btn.getAttribute('aria-label').replace(/^(Jeda|Lanjutkan)/, ''));
+        });
+    });
 
     // Mobile drawer menu toggle
     const burgerBtn = document.getElementById('burgerBtn');

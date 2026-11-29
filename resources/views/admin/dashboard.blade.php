@@ -240,7 +240,7 @@
                 <ul class="feed">
                     @foreach($agendas as $a)
                         <li>
-                            <span class="agenda-date"><b>{{ $a->event_date->format('d') }}</b><small>{{ $a->event_date->translatedFormat('M') }}</small></span>
+                            <span class="agenda-date"><b>{{ $a->event_date->format('d') }}</b><small>{{ $a->event_date->translatedFormat('M Y') }}</small></span>
                             <span class="feed__t">
                                 <a href="{{ route('admin.resource.edit', ['agenda', $a->id]) }}">{{ $a->title }}</a>
                                 <small>{{ $a->time_range }} · {{ $a->location }}</small>

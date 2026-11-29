@@ -16,7 +16,7 @@
   --gold-ink: #8A6400;
   --red: #E3262B;
   --red-soft: #FDE8E8;
-  --leaf: #2F7A4D;
+  --leaf: #276A42;
   --leaf-soft: #E3F1E8;
   --paper: #FFFFFF;
   --paper-glass: rgba(255, 255, 255, 0.94);
@@ -322,7 +322,8 @@ h3 {
 @media (prefers-reduced-motion: no-preference) {
   .ticker-track { animation: ticker-scroll var(--ticker-duration, 60s) linear infinite; }
   .ticker:hover .ticker-track,
-  .ticker:focus-within .ticker-track { animation-play-state: paused; }
+  .ticker:focus-within .ticker-track,
+  .ticker.is-paused .ticker-track { animation-play-state: paused; }
   .ticker-dot { animation: ticker-pulse 1.8s ease-out infinite; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1509,13 +1510,13 @@ header.is-scrolled {
   box-shadow: 0 6px 24px rgba(29, 70, 145, 0.1);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal] {
+  .js-reveal [data-reveal] {
     opacity: 0;
     transform: translateY(28px);
     transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
     transition-delay: var(--d, 0ms);
   }
-  .js [data-reveal].is-visible {
+  .js-reveal [data-reveal].is-visible {
     opacity: 1;
     transform: none;
   }
@@ -1774,7 +1775,8 @@ header.is-scrolled {
   .slogan-track {
     animation: ticker-scroll 32s linear infinite;
   }
-  .slogan-band:hover .slogan-track {
+  .slogan-band:hover .slogan-track,
+  .slogan-band.is-paused .slogan-track {
     animation-play-state: paused;
   }
 }
@@ -3488,3 +3490,53 @@ html[data-mode="dark"] .form-alert.is-error { background: #3A1518; color: #FFD5D
 .org-name { font-weight: 700; color: inherit; }
 .org-box.is-empty .org-name { color: var(--muted); opacity: .6; font-weight: 600; }
 @media (max-width: 600px) { .org-box { flex-basis: 100%; max-width: none; } }
+
+/* ===== Fase 4 ===== */
+/* Tanpa JS, saat dicetak, atau bagi crawler: semua konten selalu terlihat. */
+@media print {
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+  .ticker, .bottom-nav, #vue-theme-switcher, .marquee-pause { display: none !important; }
+}
+
+/* Tombol jeda marquee */
+.marquee-pause {
+  flex: none; display: grid; place-items: center;
+  width: 36px; border: 0; cursor: pointer;
+  background: rgba(255, 255, 255, .08); color: #fff;
+}
+.marquee-pause:hover { background: rgba(255, 255, 255, .16); }
+.marquee-pause svg { width: 14px; height: 14px; }
+.marquee-pause .icon-play { display: none; }
+.marquee-pause[aria-pressed="true"] .icon-play { display: block; }
+.marquee-pause[aria-pressed="true"] .icon-pause { display: none; }
+.slogan-band { position: relative; }
+.slogan-band .marquee-pause {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--ink); color: #fff; z-index: 2;
+}
+@media (prefers-reduced-motion: reduce) { .marquee-pause { display: none; } }
+
+/* 4.1 Header di 1024–1200px: menu tetap satu baris, tombol tidak terlipat */
+.nav-actions .btn, .menu a, .brand strong { white-space: nowrap; }
+.brand { min-width: 0; flex: none; }
+@media (max-width: 1200px) and (min-width: 981px) {
+  .nav { gap: 14px; }
+  .brand span { display: none; }
+  .brand strong { font-size: 16px; }
+  .brand img { width: 46px; height: 40px; }
+  .menu { gap: 0; font-size: 14px; }
+  .menu a { padding: 8px 9px; }
+  .btn-search-trigger kbd, .btn-search-trigger span { display: none; }
+  .btn-search-trigger { width: 40px; padding: 0; justify-content: center; }
+  .nav-actions { gap: 8px; }
+  .nav-actions .btn-sun { padding: 0 14px; }
+}
+
+/* Fokus keyboard selalu terlihat, juga pada elemen kustom */
+.pill-btn:focus-visible, .chip:focus-visible, .tab-list button:focus-visible,
+.sub-toggle:focus-visible, .marquee-pause:focus-visible, .dl-btn:focus-visible,
+.service-links a:focus-visible, summary:focus-visible, .form-alert:focus-visible {
+  outline: 3px solid var(--ink-2); outline-offset: 2px;
+}
+.ticker .marquee-pause:focus-visible, .slogan-band .marquee-pause:focus-visible { outline-color: var(--sun); }
