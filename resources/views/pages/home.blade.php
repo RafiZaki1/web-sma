@@ -48,35 +48,43 @@
     </div>
 </nav>
 
-<!-- Key Figures: angka naik saat terlihat (pola StatCounter JHIC) -->
-@php($figures = [
-    ['label' => 'Siswa aktif', 'value' => $stats['active_students'], 'icon' => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>'],
-    ['label' => 'Guru bersertifikat pendidik', 'value' => $stats['certified_teachers'], 'icon' => '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h6M7 12h4"/>'],
-    ['label' => 'Lolos PTN 2025', 'value' => $stats['ptn_accepted'], 'icon' => '<path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>'],
-    ['label' => 'Ekstrakurikuler', 'value' => $stats['extracurricular_count'], 'icon' => '<circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/>'],
-    ['label' => 'Tahun berdiri', 'value' => $stats['founded_year'], 'plain' => true, 'icon' => '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>'],
-])
+<!-- Smansa dalam angka: angka asli dirender di HTML; animasi hitung naik hanya tambahan dari JS -->
+@php
+    $icons = [
+        'jumlah_siswa' => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+        'jumlah_guru' => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>',
+        'jumlah_tendik' => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>',
+        'lolos_ptn' => '<path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+        'guru_serdik' => '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h6M7 12h4"/>',
+        'lulusan' => '<circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/>',
+        'tahun_berdiri' => '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+    ];
+    $figures = collect(config('sekolah.statistik'))
+        ->filter(fn ($f) => \App\Support\Sekolah::filled($f['nilai']))
+        ->map(fn ($f, $key) => $f + ['icon' => $icons[$key] ?? $icons['lulusan']]);
+@endphp
 <section class="figures" aria-labelledby="figures-title">
     <div class="wrap">
         <div class="figures-head" data-reveal>
             <span class="eyebrow">Smansa dalam angka</span>
             <h2 id="figures-title">Sekolah yang tumbuh dari tahun ke tahun</h2>
         </div>
-        <ul class="stat-row">
+        <ul class="stat-row" style="--stat-cols: {{ min(5, max(1, $figures->count())) }}">
             @foreach($figures as $fig)
-            @php(preg_match('/^(\D*?)([\d.,]+)(.*)$/u', trim($fig['value']), $m))
+            @php(preg_match('/^(\D*?)([\d.,]+)(.*)$/u', trim($fig['nilai']), $m))
             <li data-reveal style="--d: {{ $loop->index * 90 }}ms">
                 <p class="stat-num">
                     @if($m)
                     {{ $m[1] }}<span data-count="{{ (int) str_replace(['.', ','], '', $m[2]) }}" @if(!empty($fig['plain'])) data-plain @endif>{{ $m[2] }}</span>@if($m[3] !== '')<span class="stat-suffix">{{ $m[3] }}</span>@endif
                     @else
-                    {{ $fig['value'] }}
+                    {{ $fig['nilai'] }}
                     @endif
                 </p>
                 <p class="stat-label">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $fig['icon'] !!}</svg>
                     {{ $fig['label'] }}
                 </p>
+                <p class="stat-source">{{ $fig['sumber'] }}</p>
             </li>
             @endforeach
         </ul>
@@ -193,7 +201,7 @@
         <div>
             <div class="head" data-reveal>
                 <h2>Prestasi terbaru</h2>
-                <a href="{{ route('kesiswaan') }}" class="more-link">Semua prestasi &rarr;</a>
+                <a href="{{ route('kesiswaan') }}#prestasi" class="more-link">Semua prestasi &rarr;</a>
             </div>
             <!-- Vue 3 Interactive Achievement Filter Island -->
             <div
@@ -234,7 +242,7 @@
                 <h2>Galeri kegiatan</h2>
                 <p class="lead">Klik foto untuk memperbesar dan melihat cerita di balik setiap kegiatan Smansa.</p>
             </div>
-            <a href="{{ route('kesiswaan') }}" class="more-link">Kegiatan siswa &rarr;</a>
+            <a href="{{ route('kesiswaan') }}#ekskul" class="more-link">Kegiatan siswa &rarr;</a>
         </div>
 
         <div

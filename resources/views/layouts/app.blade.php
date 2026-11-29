@@ -50,7 +50,7 @@
 
 <a href="#main" class="skip">Langsung ke konten utama</a>
 
-@php($tickerNews = \App\Models\News::published()->orderByDesc('published_at')->orderByDesc('id')->take(8)->get(['title', 'slug', 'category', 'published_at']))
+@php($tickerNews = rescue(fn () => \App\Models\News::published()->orderByDesc('published_at')->orderByDesc('id')->take(8)->get(['title', 'slug', 'category', 'published_at']), collect(), false))
 @if($tickerNews->isNotEmpty())
 <div class="ticker" role="region" aria-label="Berita terbaru">
     <a href="{{ route('berita.index') }}" class="ticker-label">
@@ -157,7 +157,7 @@
                     <li><a href="{{ route('profil') }}">Profil &amp; Sejarah</a></li>
                     <li><a href="{{ route('profil') }}#pimpinan">Sambutan Kepala Sekolah</a></li>
                     <li><a href="{{ route('guru') }}">Data Pendidik</a></li>
-                    <li><a href="{{ route('kesiswaan') }}">Ekstrakurikuler</a></li>
+                    <li><a href="{{ route('kesiswaan') }}#ekskul">Ekstrakurikuler</a></li>
                     <li><a href="{{ route('kesiswaan') }}#prestasi">Prestasi Siswa</a></li>
                 </ul>
             </div>
@@ -165,7 +165,7 @@
                 <h4>Layanan</h4>
                 <ul>
                     <li><a href="{{ route('spmb') }}">Informasi SPMB 2027</a></li>
-                    <li><a href="{{ route('akademik') }}">E-Learning &amp; CBT</a></li>
+                    <li><a href="{{ route('akademik') }}#layanan">E-Learning &amp; CBT</a></li>
                     <li><a href="{{ route('akademik') }}#kalender">Kalender Akademik</a></li>
                     <li><a href="{{ route('kontak') }}">PPID &amp; Pengaduan</a></li>
                 </ul>

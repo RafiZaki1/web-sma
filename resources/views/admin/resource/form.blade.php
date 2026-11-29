@@ -67,6 +67,25 @@
                         @error($name.'_file')<div class="err">{{ $message }}</div>@enderror
                         @break
 
+                    @case('file')
+                        <label for="{{ $name }}_file">{{ $field['label'] }}</label>
+                        <div class="grid2">
+                            <div>
+                                @if(\App\Support\Uploads::enabled())
+                                    <input type="file" id="{{ $name }}_file" name="{{ $name }}_file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png">
+                                    <div class="hint">PDF/Office/gambar, maks. 10 MB.</div>
+                                @else
+                                    <div class="hint">Upload belum aktif di server ini. Isi path file di kolom sebelah.</div>
+                                @endif
+                            </div>
+                            <div>
+                                <input type="text" name="{{ $name }}" aria-label="Path atau URL {{ $field['label'] }}" placeholder="/dokumen/nama-file.pdf atau URL"
+                                       value="{{ $value }}">
+                            </div>
+                        </div>
+                        @error($name.'_file')<div class="err">{{ $message }}</div>@enderror
+                        @break
+
                     @default
                         <label for="{{ $name }}">{{ $field['label'] }}</label>
                         <input type="{{ $field['type'] }}" id="{{ $name }}" name="{{ $name }}"

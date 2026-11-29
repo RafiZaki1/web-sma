@@ -32,6 +32,7 @@ class DatabaseSeeder extends Seeder
 
         $this->call(LatestNewsSeeder::class);
         $this->call(TeacherSeeder::class);
+        $this->call(DocumentSeeder::class);
 
         // 2. Seed Achievements
         $achievements = [

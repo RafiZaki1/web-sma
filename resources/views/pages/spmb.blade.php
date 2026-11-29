@@ -57,7 +57,7 @@
                 <span class="medal m1" style="margin-bottom:12px">3</span>
                 <h3>Pengumuman &amp; Daftar Ulang</h3>
                 <p style="font-size:14px;color:var(--muted);margin-top:8px">
-                    Cetak bukti penerimaan dari portal SPMB Jatim dan hadir ke SMAN 1 Kota Mojokerto membawa berkas fisik asli untuk verifikasi daftar ulang без biaya (gratis).
+                    Cetak bukti penerimaan dari portal SPMB Jatim dan hadir ke SMAN 1 Kota Mojokerto membawa berkas fisik asli untuk verifikasi daftar ulang tanpa biaya (gratis).
                 </p>
             </div>
         </div>

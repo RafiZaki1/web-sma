@@ -78,7 +78,7 @@ class ResourceController extends Controller
         $item = $def['model']::findOrFail($id);
 
         foreach ($def['fields'] as $name => $field) {
-            if ($field['type'] === 'image') {
+            if (in_array($field['type'], ['image', 'file'], true)) {
                 Uploads::delete($item->{$name});
             }
         }
@@ -94,9 +94,11 @@ class ResourceController extends Controller
             if ($field['type'] === 'readonly') {
                 continue;
             }
-            if ($field['type'] === 'image') {
+            if (in_array($field['type'], ['image', 'file'], true)) {
                 $required = str_contains($field['rules'], 'required') && ! ($item && $item->{$name});
-                $rules["{$name}_file"] = ['nullable', 'image', 'max:3072'];
+                $rules["{$name}_file"] = $field['type'] === 'image'
+                    ? ['nullable', 'image', 'max:3072']
+                    : ['nullable', 'file', 'mimes:pdf,doc,docx,xls,xlsx,ppt,pptx,jpg,jpeg,png', 'max:10240'];
                 $rules[$name] = [$required ? "required_without:{$name}_file" : 'nullable', 'nullable', 'string', 'max:500'];
                 continue;
             }
@@ -106,7 +108,7 @@ class ResourceController extends Controller
         $data = $request->validate($rules);
 
         foreach ($def['fields'] as $name => $field) {
-            if ($field['type'] === 'image') {
+            if (in_array($field['type'], ['image', 'file'], true)) {
                 unset($data["{$name}_file"]);
                 if ($request->hasFile("{$name}_file")) {
                     Uploads::delete($item?->{$name});

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Achievement;
 use App\Models\Agenda;
+use App\Models\Document;
 use App\Models\Extracurricular;
 use App\Models\Gallery;
 use App\Models\News;
@@ -18,6 +19,15 @@ use Illuminate\View\View;
 
 class SchoolPortalController extends Controller
 {
+    /** Agenda mulai hari ini, kronologis. */
+    private function upcomingAgendas(?int $limit = null)
+    {
+        return Agenda::whereDate('event_date', '>=', today())
+            ->orderBy('event_date')
+            ->when($limit, fn ($q) => $q->take($limit))
+            ->get();
+    }
+
     private function schoolStats(): array
     {
         return array_merge(Setting::values(), ['extracurricular_count' => (string) Extracurricular::count()]);
@@ -33,7 +43,7 @@ class SchoolPortalController extends Controller
 
         $allNews = News::published()->orderByDesc('published_at')->take(30)->get();
         $achievements = Achievement::orderBy('rank')->orderByDesc('year')->get();
-        $agendas = Agenda::orderBy('event_date')->get();
+        $agendas = $this->upcomingAgendas(4);
         $galleries = Gallery::orderByDesc('taken_at')->get();
         $spmbTracks = SpmbTrack::all();
 
@@ -60,7 +70,8 @@ class SchoolPortalController extends Controller
     {
         return view('pages.akademik', [
             'stats' => $this->schoolStats(),
-            'agendas' => Agenda::orderBy('event_date')->get(),
+            'agendas' => $this->upcomingAgendas(),
+            'documents' => Document::section('unduhan')->get(),
         ]);
     }
 
@@ -92,11 +103,12 @@ class SchoolPortalController extends Controller
         return trim(preg_split('/\s+(dan|&)\s+/i', $subject)[0]);
     }
 
-    public function beritaIndex(): View
+    public function beritaIndex(Request $request): View
     {
         return view('pages.berita.index', [
             'stats' => $this->schoolStats(),
-            'allNews' => News::published()->orderByDesc('published_at')->take(30)->get(),
+            'allNews' => News::published()->orderByDesc('published_at')->orderByDesc('id')->take(60)->get(),
+            'query' => mb_substr(trim((string) $request->query('q', '')), 0, 80),
         ]);
     }
 

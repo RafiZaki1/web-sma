@@ -13,34 +13,65 @@ class Setting extends Model
     protected $keyType = 'string';
     protected $fillable = ['key', 'value'];
 
-    /** Editable site settings: key => [label, default, input type]. */
+    /**
+     * Editable site settings: key => [label, default, input type].
+     * Default null = diambil dari config/sekolah.php (lihat configDefaults()).
+     */
     public const FIELDS = [
-        'principal_name' => ['Nama kepala sekolah', 'Subandi, S.Pd., M.Pd.', 'text'],
-        'principal_role' => ['Jabatan kepala sekolah', 'Kepala SMAN 1 Kota Mojokerto', 'text'],
+        'principal_name' => ['Nama kepala sekolah', null, 'text'],
+        'principal_role' => ['Jabatan kepala sekolah', null, 'text'],
         'principal_photo' => ['Foto kepala sekolah', '/images/kepala-sekolah.jpg', 'image'],
         'principal_quote' => ['Kutipan singkat kepala sekolah (beranda)', 'Kami ingin setiap siswa pulang dari Smansa dengan nilai akademik yang matang, karakter yang kuat, dan kepedulian nyata pada lingkungannya.', 'textarea'],
-        'principal_message' => ['Sambutan lengkap kepala sekolah (halaman profil, pisahkan paragraf dengan baris kosong)', "Selamat datang di portal resmi SMAN 1 Kota Mojokerto. Sebagai salah satu sekolah menengah atas tertua dan rujukan di Kota Mojokerto, kami terus beradaptasi dengan Kurikulum Merdeka, transformasi pembelajaran digital, serta gerakan Sekolah Adiwiyata Nasional.
+        'principal_message' => ['Sambutan lengkap kepala sekolah (halaman profil, pisahkan paragraf dengan baris kosong)', "Selamat datang di portal resmi SMAN 1 Kota Mojokerto. Kami terus beradaptasi dengan Kurikulum Merdeka, transformasi pembelajaran digital, serta gerakan Sekolah Adiwiyata Nasional.
 
 Kami percaya setiap murid memiliki potensi unik. Melalui pendampingan akademik yang terukur dan beragam wadah ekstrakurikuler aktif, SMAN 1 Kota Mojokerto hadir memastikan setiap anak siap melanjutkan studi ke perguruan tinggi impian.", 'textarea'],
-        'active_students' => ['Jumlah siswa aktif', '1.080+', 'text'],
-        'certified_teachers' => ['Guru tersertifikasi', '100%', 'text'],
-        'ptn_accepted' => ['Siswa lolos PTN (tahun terakhir)', '88', 'text'],
-        'accreditation' => ['Akreditasi', 'A (Unggul)', 'text'],
-        'npsn' => ['NPSN', '20534176', 'text'],
-        'founded_year' => ['Tahun berdiri', '1981', 'text'],
-        'address' => ['Alamat', 'Jl. Irian Jaya No. 1, Kranggan, Kec. Kranggan, Kota Mojokerto, Jawa Timur 61321', 'textarea'],
-        'office_hours' => ['Jam pelayanan', 'Senin–Jumat, 07.00–15.00 WIB', 'text'],
-        'whatsapp_number' => ['Nomor WhatsApp (format 62…)', '6281330243882', 'text'],
-        'whatsapp_display' => ['Nomor WhatsApp (tampilan)', '0813-3024-3882', 'text'],
-        'instagram_url' => ['URL Instagram sekolah', '', 'url'],
-        'youtube_url' => ['URL YouTube sekolah', '', 'url'],
-        'tiktok_url' => ['URL TikTok sekolah', '', 'url'],
-        'news_default_image' => ['Gambar default berita impor (URL)', 'https://sman1mojokerto.sch.id/wp-content/uploads/2026/05/2.-Kepala-sekolah-dan-Wakil-Kepala-Sekolah-scaled.jpg', 'url'],
+        'accreditation' => ['Akreditasi', null, 'text'],
+        'npsn' => ['NPSN', null, 'text'],
+        'founded_year' => ['Tahun berdiri', null, 'text'],
+        'address' => ['Alamat', null, 'textarea'],
+        'office_hours' => ['Jam pelayanan', null, 'text'],
+        'phone_display' => ['Telepon kantor TU (tampilan)', null, 'text'],
+        'email' => ['Email sekolah', null, 'text'],
+        'whatsapp_number' => ['Nomor WhatsApp (format 62…)', null, 'text'],
+        'whatsapp_display' => ['Nomor WhatsApp (tampilan)', null, 'text'],
+        'instagram_url' => ['URL Instagram sekolah', null, 'url'],
+        'tiktok_url' => ['URL TikTok sekolah', null, 'url'],
+        'youtube_url' => ['URL YouTube sekolah', null, 'url'],
+        'facebook_url' => ['URL Facebook sekolah', null, 'url'],
+        'news_default_image' => ['Gambar default berita impor (URL)', '/images/logo-smansa.png', 'url'],
     ];
+
+    /** Nilai bawaan dari config/sekolah.php. Placeholder [[ISI]] dikosongkan. */
+    private static function configDefaults(): array
+    {
+        $c = config('sekolah');
+        $map = [
+            'principal_name' => $c['kepala_sekolah']['nama'],
+            'principal_role' => $c['kepala_sekolah']['jabatan'],
+            'accreditation' => $c['identitas']['akreditasi'],
+            'npsn' => $c['identitas']['npsn'],
+            'founded_year' => $c['identitas']['tahun_berdiri'],
+            'address' => \App\Support\Sekolah::alamatLengkap(),
+            'office_hours' => $c['kontak']['jam_layanan'],
+            'phone_display' => $c['kontak']['telepon'],
+            'email' => $c['kontak']['email'],
+            'whatsapp_number' => $c['kontak']['whatsapp_link'],
+            'whatsapp_display' => $c['kontak']['whatsapp'],
+            'instagram_url' => $c['sosial']['instagram'],
+            'tiktok_url' => $c['sosial']['tiktok'],
+            'youtube_url' => $c['sosial']['youtube'],
+            'facebook_url' => $c['sosial']['facebook'],
+        ];
+
+        return array_map(fn ($v) => \App\Support\Sekolah::filled($v) ? (string) $v : '', $map);
+    }
 
     public static function values(): array
     {
-        $defaults = array_map(fn ($f) => $f[1], self::FIELDS);
+        $defaults = array_merge(
+            array_map(fn ($f) => (string) $f[1], self::FIELDS),
+            self::configDefaults()
+        );
 
         try {
             $stored = Cache::rememberForever('site_settings', fn () => Schema::hasTable('settings')

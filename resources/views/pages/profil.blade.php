@@ -23,7 +23,7 @@
          'icon' => '<path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14Z"/><path d="M5 19 13 11"/>'],
         ['tag' => 'Olahraga', 'title' => 'Arena prestasi olahraga',
          'text' => 'Basket di Honda DBL dan KAJARI Cup, voli di Kapolres Cup, Juara 2 Kejurprov Korfball, dan deretan medali Kejurkot Atletik 2025.',
-         'src' => route('kesiswaan').'#ekskul', 'icon' => '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'],
+         'src' => route('kesiswaan').'#prestasi', 'icon' => '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'],
         ['tag' => 'Kreativitas', 'title' => 'Ruang untuk berkarya',
          'text' => 'Juara 1 Lomba Film Pendek Festival Pemuda dan Juara 1 Yel-Yel Sumpah Pemuda 2025. Suporter Ultras Smansa juga Juara 1 Best Koreo KAJARI Cup 2025.',
          'src' => 'https://sman1mojokerto.sch.id/uncategorized/siswa-sman-1-mojokerto-raih-juara-1-lomba-film-pendek-festival-pemuda-kota-mojokerto/',

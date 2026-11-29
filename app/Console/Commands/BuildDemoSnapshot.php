@@ -23,7 +23,7 @@ class BuildDemoSnapshot extends Command
     protected $description = 'Ekspor isi web (tanpa akun & data pribadi) ke file database untuk Vercel';
 
     /** Content tables published to the static site. */
-    private const TABLES = ['news', 'achievements', 'agendas', 'galleries', 'extracurriculars', 'spmb_tracks', 'teachers', 'settings'];
+    private const TABLES = ['news', 'achievements', 'agendas', 'galleries', 'extracurriculars', 'spmb_tracks', 'teachers', 'settings', 'documents'];
 
     public function handle(): int
     {

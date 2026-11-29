@@ -80,11 +80,15 @@ const props = defineProps({
     type: Array,
     default: () => [],
   },
+  initialQuery: {
+    type: String,
+    default: '',
+  },
 });
 
 const selectedCategory = ref('Semua');
 const selectedSource = ref('Semua');
-const search = ref('');
+const search = ref(String(props.initialQuery || ''));
 
 const categories = computed(() => {
   const set = new Set(['Semua']);

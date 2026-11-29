@@ -4,6 +4,7 @@ namespace App\Admin;
 
 use App\Models\Achievement;
 use App\Models\Agenda;
+use App\Models\Document;
 use App\Models\Extracurricular;
 use App\Models\Gallery;
 use App\Models\SpmbInquiry;
@@ -70,6 +71,23 @@ class AdminResources
                     'location' => ['type' => 'text', 'label' => 'Lokasi', 'rules' => 'required|string|max:255'],
                     'category' => ['type' => 'select', 'label' => 'Kategori', 'options' => self::opts(['Akademik', 'Kesiswaan', 'SPMB', 'Upacara', 'Libur']), 'rules' => 'required|string'],
                     'description' => ['type' => 'textarea', 'label' => 'Keterangan', 'rules' => 'nullable|string|max:2000'],
+                ],
+            ],
+            'dokumen' => [
+                'model' => Document::class,
+                'label' => 'Dokumen',
+                'singular' => 'dokumen',
+                'order' => [['section', 'asc'], ['sort_order', 'asc']],
+                'search' => ['title', 'category'],
+                'columns' => ['title' => 'Judul', 'section' => 'Bagian', 'year' => 'Tahun', 'file_path' => 'File'],
+                'fields' => [
+                    'title' => ['type' => 'text', 'label' => 'Judul dokumen', 'rules' => 'required|string|max:255'],
+                    'section' => ['type' => 'select', 'label' => 'Tampil di', 'options' => Document::SECTIONS, 'rules' => 'required|in:'.implode(',', array_keys(Document::SECTIONS))],
+                    'category' => ['type' => 'text', 'label' => 'Unit penerbit', 'rules' => 'nullable|string|max:120', 'hint' => 'Contoh: Kurikulum, Kesiswaan, Tata Usaha'],
+                    'year' => ['type' => 'text', 'label' => 'Tahun', 'rules' => 'nullable|string|max:20', 'hint' => 'Contoh: 2026 atau 2026/2027'],
+                    'file_path' => ['type' => 'file', 'label' => 'File dokumen', 'rules' => 'nullable', 'dir' => 'dokumen', 'hint' => 'Kosong = tampil "Belum tersedia". Bisa juga taruh PDF di public/dokumen/ lalu isi /dokumen/nama-file.pdf. Ukuran file dihitung otomatis.'],
+                    'published_at' => ['type' => 'date', 'label' => 'Tanggal terbit', 'rules' => 'nullable|date'],
+                    'sort_order' => ['type' => 'number', 'label' => 'Urutan tampil', 'rules' => 'required|integer|min:0|max:9999', 'default' => 500],
                 ],
             ],
             'galeri' => [

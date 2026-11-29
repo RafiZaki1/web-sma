@@ -30,6 +30,7 @@
             $res('agenda', 'calendar'),
             $res('galeri', 'image'),
             $res('ekskul', 'run'),
+            $res('dokumen', 'file'),
         ],
         'SPMB' => [
             $res('jalur-spmb', 'route'),
