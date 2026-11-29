@@ -17,7 +17,13 @@
         </div>
         <h1 style="max-width:24ch;font-size:clamp(28px,3.8vw,46px)">{{ $news->title }}</h1>
         <p style="font-size:14px;margin-top:14px;color:rgba(255,255,255,.78)">
-            Dipublikasikan pada {{ $news->published_at->translatedFormat('d F Y') }} &bull; Oleh {{ $news->author }} &bull; Dibaca {{ $news->views }} kali
+            <time datetime="{{ $news->published_at->toDateString() }}">{{ $news->published_at->translatedFormat('l, d F Y') }}</time> &bull; {{ $news->category }} &bull; Dibaca {{ $news->views }} kali
+        </p>
+        <p class="news-source">
+            Sumber: <b>{{ $news->sourceName() }}</b>
+            @if($news->source_url)
+                &middot; <a href="{{ $news->source_url }}" target="_blank" rel="noopener">Baca artikel asli<span class="sr-only"> (membuka tab baru)</span> &nearr;</a>
+            @endif
         </p>
     </div>
 </div>
@@ -55,7 +61,7 @@
                         <img src="{{ $rel->image_url }}" alt="{{ $rel->title }}" style="width:88px;height:68px;object-fit:cover;border-radius:10px">
                         <div>
                             <h4 style="font-size:15px;line-height:1.3">{{ $rel->title }}</h4>
-                            <span class="date">{{ $rel->published_at->translatedFormat('d M Y') }}</span>
+                            <time class="date" datetime="{{ $rel->published_at->toDateString() }}">{{ $rel->published_at->translatedFormat('d F Y') }}</time>
                         </div>
                     </a>
                     @endforeach

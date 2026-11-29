@@ -72,7 +72,7 @@ class DeploymentReadinessTest extends TestCase
 
     public function test_spmb_inquiry_is_rate_limited(): void
     {
-        $payload = ['name' => 'A', 'school_origin' => 'B', 'whatsapp' => '08', 'track_interest' => 'domisili', 'question' => 'Q'];
+        $payload = ['name' => 'A', 'school_origin' => 'B', 'whatsapp' => '081234567890', 'track_interest' => 'domisili', 'question' => 'Q'];
 
         for ($i = 0; $i < 5; $i++) {
             $this->postJson('/api/portal/spmb-inquiry', $payload)->assertCreated();

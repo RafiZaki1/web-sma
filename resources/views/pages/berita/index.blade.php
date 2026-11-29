@@ -20,7 +20,7 @@
             id="vue-news-explorer"
             data-prop-initial-news='@json($allNews)'
             data-prop-initial-query="{{ $query }}"
-        ></div>
+        >@include('partials.news-grid', ['news' => $allNews])</div>
     </div>
 </section>
 @endsection

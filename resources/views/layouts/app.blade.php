@@ -128,28 +128,14 @@
             <div>
                 <h4>SMAN 1 Kota Mojokerto</h4>
                 <p>{{ $site['address'] }}</p>
-                <p style="margin-top:8px">
-                    <a href="https://wa.me/{{ $site['whatsapp_number'] }}">WhatsApp: {{ $site['whatsapp_display'] }}</a><br>
-                    {{ $site['office_hours'] }}
-                </p>
+                <ul class="foot-contact">
+                    <li><a href="tel:{{ config('sekolah.kontak.telepon_link') }}">Telepon TU: {{ $site['phone_display'] }}</a></li>
+                    <li><a href="https://wa.me/{{ $site['whatsapp_number'] }}" target="_blank" rel="noopener">WhatsApp: {{ $site['whatsapp_display'] }}</a></li>
+                    <li><a href="mailto:{{ $site['email'] }}">{{ $site['email'] }}</a></li>
+                    <li>{{ $site['office_hours'] }}</li>
+                </ul>
                 <p class="meta-school">NPSN: {{ $site['npsn'] }} &bull; Terakreditasi {{ $site['accreditation'] }}</p>
-                <div class="social">
-                    @if($site['instagram_url'])
-                    <a href="{{ $site['instagram_url'] }}" target="_blank" rel="noopener" aria-label="Instagram SMAN 1 Kota Mojokerto">
-                        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
-                    </a>
-                    @endif
-                    @if($site['youtube_url'])
-                    <a href="{{ $site['youtube_url'] }}" target="_blank" rel="noopener" aria-label="YouTube SMAN 1 Kota Mojokerto">
-                        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3V9Z"/></svg>
-                    </a>
-                    @endif
-                    @if($site['tiktok_url'])
-                    <a href="{{ $site['tiktok_url'] }}" target="_blank" rel="noopener" aria-label="TikTok SMAN 1 Kota Mojokerto">
-                        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.5 2.5 2.5 4 5 4"/></svg>
-                    </a>
-                    @endif
-                </div>
+                @include('partials.social-links')
             </div>
             <div>
                 <h4>Sekolah</h4>
@@ -173,7 +159,7 @@
             <div>
                 <h4>Lokasi Sekolah</h4>
                 <div class="map">
-                    <iframe title="Peta Lokasi SMAN 1 Kota Mojokerto" src="https://www.google.com/maps?q=SMAN+1+Kota+Mojokerto&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    <iframe title="Peta lokasi SMAN 1 Kota Mojokerto" src="https://www.google.com/maps?q={{ config('sekolah.alamat.lat') }},{{ config('sekolah.alamat.lng') }}&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                 </div>
             </div>
         </div>

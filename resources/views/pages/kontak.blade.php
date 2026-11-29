@@ -1,15 +1,22 @@
 @extends('layouts.app')
 
-@section('title', 'Kontak, Lokasi & Layanan PPID — SMAN 1 Kota Mojokerto')
+@section('title', 'Kontak & Lokasi — SMAN 1 Kota Mojokerto')
+@section('meta_description', 'Alamat, telepon, WhatsApp, email, jam layanan, dan peta lokasi SMAN 1 Kota Mojokerto.')
+
+@php
+    $lat = config('sekolah.alamat.lat');
+    $lng = config('sekolah.alamat.lng');
+    $phoneLink = config('sekolah.kontak.telepon_link');
+@endphp
 
 @section('content')
 <div class="page-hero">
     <div class="wrap">
-        <div class="breadcrumb">
-            <a href="{{ route('home') }}">Beranda</a> &rsaquo; <span>Kontak &amp; Lokasi</span>
-        </div>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="{{ route('home') }}">Beranda</a> &rsaquo; <span aria-current="page">Kontak &amp; Lokasi</span>
+        </nav>
         <h1>Hubungi SMAN 1 Kota Mojokerto</h1>
-        <p>Informasi layanan tata usaha, PPID, pengaduan masyarakat, dan peta lokasi kampus Smansa.</p>
+        <p>Layanan tata usaha, informasi publik, dan peta lokasi Smansa.</p>
     </div>
 </div>
 
@@ -18,42 +25,44 @@
         <div style="display:grid;gap:20px;align-content:start">
             <div class="surface-card">
                 <span class="src">Kantor Tata Usaha &amp; Humas</span>
-                <h3 style="margin-top:10px">Informasi Kontak Resmi</h3>
-                <ul class="list" style="margin-top:14px">
-                    <li style="grid-template-columns:140px 1fr"><span>Alamat</span><b>{{ $stats['address'] }}</b></li>
-                    <li style="grid-template-columns:140px 1fr"><span>WhatsApp Layanan</span><b><a href="https://wa.me/{{ $stats['whatsapp_number'] }}" style="color:var(--ink-2)">{{ $stats['whatsapp_display'] }}</a></b></li>
-                    <li style="grid-template-columns:140px 1fr"><span>Jam Pelayanan</span><b>{{ $stats['office_hours'] }}</b></li>
-                    <li style="grid-template-columns:140px 1fr"><span>NPSN</span><b>{{ $stats['npsn'] }}</b></li>
+                <h2 style="margin-top:10px;font-size:24px">Kontak resmi</h2>
+                <ul class="list contact-list" style="margin-top:14px">
+                    <li><span>Alamat</span><b>{{ $stats['address'] }}</b></li>
+                    <li><span>Telepon TU</span><b><a href="tel:{{ $phoneLink }}">{{ $stats['phone_display'] }}</a></b></li>
+                    <li><span>WhatsApp layanan</span><b><a href="https://wa.me/{{ $stats['whatsapp_number'] }}" target="_blank" rel="noopener">{{ $stats['whatsapp_display'] }}</a></b></li>
+                    <li><span>Email</span><b><a href="mailto:{{ $stats['email'] }}">{{ $stats['email'] }}</a></b></li>
+                    <li><span>Jam layanan</span><b>{{ $stats['office_hours'] }}</b></li>
+                    <li><span>NPSN</span><b>{{ $stats['npsn'] }}</b></li>
                 </ul>
                 <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
-                    <a href="https://wa.me/{{ $stats['whatsapp_number'] }}" target="_blank" rel="noopener" class="btn btn-sun">Chat WhatsApp Humas</a>
-                    <a href="{{ route('spmb') }}" class="btn btn-outline">Helpdesk SPMB 2027</a>
+                    <a href="https://wa.me/{{ $stats['whatsapp_number'] }}" target="_blank" rel="noopener" class="btn btn-sun">Chat WhatsApp</a>
+                    <a href="tel:{{ $phoneLink }}" class="btn btn-outline">Telepon TU</a>
+                    <a href="mailto:{{ $stats['email'] }}" class="btn btn-outline">Kirim email</a>
                 </div>
+                @include('partials.social-links', ['class' => 'social-inline'])
             </div>
 
             <div class="surface-card" style="height:320px;padding:0;overflow:hidden">
                 <iframe
-                    title="Peta Lokasi SMAN 1 Kota Mojokerto"
-                    src="https://www.google.com/maps?q=SMAN+1+Kota+Mojokerto&output=embed"
+                    title="Peta lokasi SMAN 1 Kota Mojokerto"
+                    src="https://www.google.com/maps?q={{ $lat }},{{ $lng }}&z=17&output=embed"
                     style="width:100%;height:100%;border:0"
                     loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
                 ></iframe>
             </div>
+            <a class="more-link" href="https://www.google.com/maps/search/?api=1&query={{ $lat }},{{ $lng }}" target="_blank" rel="noopener">Buka di Google Maps &nearr;</a>
         </div>
 
-        <div>
+        <div style="display:grid;gap:20px;align-content:start">
+            @include('partials.contact-services')
+
             <div class="surface-card">
-                <span class="pill-leaf">PPID &amp; Aspirasi</span>
-                <h3 style="margin-top:10px">Layanan Permohonan Informasi &amp; Konsultasi</h3>
-                <p style="font-size:14px;color:var(--muted);margin-top:6px;margin-bottom:16px">
-                    Untuk pertanyaan seputar pendaftaran siswa baru, legalisir ijazah alumni, atau permohonan informasi publik, silakan gunakan formulir di halaman SPMB atau hubungi kanal WhatsApp resmi kami.
+                <span class="pill-leaf">Maklumat layanan</span>
+                <h3 style="margin-top:10px">Tanpa pungutan biaya</h3>
+                <p style="color:var(--muted);margin-top:6px;font-size:15px">
+                    Seluruh layanan informasi, pendaftaran SPMB, verifikasi berkas, dan daftar ulang di SMAN 1 Kota Mojokerto tidak dipungut biaya.
                 </p>
-                <div style="padding:18px;border-radius:16px;background:var(--sky);display:grid;gap:10px;font-size:14px">
-                    <b>Standar Layanan Tanpa Pungutan (Gratis)</b>
-                    <p style="color:var(--muted)">
-                        Seluruh layanan informasi pendaftaran SPMB, verifikasi PIN, dan daftar ulang di SMAN 1 Kota Mojokerto tidak dipungut biaya.
-                    </p>
-                </div>
             </div>
         </div>
     </div>

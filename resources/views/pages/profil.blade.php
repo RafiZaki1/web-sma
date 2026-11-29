@@ -33,15 +33,7 @@
          'src' => $bab2, 'icon' => '<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/>'],
     ];
 
-    $timeline = [
-        ['year' => '1960', 'title' => 'Akar sejarah', 'text' => 'SMA Negeri Mojokerto, satu-satunya SMA negeri di Kabupaten dan Kotamadya Mojokerto saat itu, belajar di Gedung Bhinneka Tunggal Ika di timur alun-alun. Kompleks sekolah inilah yang kelak menjadi rumah Smansa.', 'src' => $wiki],
-        ['year' => '1981', 'title' => 'Lahir sebagai SMA 2 Filial', 'text' => 'Dibuka pemerintah di kompleks SMA Negeri Mojokerto, Jl. Irian Jaya No. 1, dengan 4 ruang kelas.', 'src' => $bab2],
-        ['year' => '1982', 'title' => 'Gedung baru', 'text' => 'Januari 1982 sekolah menempati gedung baru dengan 6 ruang kelas.', 'src' => $bab2],
-        ['year' => '1983', 'title' => 'SMA Negeri 2 Mojokerto', 'text' => 'September 1983 status "filial" dilepas karena sekolah sudah memiliki kepala sekolah sendiri.', 'src' => $bab2],
-        ['year' => '1997', 'title' => 'SMU Negeri 2 Kota Mojokerto', 'text' => 'Perubahan nama sesuai SK Mendikbud No. 035/O/1997 tanggal 7 Maret 1997.', 'src' => $bab2],
-        ['year' => '2004', 'title' => 'SMA Negeri 1 Kota Mojokerto', 'text' => 'Nama yang dipakai hingga kini, sesuai SK Wali Kota Mojokerto No. 188.45/7/417.104/2004 tanggal 12 Januari 2004.', 'src' => $bab2],
-        ['year' => 'Kini', 'title' => 'Smansa Pasti Bisa', 'text' => 'Sekolah Adiwiyata Nasional dengan seluruh guru bersertifikat pendidik, dan 88 siswa lolos PTN pada 2025.', 'src' => $home],
-    ];
+    $timeline = collect(config('sekolah.sejarah'))->map(fn ($t) => ['year' => $t['tahun'], 'title' => $t['judul'], 'text' => $t['isi'], 'src' => $t['sumber']])->all();
 
     $emblem = [
         ['part' => 'Segi lima biru', 'meaning' => 'Ketaatan kepada Pancasila, dasar negara Indonesia.'],
@@ -78,7 +70,7 @@
         ['Drs. Hj. Moch. Dahlan, MMP', '2007–2011'],
         ['Suhariyono, S.Pd', 'Mulai 2011'],
         ['Raden Imam Wahjudi, S.Pd., M.M.', 'Menjabat 2023'],
-        [$stats['principal_name'], 'Sekarang'],
+        [$stats['principal_name'], 'Sejak '.config('sekolah.kepala_sekolah.sejak')],
     ];
 
     $slogans = ['Smansa Pasti Bisa', 'Selalu Gembira, Tidak Mengeluh', 'Smansa Berbenah', 'Smansa Ramah', 'My Smansa Go To The Top'];
@@ -242,14 +234,16 @@
             <div class="surface-card" style="background:var(--paper)" data-reveal>
                 <h3>Identitas resmi</h3>
                 <ul class="list" style="margin-top:14px">
-                    <li style="grid-template-columns:160px 1fr"><span>Nama sekolah</span><b>SMA Negeri 1 Kota Mojokerto</b></li>
+                    <li style="grid-template-columns:160px 1fr"><span>Nama sekolah</span><b>{{ config('sekolah.identitas.nama') }}</b></li>
                     <li style="grid-template-columns:160px 1fr"><span>NPSN</span><b>{{ $stats['npsn'] }}</b></li>
                     <li style="grid-template-columns:160px 1fr"><span>Akreditasi</span><b>{{ $stats['accreditation'] }}</b></li>
                     <li style="grid-template-columns:160px 1fr"><span>Status</span><b>Negeri</b></li>
                     <li style="grid-template-columns:160px 1fr"><span>Kurikulum</span><b>Kurikulum Merdeka</b></li>
                     <li style="grid-template-columns:160px 1fr"><span>Alamat</span><b>{{ $stats['address'] }}</b></li>
-                    <li style="grid-template-columns:160px 1fr"><span>Telepon</span><b>(0321) 322735</b></li>
-                    <li style="grid-template-columns:160px 1fr"><span>Email</span><b><a href="mailto:smanegeri1mojokerto@gmail.com">smanegeri1mojokerto@gmail.com</a></b></li>
+                    <li style="grid-template-columns:160px 1fr"><span>Telepon</span><b><a href="tel:{{ config('sekolah.kontak.telepon_link') }}">{{ $stats['phone_display'] }}</a></b></li>
+                    <li style="grid-template-columns:160px 1fr"><span>Email</span><b><a href="mailto:{{ $stats['email'] }}">{{ $stats['email'] }}</a></b></li>
+                    <li style="grid-template-columns:160px 1fr"><span>SK pendirian</span><b>{{ config('sekolah.identitas.sk_pendirian') }}</b></li>
+                    <li style="grid-template-columns:160px 1fr"><span>Luas tanah</span><b>{{ number_format(config('sekolah.identitas.luas_tanah_m2'), 0, ',', '.') }} m²</b></li>
                 </ul>
             </div>
             <div class="surface-card" style="background:var(--paper);--d: 120ms" data-reveal>

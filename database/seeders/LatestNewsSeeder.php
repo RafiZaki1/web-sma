@@ -32,6 +32,8 @@ class LatestNewsSeeder extends Seeder
                 ->update(['is_published' => false, 'is_featured' => false]);
         }
 
+        // Berita lama tidak boleh jadi headline; headline otomatis = berita terbaru (News::headline()).
+        News::where('published_at', '<', now()->subMonths(3)->toDateString())->update(['is_featured' => false]);
         if (! News::where('is_featured', true)->where('is_published', true)->exists()) {
             News::where('source_url', 'like', '%2609250001%')->update(['is_featured' => true]);
         }
@@ -51,7 +53,6 @@ class LatestNewsSeeder extends Seeder
                 'publisher' => 'Radar Mojokerto',
                 'author' => 'Radar Mojokerto',
                 'published_at' => '2023-04-27',
-                'featured' => true,
                 'image_url' => '/images/berita/snbp-2023.webp',
                 'image_credit' => 'Gedung SMAN 1 Kota Mojokerto. Foto: Sofan Kurniawan/JPRM',
                 'excerpt' => '49 siswa SMAN 1 Kota Mojokerto lolos SNBP 2023, terbanyak di Kota Mojokerto dan naik dua kali lipat dibanding tahun sebelumnya.',

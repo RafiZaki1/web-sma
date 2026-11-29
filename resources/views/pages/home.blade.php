@@ -98,7 +98,7 @@
             <div>
                 <span class="eyebrow">Sejak 1981 di Jl. Irian Jaya</span>
                 <h2>Dari 4 ruang kelas menjadi sekolah Adiwiyata Nasional</h2>
-                <p>Kenali sejarah Smansa, makna lambangnya, visi misi, dan enam alasan kenapa ribuan siswa memilih belajar di sini.</p>
+                <p>Kenali sejarah Smansa, makna lambangnya, visi misi, dan enam alasan memilih belajar di sini.</p>
                 <a href="{{ route('profil') }}#kenapa" class="btn btn-sun">Kenapa memilih Smansa? &rarr;</a>
             </div>
             <ul class="intro-points">
@@ -208,7 +208,7 @@
                 id="vue-achievement-board" data-reveal
                 data-prop-initial-achievements='@json($achievements)'
                 data-prop-limit="5"
-            ></div>
+            >@include('partials.achievement-list', ['achievements' => $achievements->take(5)])</div>
         </div>
 
         <div id="agenda">

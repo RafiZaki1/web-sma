@@ -35,14 +35,13 @@ class SchoolPortalController extends Controller
 
     public function home(): View
     {
-        $featuredNews = News::published()->where('is_featured', true)->first() ?? News::published()->latest('published_at')->first();
+        $featuredNews = News::headline();
         $sideNews = News::published()->where('id', '!=', optional($featuredNews)->id)
             ->orderByDesc('published_at')
+            ->orderByDesc('id')
             ->take(2)
             ->get();
-
-        $allNews = News::published()->orderByDesc('published_at')->take(30)->get();
-        $achievements = Achievement::orderBy('rank')->orderByDesc('year')->get();
+        $achievements = Achievement::latestFirst()->get();
         $agendas = $this->upcomingAgendas(4);
         $galleries = Gallery::orderByDesc('taken_at')->get();
         $spmbTracks = SpmbTrack::all();
@@ -51,7 +50,6 @@ class SchoolPortalController extends Controller
             'stats' => $this->schoolStats(),
             'featuredNews' => $featuredNews,
             'sideNews' => $sideNews,
-            'allNews' => $allNews,
             'achievements' => $achievements,
             'agendas' => $agendas,
             'galleries' => $galleries,
@@ -79,7 +77,7 @@ class SchoolPortalController extends Controller
     {
         return view('pages.kesiswaan', [
             'stats' => $this->schoolStats(),
-            'achievements' => Achievement::orderBy('rank')->orderByDesc('year')->get(),
+            'achievements' => Achievement::latestFirst()->get(),
             'extracurriculars' => Extracurricular::orderBy('sort_order')->orderBy('name')->get(),
         ]);
     }
@@ -107,7 +105,7 @@ class SchoolPortalController extends Controller
     {
         return view('pages.berita.index', [
             'stats' => $this->schoolStats(),
-            'allNews' => News::published()->orderByDesc('published_at')->orderByDesc('id')->take(60)->get(),
+            'allNews' => News::published()->orderByDesc('published_at')->orderByDesc('id')->take(60)->get(News::LIST_COLUMNS),
             'query' => mb_substr(trim((string) $request->query('q', '')), 0, 80),
         ]);
     }
@@ -122,6 +120,7 @@ class SchoolPortalController extends Controller
 
         $relatedNews = News::published()->where('id', '!=', $news->id)
             ->orderByDesc('published_at')
+            ->orderByDesc('id')
             ->take(3)
             ->get();
 
@@ -154,7 +153,7 @@ class SchoolPortalController extends Controller
         if (mb_strlen($q) < 2) {
             return response()->json([
                 'news' => News::published()->orderByDesc('published_at')->take(3)->get(['id', 'title', 'slug', 'category', 'published_at']),
-                'achievements' => Achievement::orderBy('rank')->take(3)->get(['id', 'title', 'student_name', 'medal_label', 'level']),
+                'achievements' => Achievement::latestFirst()->take(3)->get(['id', 'title', 'student_name', 'medal_label', 'level', 'year', 'date_label']),
                 'agendas' => Agenda::orderBy('event_date')->take(2)->get(['id', 'title', 'event_date', 'location']),
             ]);
         }
@@ -166,9 +165,9 @@ class SchoolPortalController extends Controller
                 ->take(5)
                 ->get(['id', 'title', 'slug', 'category', 'published_at']),
             'achievements' => Achievement::where(fn ($w) => Search::any($w, ['title', 'student_name', 'level'], $q))
-                ->orderBy('rank')
+                ->latestFirst()
                 ->take(5)
-                ->get(['id', 'title', 'student_name', 'medal_label', 'level']),
+                ->get(['id', 'title', 'student_name', 'medal_label', 'level', 'year', 'date_label']),
             'agendas' => Agenda::where(fn ($w) => Search::any($w, ['title', 'location'], $q))
                 ->orderBy('event_date')
                 ->take(4)
@@ -184,18 +183,26 @@ class SchoolPortalController extends Controller
             ], 503);
         }
 
+        // Honeypot: bot biasanya mengisi semua kolom. Balas seolah berhasil, tanpa menyimpan.
+        if (filled($request->input('website'))) {
+            return response()->json(['message' => 'Pertanyaan Anda telah tercatat.'], 201);
+        }
+
         $validated = $request->validate([
             'name' => 'required|string|max:120',
             'school_origin' => 'required|string|max:120',
-            'whatsapp' => 'required|string|max:30',
+            'whatsapp' => ['required', 'string', 'max:30', 'regex:/^[0-9+\-\s]{8,30}$/'],
             'track_interest' => 'required|string|max:60',
             'question' => 'required|string|max:1000',
+        ], [
+            'whatsapp.regex' => 'Nomor WhatsApp hanya boleh berisi angka, mis. 081234567890.',
         ]);
 
         $inquiry = SpmbInquiry::create($validated);
 
         return response()->json([
             'message' => 'Pertanyaan Anda telah tercatat oleh Panitia SPMB SMAN 1 Kota Mojokerto.',
+            'reference' => 'SPMB-'.str_pad((string) $inquiry->id, 5, '0', STR_PAD_LEFT),
             'inquiry' => $inquiry->only(['id', 'name', 'track_interest', 'status']),
         ], 201);
     }

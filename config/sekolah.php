@@ -145,12 +145,15 @@ return [
         ],
     ],
 
+    // Timeline sejarah (/profil#sejarah). Sumber: dokumen profil sekolah (BAB II) dan Wikipedia.
     'sejarah' => [
-        ['tahun' => '1981', 'judul' => 'Lahir sebagai SMA 2 Filial', 'isi' => 'Didirikan sebagai SMA 2 Filial di Jl. Irian Jaya No. 1 dengan 4 ruang kelas.'],
-        ['tahun' => 'Jan 1982', 'judul' => 'Gedung baru', 'isi' => 'Pindah ke gedung baru dengan 6 ruang kelas.'],
-        ['tahun' => 'Sep 1983', 'judul' => 'SMA Negeri 2 Mojokerto', 'isi' => 'Status filial dilepas karena sekolah sudah memiliki kepala sekolah sendiri.'],
-        ['tahun' => '1997', 'judul' => 'SK Mendikbud', 'isi' => 'SK Mendikbud No. 035/O/1997 tanggal 7 Maret 1997.'],
-        ['tahun' => '12 Jan 2004', 'judul' => 'SMA Negeri 1 Kota Mojokerto', 'isi' => 'Nama yang dipakai hingga kini, sesuai SK Wali Kota Mojokerto No. 188.45/7/417.104/2004.'],
+        ['tahun' => '1960', 'judul' => 'Akar sejarah', 'isi' => 'SMA Negeri Mojokerto, satu-satunya SMA negeri di Kabupaten dan Kotamadya Mojokerto saat itu, belajar di Gedung Bhinneka Tunggal Ika di timur alun-alun. Kompleks sekolah inilah yang kelak menjadi rumah Smansa.', 'sumber' => 'https://id.wikipedia.org/wiki/SMA_Negeri_1_Mojokerto'],
+        ['tahun' => '1981', 'judul' => 'Lahir sebagai SMA 2 Filial', 'isi' => 'Didirikan sebagai SMA 2 Filial di Jl. Irian Jaya No. 1 dengan 4 ruang kelas.', 'sumber' => 'https://sman1mojokerto.sch.id/wp-content/uploads/2025/05/BAB-II.pdf'],
+        ['tahun' => 'Januari 1982', 'judul' => 'Gedung baru', 'isi' => 'Sekolah pindah ke gedung baru dengan 6 ruang kelas.', 'sumber' => 'https://sman1mojokerto.sch.id/wp-content/uploads/2025/05/BAB-II.pdf'],
+        ['tahun' => 'September 1983', 'judul' => 'SMA Negeri 2 Mojokerto', 'isi' => 'Status filial dilepas karena sekolah sudah memiliki kepala sekolah sendiri.', 'sumber' => 'https://sman1mojokerto.sch.id/wp-content/uploads/2025/05/BAB-II.pdf'],
+        ['tahun' => '7 Maret 1997', 'judul' => 'SK Mendikbud No. 035/O/1997', 'isi' => 'Berganti nama menjadi SMU Negeri 2 Kota Mojokerto sesuai SK Mendikbud No. 035/O/1997.', 'sumber' => 'https://sman1mojokerto.sch.id/wp-content/uploads/2025/05/BAB-II.pdf'],
+        ['tahun' => '12 Januari 2004', 'judul' => 'SMA Negeri 1 Kota Mojokerto', 'isi' => 'Nama yang dipakai hingga kini, sesuai SK Wali Kota Mojokerto No. 188.45/7/417.104/2004.', 'sumber' => 'https://sman1mojokerto.sch.id/wp-content/uploads/2025/05/BAB-II.pdf'],
+        ['tahun' => 'Kini', 'judul' => 'Smansa Pasti Bisa', 'isi' => 'Sekolah Adiwiyata Nasional dengan seluruh guru bersertifikat pendidik, dan 88 siswa lolos PTN pada 2025.', 'sumber' => 'https://sman1mojokerto.sch.id/'],
     ],
 
     /*

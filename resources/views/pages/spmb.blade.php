@@ -1,30 +1,74 @@
 @extends('layouts.app')
 
-@section('title', 'Informasi & Simulasi SPMB 2027 — SMAN 1 Kota Mojokerto')
+@php($spmb = config('sekolah.spmb'))
+
+@section('title', 'Informasi & Simulasi SPMB '.$spmb['tahun'].' — SMAN 1 Kota Mojokerto')
+@section('meta_description', 'Panduan SPMB SMAN 1 Kota Mojokerto: jalur, kuota, persyaratan, gambaran jadwal tahun lalu, simulasi jalur, dan helpdesk panitia.')
 
 @section('content')
 <div class="page-hero">
     <div class="wrap">
-        <div class="breadcrumb">
-            <a href="{{ route('home') }}">Beranda</a> &rsaquo; <span>SPMB 2027</span>
-        </div>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="{{ route('home') }}">Beranda</a> &rsaquo; <span aria-current="page">SPMB {{ $spmb['tahun'] }}</span>
+        </nav>
         <div style="display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-bottom:12px">
-            <span class="badge" style="background:var(--sun);color:var(--ink);border:0">Tahun Ajaran 2027/2028</span>
-            <span class="badge">Daya Tampung: 320 Siswa (10 Rombel)</span>
+            <span class="badge" style="background:var(--sun);color:var(--ink);border:0">Tahun Ajaran {{ $spmb['tahun_ajaran'] }}</span>
+            <span class="badge">Daya tampung {{ $spmb['daya_tampung_tahun'] }}: {{ $spmb['daya_tampung'] }} siswa ({{ $spmb['rombel'] }} rombel)</span>
         </div>
         <h1>Pusat Informasi &amp; Simulasi SPMB</h1>
-        <p>Panduan terpadu Sistem Penerimaan Murid Baru (SPMB) SMAN 1 Kota Mojokerto: kuota jalur, checklist persyaratan, kalkulator rekomendasi jalur, dan layanan konsultasi panitia.</p>
+        <p>Panduan Sistem Penerimaan Murid Baru (SPMB) SMAN 1 Kota Mojokerto: jalur dan kuota, checklist persyaratan, simulasi jalur, dan helpdesk panitia.</p>
+        <p class="status-banner" role="status">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            {{ $spmb['status_jadwal'] }}
+        </p>
     </div>
 </div>
 
+<section style="padding-bottom:0">
+    <div class="wrap">
+        <details class="accordion">
+            <summary>Gambaran jadwal SPMB 2026 (tahun lalu)</summary>
+            <div class="accordion-body">
+                <p class="muted-note">Sebagai gambaran saja. Jadwal SPMB {{ $spmb['tahun'] }} mengikuti juknis resmi yang belum terbit.</p>
+                <table class="schedule-table">
+                    <caption class="sr-only">Jadwal SPMB Jawa Timur 2026</caption>
+                    <thead><tr><th scope="col">Tahapan</th><th scope="col">Tanggal</th></tr></thead>
+                    <tbody>
+                        @foreach($spmb['jadwal_tahun_lalu'] as $row)
+                        <tr><td>{{ $row['tahap'] }}</td><td>{{ $row['tanggal'] }}</td></tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </details>
+    </div>
+</section>
+
 <section style="background:var(--sky)">
     <div class="wrap">
-        <!-- Vue 3 Interactive SPMB Simulator & Track Explorer + Inquiry Form -->
+        <p class="muted-note" style="margin-bottom:16px">{{ $spmb['catatan_kuota'] }}</p>
+        <!-- Vue 3: penjelajah jalur, simulasi, dan helpdesk. Isi di dalamnya tampil bila JavaScript tidak aktif. -->
         <div
             id="vue-spmb-simulator"
             data-prop-tracks='@json($spmbTracks)'
             data-prop-whatsapp-number="{{ $stats['whatsapp_number'] }}"
-        ></div>
+            data-prop-read-only="{{ config('app.read_only') ? 'true' : 'false' }}"
+        >
+            <div class="grid-2">
+                @foreach($spmbTracks as $track)
+                <div class="surface-card" style="background:var(--paper)">
+                    <span class="pill-leaf">Kuota {{ $track->quota_percent }}% ({{ $track->quota_seats }} kursi)</span>
+                    <h3 style="margin-top:10px">{{ $track->name }}</h3>
+                    <p style="color:var(--muted);margin-top:6px">{{ $track->description }}</p>
+                    <p style="font-size:14px;margin-top:8px"><b>Jadwal:</b> {{ $track->schedule }}</p>
+                    <ul style="margin-top:10px;padding-left:18px;font-size:14px;display:grid;gap:4px">
+                        @foreach($track->requirements as $req)<li>{{ $req }}</li>@endforeach
+                    </ul>
+                </div>
+                @endforeach
+            </div>
+            <p style="margin-top:18px">Pertanyaan? <a href="https://wa.me/{{ $stats['whatsapp_number'] }}" target="_blank" rel="noopener">Hubungi panitia lewat WhatsApp {{ $stats['whatsapp_display'] }}</a>.</p>
+        </div>
     </div>
 </section>
 
@@ -32,35 +76,21 @@
     <div class="wrap">
         <div class="head">
             <div>
-                <h2>Alur Resmi Pendaftaran SPMB Jawa Timur</h2>
-                <p class="lead">Pastikan tidak ada tahapan yang terlewat sesuai jadwal resmi Dinas Pendidikan Provinsi Jawa Timur.</p>
+                <h2>Alur Pendaftaran SPMB Jawa Timur</h2>
+                <p class="lead">Urutan tahapan mengacu SPMB 2026. Tahapan {{ $spmb['tahun'] }} mengikuti juknis Dinas Pendidikan Provinsi Jawa Timur.</p>
             </div>
-            <a href="https://spmbjatim.net" target="_blank" rel="noopener" class="more-link">Portal spmbjatim.net &nearr;</a>
+            <a href="{{ config('sekolah.layanan_digital.spmb_portal_url') }}" target="_blank" rel="noopener" class="more-link">Portal spmbjatim.net &nearr;</a>
         </div>
 
-        <div class="grid-3">
-            <div class="surface-card">
-                <span class="medal m1" style="margin-bottom:12px">1</span>
-                <h3>Pra-Pendaftaran &amp; Ambil PIN</h3>
-                <p style="font-size:14px;color:var(--muted);margin-top:8px">
-                    Login ke portal <b>spmbjatim.net</b>, unggah Kartu Keluarga &amp; SKL, tentukan titik koordinat rumah, dan lakukan verifikasi di SMAN terdekat untuk menerbitkan PIN.
-                </p>
-            </div>
-            <div class="surface-card">
-                <span class="medal m1" style="margin-bottom:12px">2</span>
-                <h3>Pendaftaran Sesuai Tahap Jalur</h3>
-                <p style="font-size:14px;color:var(--muted);margin-top:8px">
-                    Pilih SMAN 1 Kota Mojokerto pada tahap yang sesuai (Tahap 1: Afirmasi/Lomba/Mutasi, Tahap 2: Nilai Akademik Rapor, Tahap 3: Domisili/Zonasi).
-                </p>
-            </div>
-            <div class="surface-card">
-                <span class="medal m1" style="margin-bottom:12px">3</span>
-                <h3>Pengumuman &amp; Daftar Ulang</h3>
-                <p style="font-size:14px;color:var(--muted);margin-top:8px">
-                    Cetak bukti penerimaan dari portal SPMB Jatim dan hadir ke SMAN 1 Kota Mojokerto membawa berkas fisik asli untuk verifikasi daftar ulang tanpa biaya (gratis).
-                </p>
-            </div>
-        </div>
+        <ol class="grid-3 steps-grid">
+            @foreach($spmb['alur'] as $step)
+            <li class="surface-card">
+                <span class="medal m1" style="margin-bottom:12px" aria-hidden="true">{{ $loop->iteration }}</span>
+                <h3>{{ $step['judul'] }}</h3>
+                <p style="font-size:14px;color:var(--muted);margin-top:8px">{{ $step['isi'] }}</p>
+            </li>
+            @endforeach
+        </ol>
     </div>
 </section>
 @endsection

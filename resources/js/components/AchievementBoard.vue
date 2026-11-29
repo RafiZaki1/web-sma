@@ -1,30 +1,31 @@
 <template>
   <div>
-    <div class="filter-bar">
+    <div class="filter-bar" role="group" aria-label="Saring prestasi menurut tingkat">
       <button
         v-for="lvl in levels"
         :key="lvl"
         type="button"
         class="pill-btn"
         :class="{ active: activeLevel === lvl }"
+        :aria-pressed="activeLevel === lvl"
         @click="activeLevel = lvl"
       >
         {{ lvl === 'Semua' ? 'Semua Tingkat' : 'Tingkat ' + lvl }}
       </button>
     </div>
 
-    <ul class="list">
+    <ul class="list achievement-list">
       <li v-for="item in displayedAchievements" :key="item.id">
-        <span class="medal" :class="'m' + item.rank" :title="item.medal_label">
-          {{ item.rank }}
-        </span>
+        <span class="medal" :class="'m' + Math.min(item.rank, 4)" aria-hidden="true">{{ item.rank <= 3 ? item.rank : '★' }}</span>
         <div>
-          <b>{{ item.title }}</b>
-          <span>{{ item.student_name }} ({{ item.student_class || item.year }}) &bull; {{ item.category }}</span>
+          <b>{{ item.medal_label }} · {{ item.title }}</b>
+          <span>{{ [item.student_name, item.student_class, item.category].filter(Boolean).join(' • ') }}</span>
+          <span class="ach-when"><time>{{ item.when }}</time><template v-if="item.source_url"> · <a :href="item.source_url" target="_blank" rel="noopener">sumber</a></template></span>
         </div>
-        <span class="level" :class="item.level">{{ item.level }}</span>
+        <span v-if="item.level" class="level" :class="item.level">{{ item.level }}</span>
       </li>
     </ul>
+    <p v-if="!displayedAchievements.length" class="empty-note">Belum ada prestasi di tingkat ini.</p>
   </div>
 </template>
 
@@ -43,12 +44,14 @@ const props = defineProps({
 });
 
 const activeLevel = ref('Semua');
-const levels = ['Semua', 'Nasional', 'Provinsi', 'Kota'];
+const order = ['Internasional', 'Nasional', 'Provinsi', 'Kota/Kab', 'Kota', 'Kabupaten', 'Terbuka'];
+const levels = computed(() => {
+  const present = new Set(props.initialAchievements.map((a) => a.level).filter(Boolean));
+  return ['Semua', ...order.filter((l) => present.has(l)), ...[...present].filter((l) => !order.includes(l))];
+});
 
 const displayedAchievements = computed(() => {
-  const filtered = props.initialAchievements.filter((a) => {
-    return activeLevel.value === 'Semua' || a.level === activeLevel.value;
-  });
+  const filtered = props.initialAchievements.filter((a) => activeLevel.value === 'Semua' || a.level === activeLevel.value);
   return props.limit > 0 ? filtered.slice(0, props.limit) : filtered;
 });
 </script>

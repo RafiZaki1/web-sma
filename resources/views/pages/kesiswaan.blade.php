@@ -18,7 +18,7 @@
         <div class="head">
             <div>
                 <h2>Papan Prestasi Siswa Smansa</h2>
-                <p class="lead">Filter capaian medali dan kejuaraan siswa berdasarkan tingkat kompetisi.</p>
+                <p class="lead">Capaian siswa dari yang terbaru, lengkap dengan waktu dan tingkat kompetisi.</p>
             </div>
         </div>
 
@@ -26,7 +26,7 @@
         <div
             id="vue-achievement-board"
             data-prop-initial-achievements='@json($achievements)'
-        ></div>
+        >@include('partials.achievement-list', ['achievements' => $achievements])</div>
     </div>
 </section>
 
