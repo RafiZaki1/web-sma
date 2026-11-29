@@ -10,7 +10,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
         </span>
         <div class="dl-text">
-            <h4>{{ $doc->title }}@if($doc->year) <span class="dl-year">{{ $doc->year }}</span>@endif</h4>
+            <h3>{{ $doc->title }}@if($doc->year) <span class="dl-year">{{ $doc->year }}</span>@endif</h3>
             <span>
                 @if($url)
                     {{ collect([$doc->extension(), $doc->sizeLabel(), $doc->category, $doc->published_at?->translatedFormat('d F Y')])->filter()->join(' • ') }}

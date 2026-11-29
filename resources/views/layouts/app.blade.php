@@ -5,12 +5,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#1D4691">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'SMAN 1 Kota Mojokerto — Sekolah Adiwiyata Nasional')</title>
-    <meta name="description" content="@yield('meta_description', 'Website resmi SMAN 1 Kota Mojokerto (Smansa): informasi SPMB, berita, prestasi, akademik, dan agenda sekolah.')">
-    <meta property="og:title" content="@yield('title', 'SMAN 1 Kota Mojokerto — Smansa Pasti Bisa')">
-    <meta property="og:description" content="@yield('meta_description', 'Informasi SPMB, berita, prestasi, dan agenda SMAN 1 Kota Mojokerto.')">
-    <meta property="og:image" content="https://sman1mojokerto.sch.id/wp-content/uploads/2026/05/2.-Kepala-sekolah-dan-Wakil-Kepala-Sekolah-scaled.jpg">
-    <meta property="og:type" content="website">
+@php
+    $site = \App\Models\Setting::values();
+    // @section('x', $nilai) sudah di-escape Blade; decode sekali agar tidak ter-escape dua kali.
+    $section = fn (string $name) => trim(html_entity_decode($__env->yieldContent($name), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+    $pageTitle = $section('title') ?: 'SMAN 1 Kota Mojokerto — Sekolah Adiwiyata Nasional';
+    $pageDesc = $section('meta_description') ?: 'Website resmi SMAN 1 Kota Mojokerto (Smansa): informasi SPMB, berita, prestasi, akademik, dan agenda sekolah.';
+    $canonical = \App\Support\Seo::canonical();
+    $ogImage = \App\Support\Seo::ogImage($section('og_image') ?: null);
+    $breadcrumbLd = \App\Support\Seo::breadcrumbLd($section('crumb') ?: null);
+@endphp
+    <title>{{ $pageTitle }}</title>
+    <meta name="description" content="{{ $pageDesc }}">
+    <meta name="robots" content="@yield('meta_robots', 'index, follow')">
+    <link rel="canonical" href="{{ $canonical }}">
+    <meta property="og:site_name" content="SMAN 1 Kota Mojokerto">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:type" content="@yield('og_type', 'website')">
+    <meta property="og:title" content="{{ $pageTitle }}">
+    <meta property="og:description" content="{{ $pageDesc }}">
+    <meta property="og:url" content="{{ $canonical }}">
+    <meta property="og:image" content="{{ $ogImage }}">
+    <meta property="og:image:alt" content="{{ $pageTitle }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $pageTitle }}">
+    <meta name="twitter:description" content="{{ $pageDesc }}">
+    <meta name="twitter:image" content="{{ $ogImage }}">
     <link rel="icon" href="/images/logo-smansa.png" type="image/png">
     <script>
         (function () {
@@ -40,13 +60,15 @@
             } catch (e) {}
         })();
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+    @stack('head')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <script type="application/ld+json">{!! \App\Support\Seo::json(\App\Support\Seo::schoolLd($site)) !!}</script>
+    @if($breadcrumbLd)<script type="application/ld+json">{!! \App\Support\Seo::json($breadcrumbLd) !!}</script>@endif
+    @stack('jsonld')
 </head>
 <body>
-@php($site = \App\Models\Setting::values())
 
 <a href="#main" class="skip">Langsung ke konten utama</a>
 
@@ -155,7 +177,7 @@
     <div class="wrap">
         <div class="foot">
             <div>
-                <h4>SMAN 1 Kota Mojokerto</h4>
+                <h2 class="foot-title">SMAN 1 Kota Mojokerto</h2>
                 <p>{{ $site['address'] }}</p>
                 <ul class="foot-contact">
                     <li><a href="tel:{{ config('sekolah.kontak.telepon_link') }}">Telepon TU: {{ $site['phone_display'] }}</a></li>
@@ -167,7 +189,7 @@
                 @include('partials.social-links')
             </div>
             <div>
-                <h4>Sekolah</h4>
+                <h2 class="foot-title">Sekolah</h2>
                 <ul>
                     <li><a href="{{ route('profil') }}">Profil &amp; Sejarah</a></li>
                     <li><a href="{{ route('profil') }}#pimpinan">Sambutan Kepala Sekolah</a></li>
@@ -179,7 +201,7 @@
                 </ul>
             </div>
             <div>
-                <h4>Layanan</h4>
+                <h2 class="foot-title">Layanan</h2>
                 <ul>
                     <li><a href="{{ route('spmb') }}">Informasi SPMB {{ config('sekolah.spmb.tahun') }}</a></li>
                     <li><a href="{{ route('akademik') }}#layanan">E-Learning &amp; CBT</a></li>
@@ -192,7 +214,7 @@
                 </ul>
             </div>
             <div>
-                <h4>Lokasi Sekolah</h4>
+                <h2 class="foot-title">Lokasi Sekolah</h2>
                 <div class="map">
                     <iframe title="Peta lokasi SMAN 1 Kota Mojokerto" src="https://www.google.com/maps?q={{ config('sekolah.alamat.lat') }},{{ config('sekolah.alamat.lng') }}&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                 </div>

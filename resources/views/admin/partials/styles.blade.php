@@ -3,6 +3,7 @@
  * Panel admin Smansa: pola kerangka & komponen mengikuti panel admin JHIC (dealtech-ui starter),
  * warnanya memakai palet logo SMAN 1 Kota Mojokerto.
  */
+@font-face{font-family:"Plus Jakarta Sans";src:url("/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
 :root{
   --app-bg:#F3F6FC;--app-surface:#fff;--app-primary:#1D4691;--app-primary-hover:#132F66;--app-primary-soft:#EDF2FB;
   --app-text:#0F1B36;--app-body:#172340;--app-muted:#5A6684;--app-border:#DDE5F2;--app-fill:#F3F6FC;

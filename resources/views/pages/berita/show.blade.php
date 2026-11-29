@@ -2,6 +2,27 @@
 
 @section('title', $news->title . ' — SMAN 1 Kota Mojokerto')
 @section('meta_description', $news->excerpt)
+@section('og_type', 'article')
+@section('og_image', $news->image_url)
+@section('crumb', $news->title)
+
+@push('jsonld')
+<script type="application/ld+json">{!! \App\Support\Seo::json(array_filter([
+    '@context' => 'https://schema.org',
+    '@type' => 'NewsArticle',
+    'headline' => \Illuminate\Support\Str::limit($news->title, 110, ''),
+    'description' => $news->excerpt,
+    'image' => [\App\Support\Seo::url($news->image_url)],
+    'datePublished' => $news->published_at->toDateString(),
+    'dateModified' => $news->updated_at?->toAtomString(),
+    'mainEntityOfPage' => \App\Support\Seo::canonical(),
+    'articleSection' => $news->category,
+    'inLanguage' => 'id-ID',
+    'author' => ['@type' => 'Organization', 'name' => $news->sourceName()],
+    'publisher' => ['@id' => \App\Support\Seo::url().'#sekolah', '@type' => 'EducationalOrganization', 'name' => 'SMAN 1 Kota Mojokerto', 'logo' => ['@type' => 'ImageObject', 'url' => \App\Support\Seo::url('/images/logo-smansa.png')]],
+    'isBasedOn' => $news->source_url,
+])) !!}</script>
+@endpush
 
 @section('content')
 <div class="page-hero">
@@ -33,7 +54,7 @@
         <article style="background:var(--paper);border:1px solid var(--line);border-radius:24px;overflow:hidden">
             <figure style="margin:0">
                 <div style="aspect-ratio:16/9;background:var(--sky);overflow:hidden">
-                    <img src="{{ $news->image_url }}" alt="{{ $news->image_credit ? \Illuminate\Support\Str::before($news->image_credit, ' Foto:') : $news->title }}" style="width:100%;height:100%;object-fit:cover">
+                    <img src="{{ $news->image_url }}" alt="{{ $news->image_credit ? \Illuminate\Support\Str::before($news->image_credit, ' Foto:') : $news->title }}" style="width:100%;height:100%;object-fit:cover" width="1200" height="675" fetchpriority="high">
                 </div>
                 @if($news->image_credit)
                     <figcaption style="padding:10px 32px 0;font-size:13px;color:var(--muted)">{{ $news->image_credit }}</figcaption>
@@ -58,7 +79,7 @@
                 <div style="display:grid;gap:18px;margin-top:16px">
                     @foreach($relatedNews as $rel)
                     <a href="{{ route('berita.show', $rel->slug) }}" style="display:grid;grid-template-columns:88px 1fr;gap:14px;align-items:center">
-                        <img src="{{ $rel->image_url }}" alt="{{ $rel->title }}" style="width:88px;height:68px;object-fit:cover;border-radius:10px">
+                        <img src="{{ $rel->image_url }}" alt="{{ $rel->title }}" loading="lazy" width="88" height="68" style="width:88px;height:68px;object-fit:cover;border-radius:10px">
                         <div>
                             <h4 style="font-size:15px;line-height:1.3">{{ $rel->title }}</h4>
                             <time class="date" datetime="{{ $rel->published_at->toDateString() }}">{{ $rel->published_at->translatedFormat('d F Y') }}</time>

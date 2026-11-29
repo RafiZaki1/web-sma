@@ -6,9 +6,7 @@
     <meta name="robots" content="noindex">
     <title>@yield('title', 'Panel Admin') — SMAN 1 Kota Mojokerto</title>
     <link rel="icon" href="/images/logo-smansa.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
     @include('admin.partials.styles')
 </head>
 <body>

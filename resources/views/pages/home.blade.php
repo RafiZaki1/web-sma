@@ -2,10 +2,14 @@
 
 @section('title', 'SMAN 1 Kota Mojokerto — Smansa Pasti Bisa | Sekolah Adiwiyata Nasional')
 
+@push('head')
+<link rel="preload" as="image" href="/images/hero/smansa-hero-1280.webp" imagesrcset="/images/hero/smansa-hero-960.webp 960w, /images/hero/smansa-hero-1280.webp 1280w, /images/hero/smansa-hero-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
+@endpush
+
 @section('content')
 <!-- Hero Section -->
 <section class="hero">
-    <img src="https://sman1mojokerto.sch.id/wp-content/uploads/2026/05/2.-Kepala-sekolah-dan-Wakil-Kepala-Sekolah-scaled.jpg" alt="Kepala sekolah dan wakil kepala sekolah SMAN 1 Kota Mojokerto di depan gedung sekolah" fetchpriority="high">
+    <img src="/images/hero/smansa-hero-1920.webp" srcset="/images/hero/smansa-hero-960.webp 960w, /images/hero/smansa-hero-1280.webp 1280w, /images/hero/smansa-hero-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Kepala sekolah dan wakil kepala sekolah SMAN 1 Kota Mojokerto di depan gedung sekolah" fetchpriority="high" decoding="async">
     <a href="{{ route('spmb') }}" class="stamp" aria-label="Pendaftaran SPMB 2027 segera dibuka">
         <small>Pendaftaran</small>
         <strong>SPMB<br>2027</strong>
@@ -125,7 +129,7 @@
         <div class="news">
             <a href="{{ route('berita.show', $featuredNews->slug) }}" class="card big" data-reveal>
                 <div class="ph">
-                    <img src="{{ $featuredNews->image_url }}" alt="{{ $featuredNews->title }}" loading="lazy">
+                    <img src="{{ $featuredNews->image_url }}" alt="{{ $featuredNews->title }}" loading="lazy" width="1200" height="750">
                 </div>
                 <div style="display:flex;gap:8px;align-items:center">
                     <span class="src {{ $featuredNews->source !== 'instagram' ? 'manual' : '' }}">
@@ -151,7 +155,7 @@
                 @foreach($sideNews as $item)
                 <a href="{{ route('berita.show', $item->slug) }}" class="card" data-reveal style="--d: {{ ($loop->index + 1) * 100 }}ms">
                     <div class="ph">
-                        <img src="{{ $item->image_url }}" alt="{{ $item->title }}" loading="lazy">
+                        <img src="{{ $item->image_url }}" alt="{{ $item->title }}" loading="lazy" width="640" height="400">
                     </div>
                     <div style="display:grid;gap:8px">
                         <span class="src {{ $item->source !== 'instagram' ? 'manual' : '' }}" style="justify-self:start">
@@ -181,7 +185,7 @@
 <section class="welcome welcome-principal">
     <div class="wrap">
         <figure data-reveal>
-            <img src="{{ $stats['principal_photo'] }}" alt="Foto {{ $stats['principal_name'] }}, {{ $stats['principal_role'] }}" loading="lazy">
+            <img src="{{ $stats['principal_photo'] }}" alt="Foto {{ $stats['principal_name'] }}, {{ $stats['principal_role'] }}" loading="lazy" width="800" height="1427">
         </figure>
         <div data-reveal style="--d: 120ms">
             <span class="pill-leaf">
@@ -237,7 +241,7 @@
         <div
             id="vue-gallery-lightbox" data-reveal
             data-prop-initial-galleries='@json($galleries)'
-        ><div class="gallery">@foreach($galleries as $g)<figure class="{{ $g->grid_class }}"><img src="{{ $g->image_url }}" alt="{{ $g->title }}" loading="lazy"><figcaption>{{ $g->title }}</figcaption></figure>@endforeach</div></div>
+        ><div class="gallery">@foreach($galleries as $g)<figure class="{{ $g->grid_class }}"><img src="{{ $g->image_url }}" alt="{{ $g->title }}" loading="lazy" width="800" height="600"><figcaption>{{ $g->title }}</figcaption></figure>@endforeach</div></div>
     </div>
 </section>
 

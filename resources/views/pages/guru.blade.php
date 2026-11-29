@@ -39,7 +39,7 @@
                                 <span class="idcard-body">
                                     <span class="idcard-photo">
                                         @if($t->photo_url)
-                                            <img src="{{ $t->photo_url }}" alt="" loading="lazy">
+                                            <img src="{{ $t->photo_url }}" alt="" loading="lazy" width="480" height="720">
                                         @else
                                             <span class="idcard-initials">{{ $t->initials }}</span>
                                         @endif
@@ -55,7 +55,7 @@
                                         </span>
                                     </span>
                                 </span>
-                                <img class="idcard-seal" src="{{ $logo }}" alt="" loading="lazy">
+                                <img class="idcard-seal" src="{{ $logo }}" alt="" loading="lazy" width="54" height="47">
                                 <span class="idcard-band">Smansa Pasti Bisa <span aria-hidden="true">↻</span></span>
                             </span>
 

@@ -1,15 +1,19 @@
-import './bootstrap';
 import { createApp } from 'vue';
-import PortalSearchModal from './components/PortalSearchModal.vue';
-import ThemeSwitcher from './components/ThemeSwitcher.vue';
-import NewsExplorer from './components/NewsExplorer.vue';
-import AchievementBoard from './components/AchievementBoard.vue';
-import GalleryLightbox from './components/GalleryLightbox.vue';
-import SpmbSimulator from './components/SpmbSimulator.vue';
 
-const mountIsland = (selector, component) => {
+// Komponen dimuat terpisah (code splitting): halaman hanya mengunduh island yang dipakainya.
+const islands = {
+    '#vue-portal-search': () => import('./components/PortalSearchModal.vue'),
+    '#vue-theme-switcher': () => import('./components/ThemeSwitcher.vue'),
+    '#vue-news-explorer': () => import('./components/NewsExplorer.vue'),
+    '#vue-achievement-board': () => import('./components/AchievementBoard.vue'),
+    '#vue-gallery-lightbox': () => import('./components/GalleryLightbox.vue'),
+    '#vue-spmb-simulator': () => import('./components/SpmbSimulator.vue'),
+};
+
+const mountIsland = async (selector, loader) => {
     const el = document.querySelector(selector);
     if (!el) return;
+    const component = (await loader()).default;
     const props = {};
     for (const attr of el.attributes) {
         if (attr.name.startsWith('data-prop-')) {
@@ -81,12 +85,7 @@ const initMotion = () => {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-    mountIsland('#vue-portal-search', PortalSearchModal);
-    mountIsland('#vue-theme-switcher', ThemeSwitcher);
-    mountIsland('#vue-news-explorer', NewsExplorer);
-    mountIsland('#vue-achievement-board', AchievementBoard);
-    mountIsland('#vue-gallery-lightbox', GalleryLightbox);
-    mountIsland('#vue-spmb-simulator', SpmbSimulator);
+    Object.entries(islands).forEach(([selector, loader]) => mountIsland(selector, loader));
 
     initMotion();
 

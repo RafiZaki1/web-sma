@@ -188,7 +188,7 @@
         <div class="welcome welcome-principal" style="background:transparent;padding:0">
             <div class="wrap" style="padding:0">
                 <figure data-reveal>
-                    <img src="{{ $stats['principal_photo'] }}" alt="Foto {{ $stats['principal_name'] }}, {{ $stats['principal_role'] }}" loading="lazy">
+                    <img src="{{ $stats['principal_photo'] }}" alt="Foto {{ $stats['principal_name'] }}, {{ $stats['principal_role'] }}" loading="lazy" width="800" height="1427">
                 </figure>
                 <div data-reveal style="--d: 120ms">
                     <span class="pill-leaf">Sambutan Kepala Sekolah</span>

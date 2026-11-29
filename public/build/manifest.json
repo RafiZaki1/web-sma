@@ -1,6 +1,6 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-Rz5QWPBc.css",
+    "file": "assets/app-D8M9W7F3.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -9,9 +9,71 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-DtgQ4ezP.js",
+    "file": "assets/app-CA_aierJ.js",
     "name": "app",
     "src": "resources/js/app.js",
-    "isEntry": true
+    "isEntry": true,
+    "dynamicImports": [
+      "resources/js/components/PortalSearchModal.vue",
+      "resources/js/components/ThemeSwitcher.vue",
+      "resources/js/components/NewsExplorer.vue",
+      "resources/js/components/AchievementBoard.vue",
+      "resources/js/components/GalleryLightbox.vue",
+      "resources/js/components/SpmbSimulator.vue"
+    ]
+  },
+  "resources/js/components/AchievementBoard.vue": {
+    "file": "assets/AchievementBoard-BHw1lOyn.js",
+    "name": "AchievementBoard",
+    "src": "resources/js/components/AchievementBoard.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "resources/js/components/GalleryLightbox.vue": {
+    "file": "assets/GalleryLightbox-CEMmiFDA.js",
+    "name": "GalleryLightbox",
+    "src": "resources/js/components/GalleryLightbox.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "resources/js/components/NewsExplorer.vue": {
+    "file": "assets/NewsExplorer-BKhcztXJ.js",
+    "name": "NewsExplorer",
+    "src": "resources/js/components/NewsExplorer.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "resources/js/components/PortalSearchModal.vue": {
+    "file": "assets/PortalSearchModal-iyzeclVv.js",
+    "name": "PortalSearchModal",
+    "src": "resources/js/components/PortalSearchModal.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "resources/js/components/SpmbSimulator.vue": {
+    "file": "assets/SpmbSimulator-BiQjGieJ.js",
+    "name": "SpmbSimulator",
+    "src": "resources/js/components/SpmbSimulator.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "resources/js/components/ThemeSwitcher.vue": {
+    "file": "assets/ThemeSwitcher--76Iz_2m.js",
+    "name": "ThemeSwitcher",
+    "src": "resources/js/components/ThemeSwitcher.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ]
   }
 }

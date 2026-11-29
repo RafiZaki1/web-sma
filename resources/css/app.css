@@ -1,3 +1,19 @@
+/* Font di-host sendiri (OFL), font-display: swap. */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus-jakarta-sans.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/bricolage-grotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   /* Palet diambil dari logo: biru bingkai & bola dunia, kuning matahari, emas sayap, merah cincin. */
   --ink: #1D4691;
@@ -172,6 +188,7 @@ body {
 img {
   display: block;
   max-width: 100%;
+  height: auto;
 }
 
 a {
@@ -1313,7 +1330,7 @@ footer {
   grid-template-columns: 1.4fr 0.9fr 0.9fr 1.3fr;
   gap: 40px;
 }
-footer h4 {
+footer h4, footer .foot-title {
   font-family: var(--display);
   color: #fff;
   font-size: 17px;
@@ -3240,7 +3257,7 @@ html[data-mode="dark"] .td-preview h4 em { color: var(--sun); }
 }
 html[data-mode="dark"] .dl-icon { color: var(--sun); }
 .dl-icon svg { width: 22px; height: 22px; }
-.dl-text h4 { font-size: 15.5px; line-height: 1.3; }
+.dl-text h4, .dl-text h3 { font-size: 15.5px; line-height: 1.3; }
 .dl-text span { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); }
 .dl-btn {
   display: inline-flex;

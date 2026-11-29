@@ -170,7 +170,7 @@ class LatestNewsSeeder extends Seeder
                 'publisher' => $school,
                 'author' => 'Tim Humas Smansa',
                 'published_at' => '2026-08-20',
-                'image_url' => 'https://sman1mojokerto.sch.id/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-12-at-10.35.28.jpeg',
+                'image_url' => '/images/berita/foto-2026-08-12-at-10-35-28.webp',
                 'image_credit' => 'Suasana workshop optimalisasi Rapor Pendidikan. Foto: Humas SMAN 1 Mojokerto',
                 'excerpt' => 'Pendidik dan tenaga kependidikan belajar membaca indikator Rapor Pendidikan, menentukan prioritas pembenahan, dan memanfaatkan Platform Rumah Pendidikan.',
                 'paragraphs' => [
@@ -188,7 +188,7 @@ class LatestNewsSeeder extends Seeder
                 'publisher' => $school,
                 'author' => 'Tim Humas Smansa',
                 'published_at' => '2026-04-22',
-                'image_url' => 'https://sman1mojokerto.sch.id/wp-content/uploads/2026/04/WhatsApp-Image-2026-04-17-at-09.12.36-1.jpeg',
+                'image_url' => '/images/berita/foto-2026-04-17-at-09-12-36-1.webp',
                 'image_credit' => 'GTK SMAN 1 Mojokerto dan SLB Kranggan dalam olahraga bersama Gaspoll Jatim. Foto: Humas SMAN 1 Mojokerto',
                 'excerpt' => 'Mengusung tema "Sehat Bersama GTK, Kuatkan Kolaborasi", guru dan tenaga kependidikan kedua sekolah senam bersama dan bermain fun games.',
                 'paragraphs' => [
@@ -206,7 +206,7 @@ class LatestNewsSeeder extends Seeder
                 'publisher' => $school,
                 'author' => 'Tim Humas Smansa',
                 'published_at' => '2025-10-30',
-                'image_url' => 'https://sman1mojokerto.sch.id/wp-content/uploads/2025/10/WhatsApp-Image-2025-10-30-at-10.10.20.jpeg',
+                'image_url' => '/images/berita/foto-2025-10-30-at-10-10-20.webp',
                 'image_credit' => 'Poster pemenang lomba video "Youth in Action: Kota Mojokerto", Festival Pemuda Kota Mojokerto. Foto: Humas SMAN 1 Mojokerto',
                 'excerpt' => 'Aqsa Madina dan Varrel Aghi R. menjuarai lomba video "Youth in Action: Kota Mojokerto" bertema peran pemuda dalam pembangunan kota.',
                 'paragraphs' => [
@@ -225,7 +225,7 @@ class LatestNewsSeeder extends Seeder
                 'publisher' => $school,
                 'author' => 'Tim Humas Smansa',
                 'published_at' => '2025-10-30',
-                'image_url' => 'https://sman1mojokerto.sch.id/wp-content/uploads/2025/10/WhatsApp-Image-2025-10-30-at-09.12.04-1.jpeg',
+                'image_url' => '/images/berita/foto-2025-10-30-at-09-12-04-1.webp',
                 'image_credit' => 'Kezia dan Vega dengan medali dan banner Juara 2 Kejurprov Korfball Jawa Timur 2025. Foto: Humas SMAN 1 Mojokerto',
                 'excerpt' => 'Ananda Kezia (XI-5) dan Vega (XII-4) membawa pulang medali perak Kejuaraan Provinsi Korfball Jawa Timur.',
                 'paragraphs' => [

@@ -63,7 +63,7 @@
             <article class="ekskul-card" data-category="{{ $ekskul->category }}" data-reveal style="--d: {{ ($loop->index % 3) * 80 }}ms">
                 <div class="ekskul-media {{ $ekskul->image_url ? '' : 'is-cover' }}">
                     @if($ekskul->image_url)
-                        <img src="{{ $ekskul->image_url }}" alt="Dokumentasi ekstrakurikuler {{ $ekskul->name }} SMAN 1 Kota Mojokerto" loading="lazy">
+                        <img src="{{ $ekskul->image_url }}" alt="Dokumentasi ekstrakurikuler {{ $ekskul->name }} SMAN 1 Kota Mojokerto" loading="lazy" width="640" height="420">
                     @else
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $icons[$ekskul->icon] !!}</svg>
                     @endif

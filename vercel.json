@@ -1,9 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "regions": ["sin1"],
+  "regions": [
+    "sin1"
+  ],
   "crons": [
-    { "path": "/cron/import-news", "schedule": "0 23 * * *" }
+    {
+      "path": "/cron/import-news",
+      "schedule": "0 23 * * *"
+    }
   ],
   "buildCommand": "npm run build",
   "outputDirectory": "public",
@@ -37,6 +42,44 @@
     "SESSION_DRIVER": "cookie",
     "SESSION_SECURE_COOKIE": "true",
     "CACHE_STORE": "database",
-    "QUEUE_CONNECTION": "sync"
-  }
+    "QUEUE_CONNECTION": "sync",
+    "APP_LOCALE": "id",
+    "APP_FALLBACK_LOCALE": "id"
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        }
+      ]
+    },
+    {
+      "source": "/(build|fonts|images)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
 }

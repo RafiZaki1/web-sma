@@ -1,5 +1,18 @@
 {{-- Agenda dikelompokkan per bulan ("Desember 2026"), kronologis, tahun selalu tampil. --}}
 @php($groups = $agendas->sortBy('event_date')->groupBy(fn ($a) => $a->event_date->format('Y-m')))
+@push('jsonld')
+<script type="application/ld+json">{!! \App\Support\Seo::json($agendas->map(fn ($a) => [
+    '@context' => 'https://schema.org',
+    '@type' => 'Event',
+    'name' => $a->title,
+    'startDate' => $a->event_date->toDateString(),
+    'eventStatus' => 'https://schema.org/EventScheduled',
+    'eventAttendanceMode' => 'https://schema.org/OfflineEventAttendanceMode',
+    'description' => $a->description ?: $a->title,
+    'location' => ['@type' => 'Place', 'name' => $a->location.', SMAN 1 Kota Mojokerto', 'address' => \App\Support\Sekolah::alamatLengkap()],
+    'organizer' => ['@type' => 'EducationalOrganization', 'name' => 'SMAN 1 Kota Mojokerto', 'url' => \App\Support\Seo::url()],
+])->values()->all()) !!}</script>
+@endpush
 @if($groups->isEmpty())
     <p class="empty-note">Belum ada agenda terdekat. Kalender lengkap akan diumumkan oleh bagian Kurikulum.</p>
 @else

@@ -77,6 +77,9 @@ Route::controller(PublicServiceController::class)->group(function () {
     Route::get('/terkirim', 'terkirim')->name('layanan.terkirim');
 });
 
+Route::get('/sitemap.xml', [\App\Http\Controllers\SitemapController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [\App\Http\Controllers\SitemapController::class, 'robots'])->name('robots');
+
 // External scheduler (e.g. hosting panel cron hitting a URL): GET with "Authorization: Bearer <CRON_SECRET>".
 Route::get('/cron/import-news', CronController::class)->middleware('throttle:10,1')->name('cron.import-news');
 // One-time database setup on hosts without a shell (POST, same bearer secret). CSRF-exempt in bootstrap/app.php.

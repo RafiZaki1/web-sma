@@ -20,7 +20,7 @@ class Setting extends Model
     public const FIELDS = [
         'principal_name' => ['Nama kepala sekolah', null, 'text'],
         'principal_role' => ['Jabatan kepala sekolah', null, 'text'],
-        'principal_photo' => ['Foto kepala sekolah', '/images/kepala-sekolah.jpg', 'image'],
+        'principal_photo' => ['Foto kepala sekolah', '/images/kepala-sekolah.webp', 'image'],
         'principal_quote' => ['Kutipan singkat kepala sekolah (beranda)', 'Kami ingin setiap siswa pulang dari Smansa dengan nilai akademik yang matang, karakter yang kuat, dan kepedulian nyata pada lingkungannya.', 'textarea'],
         'principal_message' => ['Sambutan lengkap kepala sekolah (halaman profil, pisahkan paragraf dengan baris kosong)', "Selamat datang di portal resmi SMAN 1 Kota Mojokerto. Kami terus beradaptasi dengan Kurikulum Merdeka, transformasi pembelajaran digital, serta gerakan Sekolah Adiwiyata Nasional.
 
