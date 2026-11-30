@@ -98,6 +98,7 @@
             @include('partials.form-status')
             @include('partials.form-honeypot')
 
+            <fieldset class="proto-fieldset" @disabled($readOnly)>
             @include('partials.field', ['name' => 'name', 'label' => 'Nama lengkap *', 'autocomplete' => 'name', 'required' => true, 'max' => 120])
             @include('partials.field', ['name' => 'nik', 'label' => 'NIK (opsional)', 'autocomplete' => 'off', 'inputmode' => 'numeric', 'max' => 16, 'hint' => '16 digit sesuai KTP.'])
             <div class="form-row">
@@ -109,6 +110,7 @@
             @include('partials.field', ['name' => 'purpose', 'label' => 'Tujuan penggunaan informasi *', 'type' => 'textarea', 'required' => true, 'max' => 1000, 'rows' => 3])
 
             <button type="submit" class="btn btn-ink" @disabled($readOnly)>Kirim permohonan</button>
+            </fieldset>
         </form>
     </div>
 </section>

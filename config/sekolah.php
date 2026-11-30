@@ -78,6 +78,8 @@ return [
         'nama' => 'Subandi, S.Pd., M.Pd.',
         'jabatan' => 'Kepala SMAN 1 Kota Mojokerto',
         'sejak' => '2025',
+        // Ubah ke true hanya setelah naskah sambutan resmi dari sekolah tersedia & diverifikasi.
+        'sambutan_terverifikasi' => false,
     ],
 
     /*
@@ -114,7 +116,7 @@ return [
         'jumlah_guru' => ['nilai' => '[[ISI: jumlah guru dari Dapodik]]', 'label' => 'Guru', 'sumber' => 'Dapodik'],
         'jumlah_tendik' => ['nilai' => '[[ISI: jumlah tenaga kependidikan dari Dapodik]]', 'label' => 'Tenaga kependidikan', 'sumber' => 'Dapodik'],
         'lolos_ptn' => ['nilai' => '88', 'label' => 'Lolos PTN 2025', 'sumber' => 'Data 2025: 44 SNBP + 44 SNBT'],
-        'guru_serdik' => ['nilai' => '100%', 'label' => 'Guru bersertifikat pendidik', 'sumber' => 'Data sekolah 2025'],
+        'guru_serdik' => ['nilai' => '[[ISI: persentase guru bersertifikat pendidik dari Dapodik]]', 'label' => 'Guru bersertifikat pendidik', 'sumber' => 'Dapodik'],
         'lulusan' => ['nilai' => '320', 'label' => 'Lulusan TA 2025/2026', 'sumber' => 'Radar Mojokerto, Mei 2026'],
         'tahun_berdiri' => ['nilai' => '1981', 'label' => 'Tahun berdiri', 'sumber' => 'Dokumen profil sekolah', 'plain' => true],
     ],
@@ -153,7 +155,7 @@ return [
         ['tahun' => 'September 1983', 'judul' => 'SMA Negeri 2 Mojokerto', 'isi' => 'Status filial dilepas karena sekolah sudah memiliki kepala sekolah sendiri.', 'sumber' => 'https://sman1mojokerto.sch.id/wp-content/uploads/2025/05/BAB-II.pdf'],
         ['tahun' => '7 Maret 1997', 'judul' => 'SK Mendikbud No. 035/O/1997', 'isi' => 'Berganti nama menjadi SMU Negeri 2 Kota Mojokerto sesuai SK Mendikbud No. 035/O/1997.', 'sumber' => 'https://sman1mojokerto.sch.id/wp-content/uploads/2025/05/BAB-II.pdf'],
         ['tahun' => '12 Januari 2004', 'judul' => 'SMA Negeri 1 Kota Mojokerto', 'isi' => 'Nama yang dipakai hingga kini, sesuai SK Wali Kota Mojokerto No. 188.45/7/417.104/2004.', 'sumber' => 'https://sman1mojokerto.sch.id/wp-content/uploads/2025/05/BAB-II.pdf'],
-        ['tahun' => 'Kini', 'judul' => 'Smansa Pasti Bisa', 'isi' => 'Sekolah Adiwiyata Nasional dengan seluruh guru bersertifikat pendidik, dan 88 siswa lolos PTN pada 2025.', 'sumber' => 'https://sman1mojokerto.sch.id/'],
+        ['tahun' => 'Kini', 'judul' => 'Smansa Pasti Bisa', 'isi' => 'Sekolah Adiwiyata Nasional dengan 88 siswa lolos PTN pada 2025.', 'sumber' => 'https://sman1mojokerto.sch.id/'],
     ],
 
     /*

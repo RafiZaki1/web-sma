@@ -10,7 +10,11 @@
             <a href="{{ route('home') }}">Beranda</a> &rsaquo; <span aria-current="page">Pengaduan &amp; Aspirasi</span>
         </nav>
         <h1>Pengaduan &amp; Aspirasi</h1>
+        @if($isPrototype ?? false)
+        <p>Pratinjau halaman layanan pengaduan. <strong>Prototipe ini tidak menerima atau memproses laporan apa pun.</strong></p>
+        @else
         <p>Sampaikan keluhan, laporan, atau saran untuk SMAN 1 Kota Mojokerto. Anda boleh mengirim tanpa nama. Setiap aduan mendapat nomor tiket untuk memantau tindak lanjutnya.</p>
+        @endif
     </div>
 </div>
 
@@ -22,6 +26,7 @@
             @include('partials.form-status')
             @include('partials.form-honeypot')
 
+            <fieldset class="proto-fieldset" @disabled($readOnly)>
             @include('partials.field', ['name' => 'category', 'label' => 'Kategori *', 'type' => 'select', 'required' => true, 'options' => \App\Models\Complaint::CATEGORIES])
             @include('partials.field', ['name' => 'body', 'label' => 'Isi aduan *', 'type' => 'textarea', 'required' => true, 'max' => 5000, 'rows' => 6, 'hint' => 'Ceritakan apa yang terjadi, kapan, dan di mana. Hindari menuliskan data pribadi orang lain.'])
 
@@ -45,11 +50,15 @@
             </div>
 
             <button type="submit" class="btn btn-ink" @disabled($readOnly)>Kirim aduan</button>
+            </fieldset>
         </form>
 
         <aside style="display:grid;gap:20px">
             <div class="surface-card" id="status">
                 <h2 style="font-size:22px">Cek status aduan</h2>
+                @if($isPrototype ?? false)
+                <p class="muted-note" style="margin-top:8px">Pencarian tiket tidak aktif pada mode prototipe karena sistem ini belum menerima laporan.</p>
+                @else
                 <form method="get" action="{{ route('pengaduan') }}#status" class="inline-form" role="search">
                     <label for="f-tiket" class="sr-only">Nomor tiket</label>
                     <input id="f-tiket" type="text" name="tiket" class="form-input" placeholder="Contoh: ADU-2611-ABC234" value="{{ $lookup['ticket'] ?? '' }}" autocomplete="off" maxlength="30">
@@ -66,13 +75,21 @@
                         @endif
                     </div>
                 @endif
+                @endif
             </div>
 
             <div class="surface-card">
                 <span class="pill-leaf">Perundungan</span>
                 <h3 style="margin-top:10px">Butuh bantuan segera?</h3>
-                <p style="color:var(--muted);margin-top:6px;font-size:15px">Untuk kasus perundungan atau keadaan mendesak, hubungi guru BK atau wali kelas, atau WhatsApp layanan sekolah.</p>
+                @if($isPrototype ?? false)
+                <p style="color:var(--muted);margin-top:6px;font-size:15px">
+                    Prototipe ini tidak menerima laporan. Untuk kasus perundungan atau keadaan mendesak, segera hubungi <b>guru BK</b>, <b>wali kelas</b>, atau <b>orang dewasa tepercaya</b> (orang tua/wali) secara langsung.
+                </p>
+                <a href="{{ \App\Support\Sekolah::officialSiteUrl() }}" target="_blank" rel="noopener" class="btn btn-outline" style="margin-top:12px">Kunjungi situs resmi sekolah &nearr;</a>
+                @else
+                <p style="color:var(--muted);margin-top:6px;font-size:15px">Untuk kasus perundungan atau keadaan mendesak, hubungi guru BK, wali kelas, orang dewasa tepercaya, atau WhatsApp layanan sekolah.</p>
                 <a href="https://wa.me/{{ $stats['whatsapp_number'] }}" target="_blank" rel="noopener" class="btn btn-sun" style="margin-top:12px">WhatsApp {{ $stats['whatsapp_display'] }}</a>
+                @endif
             </div>
 
             <div class="surface-card">

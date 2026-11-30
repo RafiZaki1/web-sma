@@ -16,6 +16,7 @@ class PortalDataTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        config(['app.site_mode' => 'official']);
         $this->seed();
     }
 

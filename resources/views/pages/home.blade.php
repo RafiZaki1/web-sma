@@ -107,7 +107,6 @@
             </div>
             <ul class="intro-points">
                 <li><b>88 siswa</b><span>lolos PTN 2025 lewat SNBP &amp; SNBT</span></li>
-                <li><b>100% guru</b><span>bersertifikat pendidik</span></li>
                 <li><b>Juara 1 Jatim</b><span>Wirausaha Lingkungan Hidup Pramuka 2025</span></li>
             </ul>
         </div>
@@ -182,8 +181,10 @@
 </section>
 
 <!-- Sambutan Kepala Sekolah -->
+@php($hasVerifiedWelcome = (bool) config('sekolah.kepala_sekolah.sambutan_terverifikasi') && filled($stats['principal_quote'] ?? ''))
 <section class="welcome welcome-principal">
-    <div class="wrap">
+    <div class="wrap" @unless($hasVerifiedWelcome) style="grid-template-columns:1fr" @endunless>
+        @if($hasVerifiedWelcome)
         <figure data-reveal>
             <img src="{{ $stats['principal_photo'] }}" alt="Foto {{ $stats['principal_name'] }}, {{ $stats['principal_role'] }}" loading="lazy" width="800" height="1427">
         </figure>
@@ -196,6 +197,16 @@
             <cite>{{ $stats['principal_name'] }}<span>{{ $stats['principal_role'] }}</span></cite>
             <a href="{{ route('profil') }}" class="btn btn-ink" style="margin-top:24px">Baca profil &amp; sambutan lengkap</a>
         </div>
+        @else
+        <div data-reveal>
+            <span class="pill-leaf">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14Z"/><path d="M5 19 13 11"/></svg>
+                Sambutan Kepala Sekolah
+            </span>
+            <p class="lead" style="margin-top:16px;font-size:18px;color:var(--heading);font-weight:600">Contoh teks sambutan, menunggu naskah sekolah.</p>
+            <a href="{{ route('profil') }}" class="btn btn-ink" style="margin-top:20px">Baca profil sekolah</a>
+        </div>
+        @endif
     </div>
 </section>
 
@@ -250,11 +261,19 @@
     <div class="wrap">
         <div data-reveal>
             <h2>Mau jadi bagian dari Smansa?</h2>
+            @if(\App\Support\Sekolah::isPrototype())
+            <p>Ini adalah pratinjau alur informasi SPMB pada prototipe. Untuk pendaftaran dan informasi resmi, silakan kunjungi situs resmi SMAN 1 Kota Mojokerto.</p>
+            <div class="spmb-actions">
+                <a href="{{ route('spmb') }}" class="btn btn-ink">Buka panduan &amp; simulasi SPMB</a>
+                <a href="{{ \App\Support\Sekolah::officialSiteUrl() }}" target="_blank" rel="noopener" class="btn btn-wa">Kunjungi situs resmi sekolah &nearr;</a>
+            </div>
+            @else
             <p>Semua informasi SPMB ada di satu tempat: jalur, kuota, simulasi rekomendasi jalur, dan persyaratan. Ada pertanyaan? Tim kami siap membantu lewat WhatsApp.</p>
             <div class="spmb-actions">
                 <a href="{{ route('spmb') }}" class="btn btn-ink">Buka panduan &amp; simulasi SPMB</a>
                 <a href="https://wa.me/{{ $stats['whatsapp_number'] }}" target="_blank" rel="noopener" class="btn btn-wa">Tanya via WhatsApp</a>
             </div>
+            @endif
         </div>
         <ol class="steps" data-reveal style="--d: 150ms">
             <li>Pilih jalur: domisili, afirmasi, prestasi, atau mutasi</li>

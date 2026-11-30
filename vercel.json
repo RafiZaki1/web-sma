@@ -44,12 +44,17 @@
     "CACHE_STORE": "database",
     "QUEUE_CONNECTION": "sync",
     "APP_LOCALE": "id",
-    "APP_FALLBACK_LOCALE": "id"
+    "APP_FALLBACK_LOCALE": "id",
+    "SITE_MODE": "prototype"
   },
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
         {
           "key": "X-Frame-Options",
           "value": "SAMEORIGIN"

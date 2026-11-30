@@ -35,7 +35,7 @@ class DatabaseSeeder extends Seeder
         // 2. Prestasi terverifikasi
         $this->call(AchievementSeeder::class);
 
-        // 3. Seed Agendas
+        // 3. Seed Agendas (disembunyikan hingga terkonfirmasi sumber resmi sekolah)
         $agendas = [
             [
                 'title' => 'Penilaian Akhir Semester (PAS) Ganjil',
@@ -44,14 +44,16 @@ class DatabaseSeeder extends Seeder
                 'location' => 'Ruang kelas & CBT Lab',
                 'category' => 'Akademik',
                 'description' => 'Pelaksanaan asesmen sumatif akhir semester ganjil berbasis CBT untuk kelas X, XI, dan XII.',
+                'is_published' => false,
             ],
             [
-                'title' => 'Classmeeting & Gelar Karya P5 Smansa',
+                'title' => 'Classmeeting & Gelar Karya Kokurikuler Smansa',
                 'event_date' => '2026-12-14',
                 'time_range' => '07.30 – 14.00 WIB',
                 'location' => 'Lapangan Utama & Aula',
                 'category' => 'Kesiswaan',
-                'description' => 'Pertandingan olahraga antar-kelas dan pameran Projek Penguatan Profil Pelajar Pancasila.',
+                'description' => 'Pertandingan olahraga antar-kelas dan gelar karya kegiatan kokurikuler siswa.',
+                'is_published' => false,
             ],
             [
                 'title' => 'Pembagian Rapor Semester Ganjil',
@@ -60,6 +62,7 @@ class DatabaseSeeder extends Seeder
                 'location' => 'Aula & Ruang Kelas',
                 'category' => 'Akademik',
                 'description' => 'Penyerahan laporan hasil belajar siswa kepada orang tua/wali murid.',
+                'is_published' => false,
             ],
             [
                 'title' => 'Hari Pertama Masuk Semester Genap',
@@ -68,6 +71,7 @@ class DatabaseSeeder extends Seeder
                 'location' => 'Lapangan Upacara',
                 'category' => 'Upacara',
                 'description' => 'Upacara bendera pembukaan semester genap tahun ajaran 2026/2027.',
+                'is_published' => false,
             ],
             [
                 'title' => 'Sosialisasi & Simulasi Pengambilan PIN SPMB 2027',
@@ -76,6 +80,7 @@ class DatabaseSeeder extends Seeder
                 'location' => 'Posko Layanan SPMB Smansa',
                 'category' => 'SPMB',
                 'description' => 'Layanan pendampingan verifikasi berkas dan pengambilan PIN bagi calon peserta didik baru.',
+                'is_published' => false,
             ],
         ];
 

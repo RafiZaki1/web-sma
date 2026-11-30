@@ -2541,8 +2541,6 @@ header.is-scrolled {
   padding: 0;
   border: 0;
   background: none;
-  cursor: pointer;
-  perspective: 1400px;
   text-align: left;
   font: inherit;
   color: var(--text);
@@ -3557,3 +3555,84 @@ html[data-mode="dark"] .form-alert.is-error { background: #3A1518; color: #FFD5D
   outline: 3px solid var(--ink-2); outline-offset: 2px;
 }
 .ticker .marquee-pause:focus-visible, .slogan-band .marquee-pause:focus-visible { outline-color: var(--sun); }
+
+/* ===== Banner Mode Prototipe ===== */
+.proto-banner {
+  background: #1B2436;
+  color: #F4F7FC;
+  border-bottom: 2px solid var(--sun);
+  font-size: 13px;
+  line-height: 1.45;
+  padding: 9px 0;
+}
+.proto-banner .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.proto-banner-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+.proto-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--sun);
+  color: #1B2436;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.proto-banner a {
+  color: var(--sun);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.proto-banner a:hover { color: #FFE873; }
+.proto-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  display: contents;
+}
+.proto-fieldset:disabled input,
+.proto-fieldset:disabled select,
+.proto-fieldset:disabled textarea {
+  opacity: 0.65;
+  cursor: not-allowed;
+  background: var(--surface);
+}
+.proto-note-box {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--sun-soft);
+  border: 1px solid var(--sun);
+  color: var(--text);
+  font-size: 14px;
+}
+.proto-note-box a {
+  color: var(--heading);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.guru-partial-note {
+  margin-bottom: 18px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--sky);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}

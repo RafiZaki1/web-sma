@@ -15,6 +15,7 @@ $app = Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectUsersTo('/admin');
         // Hosting panels and PaaS often terminate HTTPS at a proxy.
         $middleware->trustProxies(at: '*');
+        $middleware->prepend(\App\Http\Middleware\DemoAccess::class);
         $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
         // Machine-to-machine endpoint protected by CRON_SECRET instead of a session.
         $middleware->validateCsrfTokens(except: ['cron/setup']);

@@ -48,7 +48,11 @@
             </div>
             @endforeach
         </div>
+        @if($isPrototype ?? false)
+        <p style="margin-top:18px">Layanan alumni dikelola melalui kanal sekolah pada <a href="{{ \App\Support\Sekolah::officialSiteUrl() }}" target="_blank" rel="noopener">situs resmi sman1mojokerto.sch.id &nearr;</a> ({{ $stats['office_hours'] }}).</p>
+        @else
         <p style="margin-top:18px">Pertanyaan layanan alumni: <a href="https://wa.me/{{ $stats['whatsapp_number'] }}" target="_blank" rel="noopener">WhatsApp {{ $stats['whatsapp_display'] }}</a> &middot; <a href="tel:{{ config('sekolah.kontak.telepon_link') }}">Telepon TU {{ $stats['phone_display'] }}</a> ({{ $stats['office_hours'] }}).</p>
+        @endif
     </div>
 </section>
 
@@ -108,6 +112,7 @@
             @include('partials.form-status')
             @include('partials.form-honeypot')
 
+            <fieldset class="proto-fieldset" @disabled($readOnly)>
             @include('partials.field', ['name' => 'name', 'label' => 'Nama lengkap *', 'autocomplete' => 'name', 'required' => true, 'max' => 120])
             <div class="form-row">
                 @include('partials.field', ['name' => 'graduation_year', 'label' => 'Tahun lulus *', 'type' => 'number', 'required' => true, 'inputmode' => 'numeric', 'min' => 1983, 'maxValue' => now()->year])
@@ -125,6 +130,7 @@
             @include('partials.field', ['name' => 'testimonial', 'label' => 'Kesan untuk Smansa (opsional)', 'type' => 'textarea', 'max' => 1000, 'rows' => 3])
 
             <button type="submit" class="btn btn-ink" @disabled($readOnly)>Kirim tracer study</button>
+            </fieldset>
         </form>
     </div>
 </section>

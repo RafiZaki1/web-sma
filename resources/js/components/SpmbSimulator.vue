@@ -95,10 +95,19 @@
         <span class="src">Helpdesk Panitia</span>
         <h3 style="font-size:22px;margin-top:10px">Kirim Pertanyaan ke Panitia SPMB</h3>
         <p style="font-size:14px;color:var(--muted);margin-top:4px;margin-bottom:18px">
-          {{ readOnly ? 'Formulir online sedang tidak aktif. Kirim pertanyaan lewat WhatsApp panitia.' : 'Pertanyaan Anda tersimpan di sistem sekolah dan akan dijawab panitia lewat WhatsApp.' }}
+          <template v-if="isPrototype">
+            Formulir helpdesk &amp; tombol WhatsApp nonaktif pada mode prototipe. Untuk informasi resmi, kunjungi situs sekolah.
+          </template>
+          <template v-else-if="readOnly">
+            Formulir online sedang tidak aktif. Kirim pertanyaan lewat WhatsApp panitia.
+          </template>
+          <template v-else>
+            Pertanyaan Anda tersimpan di sistem sekolah dan akan dijawab panitia lewat WhatsApp.
+          </template>
         </p>
 
         <form @submit.prevent="submitInquiry" novalidate>
+          <fieldset class="proto-fieldset" :disabled="readOnly || isPrototype">
           <div class="form-group">
             <label for="inq-name">Nama lengkap calon siswa / orang tua</label>
             <input id="inq-name" v-model="form.name" type="text" class="form-input" required maxlength="120" autocomplete="name" placeholder="Contoh: Budi Santoso" :aria-invalid="!!errors.name" aria-describedby="inq-name-err" />
@@ -140,13 +149,17 @@
           </div>
 
           <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <button v-if="!readOnly" type="submit" class="btn btn-ink" :disabled="submitting">
+            <button v-if="!readOnly && !isPrototype" type="submit" class="btn btn-ink" :disabled="submitting">
               {{ submitting ? 'Menyimpan…' : 'Kirim ke panitia' }}
             </button>
-            <a :href="waDirectUrl" target="_blank" rel="noopener" class="btn btn-sun">
+            <a v-if="isPrototype" :href="officialUrl" target="_blank" rel="noopener" class="btn btn-outline">
+              Kunjungi situs resmi sekolah &nearr;
+            </a>
+            <a v-else :href="waDirectUrl" target="_blank" rel="noopener" class="btn btn-sun">
               Chat Langsung via WhatsApp
             </a>
           </div>
+          </fieldset>
         </form>
       </div>
     </div>
@@ -168,6 +181,14 @@ const props = defineProps({
   readOnly: {
     type: Boolean,
     default: false,
+  },
+  isPrototype: {
+    type: Boolean,
+    default: false,
+  },
+  officialUrl: {
+    type: String,
+    default: 'https://sman1mojokerto.sch.id/',
   },
 });
 

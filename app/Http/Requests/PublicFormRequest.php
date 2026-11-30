@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Support\Sekolah;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\ValidationException;
 
 /**
  * Dasar formulir publik: honeypot "website" harus kosong (bot cenderung mengisi
@@ -13,6 +15,17 @@ abstract class PublicFormRequest extends FormRequest
     public function authorize(): bool
     {
         return true;
+    }
+
+    protected function prepareForValidation(): void
+    {
+        if (Sekolah::formsDisabled()) {
+            $msg = Sekolah::isPrototype()
+                ? 'Mode prototipe: formulir tidak aktif dan tidak menyimpan laporan. Silakan kunjungi situs resmi sekolah di '.Sekolah::officialSiteUrl()
+                : 'Formulir online sedang tidak aktif. Silakan hubungi sekolah lewat WhatsApp atau datang langsung ke kantor TU.';
+
+            throw ValidationException::withMessages(['form' => $msg]);
+        }
     }
 
     protected function honeypot(): array

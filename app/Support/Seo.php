@@ -54,6 +54,9 @@ class Seo
 
     public static function ogImage(?string $override = null): string
     {
+        if (Sekolah::isPrototype()) {
+            return self::url('/images/og/prototype.jpg');
+        }
         if ($override) {
             return self::url($override);
         }

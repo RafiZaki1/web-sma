@@ -13,7 +13,7 @@ class ReadOnlyModeTest extends TestCase
 
     public function test_read_only_site_disables_admin_login_and_inquiries(): void
     {
-        config(['app.read_only' => true]);
+        config(['app.read_only' => true, 'app.site_mode' => 'official']);
         User::factory()->create(['email' => 'a@b.c', 'password' => Hash::make('rahasia12345')]);
 
         $this->get('/admin/login')->assertOk()->assertSee('versi online (baca saja)');

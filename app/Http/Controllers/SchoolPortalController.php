@@ -13,16 +13,18 @@ use App\Models\SpmbInquiry;
 use App\Models\SpmbTrack;
 use App\Models\Teacher;
 use App\Support\Search;
+use App\Support\Sekolah;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class SchoolPortalController extends Controller
 {
-    /** Agenda mulai hari ini, kronologis. */
+    /** Agenda terverifikasi mulai hari ini, kronologis. */
     private function upcomingAgendas(?int $limit = null)
     {
-        return Agenda::whereDate('event_date', '>=', today())
+        return Agenda::published()
+            ->whereDate('event_date', '>=', today())
             ->orderBy('event_date')
             ->when($limit, fn ($q) => $q->take($limit))
             ->get();
@@ -154,7 +156,7 @@ class SchoolPortalController extends Controller
             return response()->json([
                 'news' => News::published()->orderByDesc('published_at')->take(3)->get(['id', 'title', 'slug', 'category', 'published_at']),
                 'achievements' => Achievement::latestFirst()->take(3)->get(['id', 'title', 'student_name', 'medal_label', 'level', 'year', 'date_label']),
-                'agendas' => Agenda::orderBy('event_date')->take(2)->get(['id', 'title', 'event_date', 'location']),
+                'agendas' => Agenda::published()->whereDate('event_date', '>=', today())->orderBy('event_date')->take(2)->get(['id', 'title', 'event_date', 'location']),
             ]);
         }
 
@@ -168,7 +170,9 @@ class SchoolPortalController extends Controller
                 ->latestFirst()
                 ->take(5)
                 ->get(['id', 'title', 'student_name', 'medal_label', 'level', 'year', 'date_label']),
-            'agendas' => Agenda::where(fn ($w) => Search::any($w, ['title', 'location'], $q))
+            'agendas' => Agenda::published()
+                ->whereDate('event_date', '>=', today())
+                ->where(fn ($w) => Search::any($w, ['title', 'location'], $q))
                 ->orderBy('event_date')
                 ->take(4)
                 ->get(['id', 'title', 'event_date', 'location']),
@@ -177,10 +181,12 @@ class SchoolPortalController extends Controller
 
     public function apiStoreInquiry(Request $request): JsonResponse
     {
-        if (config('app.read_only')) {
-            return response()->json([
-                'message' => 'Formulir online sedang tidak aktif. Silakan kirim pertanyaan lewat tombol WhatsApp Panitia SPMB.',
-            ], 503);
+        if (Sekolah::formsDisabled()) {
+            $message = Sekolah::isPrototype()
+                ? 'Formulir nonaktif pada mode prototipe. Silakan kunjungi situs resmi SMAN 1 Kota Mojokerto di '.Sekolah::officialSiteUrl()
+                : 'Formulir online sedang tidak aktif. Silakan kirim pertanyaan lewat tombol WhatsApp Panitia SPMB.';
+
+            return response()->json(['message' => $message], 503);
         }
 
         // Honeypot: bot biasanya mengisi semua kolom. Balas seolah berhasil, tanpa menyimpan.

@@ -10,6 +10,28 @@ use Illuminate\Support\Arr;
  */
 class Sekolah
 {
+    public static function siteMode(): string
+    {
+        return config('app.site_mode', 'prototype') === 'official' ? 'official' : 'prototype';
+    }
+
+    public static function isPrototype(): bool
+    {
+        return self::siteMode() !== 'official';
+    }
+
+    public static function formsDisabled(): bool
+    {
+        return (bool) config('app.read_only') || self::isPrototype();
+    }
+
+    public static function officialSiteUrl(): string
+    {
+        $url = trim((string) self::get('identitas.website_lama', 'https://sman1mojokerto.sch.id/'));
+
+        return rtrim($url, '/').'/';
+    }
+
     public static function get(string $key, mixed $default = null): mixed
     {
         return config("sekolah.{$key}", $default);

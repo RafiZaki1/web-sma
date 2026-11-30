@@ -1,11 +1,13 @@
 @extends('layouts.app')
 
 @section('title', 'Akademik, Layanan Digital & Kalender — SMAN 1 Kota Mojokerto')
-@section('meta_description', 'Portal e-learning, ujian CBT, kalender akademik, dan pusat unduhan dokumen resmi SMAN 1 Kota Mojokerto.')
+@section('meta_description', 'Portal e-learning, ujian CBT, kalender akademik, dan pusat unduhan dokumen akademik SMAN 1 Kota Mojokerto.')
 
 @php
     $elearning = \App\Support\Sekolah::value('layanan_digital.elearning_url');
     $cbt = \App\Support\Sekolah::value('layanan_digital.cbt_url');
+    $isPrototype = \App\Support\Sekolah::isPrototype();
+    $officialUrl = \App\Support\Sekolah::officialSiteUrl();
 @endphp
 
 @section('content')
@@ -53,7 +55,12 @@
                 <p style="color:var(--muted);margin-top:8px;font-size:15px">
                     Pemetaan minat bakat dan pendampingan pemilihan program studi SNBP/SNBT bersama guru BK.
                 </p>
+                @if($isPrototype)
+                <a href="{{ $officialUrl }}" target="_blank" rel="noopener" class="btn btn-outline" style="margin-top:18px;width:100%">Info layanan di situs resmi &nearr;</a>
+                <small class="soon-note">Tombol konsultasi WhatsApp dinonaktifkan pada mode prototipe.</small>
+                @else
                 <a href="https://wa.me/{{ $stats['whatsapp_number'] }}?text={{ rawurlencode('Halo, saya ingin menjadwalkan konsultasi BK di SMAN 1 Kota Mojokerto.') }}" target="_blank" rel="noopener" class="btn btn-outline" style="margin-top:18px;width:100%">Jadwalkan via WhatsApp</a>
+                @endif
             </div>
         </div>
     </div>
@@ -75,7 +82,7 @@
             <div class="head">
                 <div>
                     <h2>Pusat Unduhan</h2>
-                    <p class="lead">Dokumen resmi akademik dan panduan siswa.</p>
+                    <p class="lead">Dokumen akademik dan panduan siswa.</p>
                 </div>
             </div>
             @include('partials.document-list', ['documents' => $documents, 'emptyLabel' => 'Belum tersedia'])

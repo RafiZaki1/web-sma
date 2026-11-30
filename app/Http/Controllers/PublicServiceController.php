@@ -10,6 +10,7 @@ use App\Models\Document;
 use App\Models\InformationRequest;
 use App\Models\Setting;
 use App\Models\TracerResponse;
+use App\Support\Sekolah;
 use App\Support\Uploads;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -23,16 +24,22 @@ class PublicServiceController extends Controller
 {
     private function common(): array
     {
-        return ['stats' => Setting::values(), 'readOnly' => (bool) config('app.read_only')];
+        return [
+            'stats' => Setting::values(),
+            'readOnly' => Sekolah::formsDisabled(),
+            'isPrototype' => Sekolah::isPrototype(),
+        ];
     }
 
-    /** Di mode baca saja (Vercel tanpa DB online) formulir tidak menyimpan apa pun. */
+    /** Di mode prototipe atau baca saja (Vercel tanpa DB online) formulir tidak menyimpan apa pun. */
     private function guardReadOnly(): ?RedirectResponse
     {
-        if (config('app.read_only')) {
-            return back()->withInput()->withErrors([
-                'form' => 'Formulir online sedang tidak aktif. Silakan hubungi sekolah lewat WhatsApp atau datang langsung ke kantor TU.',
-            ]);
+        if (Sekolah::formsDisabled()) {
+            $msg = Sekolah::isPrototype()
+                ? 'Mode prototipe: formulir tidak aktif dan tidak menyimpan laporan. Silakan kunjungi situs resmi sekolah di '.Sekolah::officialSiteUrl()
+                : 'Formulir online sedang tidak aktif. Silakan hubungi sekolah lewat WhatsApp atau datang langsung ke kantor TU.';
+
+            return back()->withInput()->withErrors(['form' => $msg]);
         }
 
         return null;

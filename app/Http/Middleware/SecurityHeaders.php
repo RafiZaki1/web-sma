@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\Sekolah;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -23,6 +24,10 @@ class SecurityHeaders
             'Permissions-Policy' => 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()',
             'Cross-Origin-Opener-Policy' => 'same-origin',
         ];
+
+        if (Sekolah::isPrototype()) {
+            $headers['X-Robots-Tag'] = 'noindex, nofollow';
+        }
 
         // CSP dasar. Saat Vite dev server aktif (file public/hot), CSP dilewati agar HMR berjalan.
         if (! is_file(public_path('hot'))) {

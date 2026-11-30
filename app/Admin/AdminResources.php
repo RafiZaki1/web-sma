@@ -58,7 +58,7 @@ class AdminResources
                     'role' => ['type' => 'text', 'label' => 'Jabatan / mata pelajaran', 'rules' => 'required|string|max:120', 'hint' => 'Contoh: Guru Bahasa Inggris, Kepala Sekolah'],
                     'nip' => ['type' => 'text', 'label' => 'NIP (opsional)', 'rules' => 'nullable|string|max:30', 'hint' => 'Tampil di kartu bila diisi.'],
                     'photo_url' => ['type' => 'image', 'label' => 'Foto (potret)', 'rules' => 'nullable', 'dir' => 'teachers'],
-                    'motto' => ['type' => 'textarea', 'label' => 'Kata motivasi (sisi belakang kartu)', 'rules' => 'nullable|string|max:300', 'hint' => 'Tulis kata-kata dari guru yang bersangkutan, maks. 300 karakter. Kosong = menampilkan semboyan sekolah.'],
+                    'motto' => ['type' => 'textarea', 'label' => 'Catatan pendidik (internal, tidak ditampilkan di kartu publik)', 'rules' => 'nullable|string|max:300', 'hint' => 'Disimpan internal untuk arsip; kartu publik tidak menampilkan motto seragam.'],
                     'sort_order' => ['type' => 'number', 'label' => 'Urutan tampil', 'rules' => 'required|integer|min:0|max:9999', 'default' => 500, 'hint' => 'Angka kecil tampil lebih dulu.'],
                     'is_active' => ['type' => 'select', 'label' => 'Status', 'options' => ['1' => 'Tampil', '0' => 'Disembunyikan'], 'rules' => 'required|boolean', 'default' => 1],
                 ],
@@ -77,6 +77,8 @@ class AdminResources
                     'location' => ['type' => 'text', 'label' => 'Lokasi', 'rules' => 'required|string|max:255'],
                     'category' => ['type' => 'select', 'label' => 'Kategori', 'options' => self::opts(['Akademik', 'Kesiswaan', 'SPMB', 'Upacara', 'Libur']), 'rules' => 'required|string'],
                     'description' => ['type' => 'textarea', 'label' => 'Keterangan', 'rules' => 'nullable|string|max:2000'],
+                    'source_url' => ['type' => 'url', 'label' => 'Sumber jadwal (URL)', 'rules' => 'nullable|url|max:1000'],
+                    'is_published' => ['type' => 'select', 'label' => 'Status', 'options' => ['1' => 'Terverifikasi & tampil', '0' => 'Disembunyikan'], 'rules' => 'required|boolean', 'default' => 1],
                 ],
             ],
             'dokumen' => [

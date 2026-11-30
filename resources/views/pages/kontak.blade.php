@@ -7,6 +7,8 @@
     $lat = config('sekolah.alamat.lat');
     $lng = config('sekolah.alamat.lng');
     $phoneLink = config('sekolah.kontak.telepon_link');
+    $isPrototype = \App\Support\Sekolah::isPrototype();
+    $officialUrl = \App\Support\Sekolah::officialSiteUrl();
 @endphp
 
 @section('content')
@@ -25,19 +27,28 @@
         <div style="display:grid;gap:20px;align-content:start">
             <div class="surface-card">
                 <span class="src">Kantor Tata Usaha &amp; Humas</span>
-                <h2 style="margin-top:10px;font-size:24px">Kontak resmi</h2>
+                <h2 style="margin-top:10px;font-size:24px">{{ $isPrototype ? 'Informasi kontak' : 'Kontak resmi' }}</h2>
                 <ul class="list contact-list" style="margin-top:14px">
                     <li><span>Alamat</span><b>{{ $stats['address'] }}</b></li>
                     <li><span>Telepon TU</span><b><a href="tel:{{ $phoneLink }}">{{ $stats['phone_display'] }}</a></b></li>
+                    @unless($isPrototype)
                     <li><span>WhatsApp layanan</span><b><a href="https://wa.me/{{ $stats['whatsapp_number'] }}" target="_blank" rel="noopener">{{ $stats['whatsapp_display'] }}</a></b></li>
+                    @else
+                    <li><span>Situs resmi sekolah</span><b><a href="{{ $officialUrl }}" target="_blank" rel="noopener">sman1mojokerto.sch.id &nearr;</a></b></li>
+                    @endunless
                     <li><span>Email</span><b><a href="mailto:{{ $stats['email'] }}">{{ $stats['email'] }}</a></b></li>
                     <li><span>Jam layanan</span><b>{{ $stats['office_hours'] }}</b></li>
                     <li><span>NPSN</span><b>{{ $stats['npsn'] }}</b></li>
                 </ul>
                 <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+                    @if($isPrototype)
+                    <a href="{{ $officialUrl }}" target="_blank" rel="noopener" class="btn btn-sun">Buka situs resmi sekolah &nearr;</a>
+                    <button type="button" class="btn btn-soon" disabled title="Dinonaktifkan pada mode prototipe">WhatsApp (nonaktif di prototipe)</button>
+                    @else
                     <a href="https://wa.me/{{ $stats['whatsapp_number'] }}" target="_blank" rel="noopener" class="btn btn-sun">Chat WhatsApp</a>
                     <a href="tel:{{ $phoneLink }}" class="btn btn-outline">Telepon TU</a>
                     <a href="mailto:{{ $stats['email'] }}" class="btn btn-outline">Kirim email</a>
+                    @endif
                 </div>
                 @include('partials.social-links', ['class' => 'social-inline'])
             </div>

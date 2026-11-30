@@ -66,9 +66,11 @@
 
                 <div style="margin-top:16px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
                     <a href="{{ route('berita.index') }}" class="btn btn-outline">&larr; Kembali ke semua berita</a>
+                    @unless(\App\Support\Sekolah::isPrototype())
                     <a href="https://wa.me/?text={{ urlencode($news->title . ' - ' . request()->fullUrl()) }}" target="_blank" rel="noopener" class="btn btn-sun">
                         Bagikan via WhatsApp
                     </a>
+                    @endunless
                 </div>
             </div>
         </article>

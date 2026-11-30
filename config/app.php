@@ -15,8 +15,17 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
+    // Mode situs: 'prototype' (default, untuk presentasi) atau 'official' (situs resmi setelah disetujui).
+    'site_mode' => env('SITE_MODE', 'prototype') === 'official' ? 'official' : 'prototype',
+
     // True on Vercel: content comes from a published snapshot; admin & forms are disabled.
     'read_only' => (bool) env('READ_ONLY_MODE', false),
+
+    // Proteksi opsional untuk demo prototipe (HTTP Basic Auth aktif jika password diisi).
+    'demo_access' => [
+        'user' => env('DEMO_ACCESS_USER', 'demo'),
+        'password' => (string) env('DEMO_ACCESS_PASSWORD', ''),
+    ],
 
     /*
     |--------------------------------------------------------------------------

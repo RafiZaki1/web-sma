@@ -10,7 +10,15 @@ Vercel tidak punya server database dan filesystem-nya hanya-baca, jadi web di sa
 (pengunjung diarahkan ke WhatsApp). Isi web dikelola di admin lokal.
 
 Pengaturan Vercel (sekali saja): Settings → Build and Deployment → *Framework Preset* = **Other**.
-Tidak perlu environment variable apa pun; semuanya sudah diatur di `vercel.json`.
+Tidak perlu environment variable apa pun; semuanya sudah diatur di `vercel.json` (dengan `SITE_MODE=prototype` aktif secara default).
+
+### Proteksi Akses Demo Prototipe
+Selama prototipe belum disetujui sekolah (`SITE_MODE=prototype`):
+- **Cara 1 — Kata sandi aplikasi (HTTP Basic Auth):** Tambahkan environment variable di Vercel (atau `.env` lokal):
+  - `DEMO_ACCESS_USER` (default: `demo`)
+  - `DEMO_ACCESS_PASSWORD` (isi kata sandi rahasia; jika kosong, proteksi kata sandi nonaktif)
+- **Cara 2 — Vercel Deployment Protection:** Di dashboard Vercel → *Project Settings → Deployment Protection*, aktifkan *Vercel Authentication* atau *Password Protection* (fitur bawaan Vercel).
+- **Saat siap tayang resmi:** Ubah `SITE_MODE=official` pada environment variable dan hapus header `X-Robots-Tag: noindex, nofollow` di `vercel.json`.
 
 **Alur update konten:**
 

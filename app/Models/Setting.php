@@ -21,10 +21,8 @@ class Setting extends Model
         'principal_name' => ['Nama kepala sekolah', null, 'text'],
         'principal_role' => ['Jabatan kepala sekolah', null, 'text'],
         'principal_photo' => ['Foto kepala sekolah', '/images/kepala-sekolah.webp', 'image'],
-        'principal_quote' => ['Kutipan singkat kepala sekolah (beranda)', 'Kami ingin setiap siswa pulang dari Smansa dengan nilai akademik yang matang, karakter yang kuat, dan kepedulian nyata pada lingkungannya.', 'textarea'],
-        'principal_message' => ['Sambutan lengkap kepala sekolah (halaman profil, pisahkan paragraf dengan baris kosong)', "Selamat datang di portal resmi SMAN 1 Kota Mojokerto. Kami terus beradaptasi dengan Kurikulum Merdeka, transformasi pembelajaran digital, serta gerakan Sekolah Adiwiyata Nasional.
-
-Kami percaya setiap murid memiliki potensi unik. Melalui pendampingan akademik yang terukur dan beragam wadah ekstrakurikuler aktif, SMAN 1 Kota Mojokerto hadir memastikan setiap anak siap melanjutkan studi ke perguruan tinggi impian.", 'textarea'],
+        'principal_quote' => ['Kutipan singkat kepala sekolah (beranda)', '', 'textarea'],
+        'principal_message' => ['Sambutan lengkap kepala sekolah (halaman profil, pisahkan paragraf dengan baris kosong)', '', 'textarea'],
         'accreditation' => ['Akreditasi', null, 'text'],
         'npsn' => ['NPSN', null, 'text'],
         'founded_year' => ['Tahun berdiri', null, 'text'],

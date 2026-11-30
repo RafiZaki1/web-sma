@@ -14,9 +14,6 @@
         ['tag' => 'Tembus PTN', 'title' => 'Lolos PTN di 2025',
          'text' => '44 siswa lewat SNBP dan 44 siswa lewat SNBT. Pada 2023, Smansa menjadi sekolah dengan siswa lolos SNBP terbanyak se-Kota Mojokerto (49 siswa).',
          'src' => $radarSnbp, 'icon' => '<path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>'],
-        ['tag' => 'Guru', 'title' => 'Guru bersertifikat pendidik',
-         'text' => 'Seluruh guru Smansa telah memiliki sertifikat pendidik (Serdik), termasuk pengajar Bahasa Jepang dan Bahasa Jawa.',
-         'src' => $home, 'icon' => '<circle cx="12" cy="8" r="5"/><path d="M15.5 12.5 17 22l-5-3-5 3 1.5-9.5"/>'],
         ['tag' => 'Lingkungan', 'title' => 'Sekolah Adiwiyata Nasional',
          'text' => 'Peduli lingkungan jadi budaya. Pramuka Smansa meraih Juara 1 Wirausaha Lingkungan Hidup Kwarda Jatim 2025 lewat program daur ulang "EcoPreneur".',
          'src' => 'https://sman1mojokerto.sch.id/uncategorized/sman-1-mojokerto-raih-juara-lomba-wirausaha-lingkungan-hidup-pramuka-tingkat-jawa-timur/',
@@ -68,8 +65,8 @@
         ['Drs. Hj. Choirun Nisa', '2002–2006'],
         ['Drs. Agus Effendy, M.Si', '2006–2007'],
         ['Drs. Hj. Moch. Dahlan, MMP', '2007–2011'],
-        ['Suhariyono, S.Pd', 'Mulai 2011'],
-        ['Raden Imam Wahjudi, S.Pd., M.M.', 'Menjabat 2023'],
+        ['Suhariyono, S.Pd', 'Mulai 2011 (akhir masa jabatan perlu konfirmasi arsip)'],
+        ['Raden Imam Wahjudi, S.Pd., M.M.', 'Tercatat 2023–2024 (rentang pasti perlu konfirmasi arsip)'],
         [$stats['principal_name'], 'Sejak '.config('sekolah.kepala_sekolah.sejak')],
     ];
 
@@ -115,8 +112,8 @@
         <div class="head" data-reveal>
             <div>
                 <span class="eyebrow">Untuk calon siswa</span>
-                <h2>Enam alasan memilih Smansa</h2>
-                <p class="lead">Bukan janji brosur: setiap poin di bawah punya bukti, dan sumbernya bisa kamu buka sendiri.</p>
+                <h2>Alasan memilih Smansa</h2>
+                <p class="lead">Setiap poin di bawah disertai tautan rujukan yang dapat dibuka langsung.</p>
             </div>
         </div>
         <p class="swipe-hint" aria-hidden="true">Geser untuk lihat semua <span>&rarr;</span></p>
@@ -185,8 +182,10 @@
 
 <section id="pimpinan" style="background:var(--sky)">
     <div class="wrap">
+        @php($hasVerifiedMessage = (bool) config('sekolah.kepala_sekolah.sambutan_terverifikasi') && filled($stats['principal_message'] ?? ''))
         <div class="welcome welcome-principal" style="background:transparent;padding:0">
-            <div class="wrap" style="padding:0">
+            <div class="wrap" style="padding:0;@unless($hasVerifiedMessage) grid-template-columns:1fr; @endunless">
+                @if($hasVerifiedMessage)
                 <figure data-reveal>
                     <img src="{{ $stats['principal_photo'] }}" alt="Foto {{ $stats['principal_name'] }}, {{ $stats['principal_role'] }}" loading="lazy" width="800" height="1427">
                 </figure>
@@ -199,6 +198,14 @@
                     <cite style="margin-top:18px">{{ $stats['principal_name'] }}<span>{{ $stats['principal_role'] }}</span></cite>
                     <a href="{{ route('guru') }}" class="btn btn-ink" style="margin-top:22px">Kenali para pendidik Smansa &rarr;</a>
                 </div>
+                @else
+                <div data-reveal>
+                    <span class="pill-leaf">Sambutan Kepala Sekolah</span>
+                    <h2 style="margin-top:12px">Sambutan Kepala Sekolah</h2>
+                    <p style="margin-top:14px;color:var(--muted)">Contoh teks sambutan, menunggu naskah sekolah.</p>
+                    <a href="{{ route('guru') }}" class="btn btn-ink" style="margin-top:22px">Lihat daftar pendidik Smansa &rarr;</a>
+                </div>
+                @endif
             </div>
         </div>
 
@@ -209,7 +216,7 @@
                 <li class="{{ $loop->last ? 'is-current' : '' }}"><b>{{ $name }}</b><span>{{ $period }}</span></li>
                 @endforeach
             </ol>
-            <p class="source-note">Sumber: <a href="{{ $bab2 }}" target="_blank" rel="noopener">dokumen profil sekolah</a> (hingga 2011) dan <a href="{{ $radarSnbp }}" target="_blank" rel="noopener">Radar Mojokerto</a> (2023). Periode di antaranya belum terdokumentasi.</p>
+            <p class="source-note">Sumber: <a href="{{ $bab2 }}" target="_blank" rel="noopener">dokumen profil sekolah</a> (hingga 2011), <a href="{{ $radarSnbp }}" target="_blank" rel="noopener">Radar Mojokerto</a> (2023–2025), dan situs resmi sekolah (2025–kini). Catatan: periode setelah 2011 hingga 2023 masih perlu konfirmasi arsip sekolah.</p>
         </div>
     </div>
 </section>
@@ -252,7 +259,7 @@
         </div>
         <div class="grid-2">
             <div class="surface-card" style="background:var(--paper)" data-reveal>
-                <h3>Identitas resmi</h3>
+                <h3>{{ \App\Support\Sekolah::isPrototype() ? 'Identitas sekolah' : 'Identitas resmi' }}</h3>
                 <ul class="list" style="margin-top:14px">
                     <li style="grid-template-columns:160px 1fr"><span>Nama sekolah</span><b>{{ config('sekolah.identitas.nama') }}</b></li>
                     <li style="grid-template-columns:160px 1fr"><span>NPSN</span><b>{{ $stats['npsn'] }}</b></li>
@@ -283,11 +290,19 @@
     <div class="wrap">
         <div data-reveal>
             <h2>Siap jadi bagian dari cerita Smansa?</h2>
+            @if(\App\Support\Sekolah::isPrototype())
+            <p>Cek pratinjau alur dan simulasi jalur SPMB pada prototipe ini. Untuk informasi dan pendaftaran resmi, kunjungi situs sekolah.</p>
+            <div class="spmb-actions">
+                <a href="{{ route('spmb') }}" class="btn btn-ink">Buka panduan SPMB</a>
+                <a href="{{ \App\Support\Sekolah::officialSiteUrl() }}" target="_blank" rel="noopener" class="btn btn-wa">Kunjungi situs resmi sekolah &nearr;</a>
+            </div>
+            @else
             <p>Cek jalur pendaftaran, kuota, dan simulasi rekomendasi jalur SPMB. Masih ragu? Tanyakan langsung ke tim kami lewat WhatsApp.</p>
             <div class="spmb-actions">
                 <a href="{{ route('spmb') }}" class="btn btn-ink">Buka panduan SPMB</a>
                 <a href="https://wa.me/{{ $stats['whatsapp_number'] }}" target="_blank" rel="noopener" class="btn btn-wa">Tanya via WhatsApp</a>
             </div>
+            @endif
         </div>
         <div class="sources" data-reveal style="--d: 150ms">
             <h3>Sumber halaman ini</h3>

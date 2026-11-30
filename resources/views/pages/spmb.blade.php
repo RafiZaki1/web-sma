@@ -1,6 +1,11 @@
 @extends('layouts.app')
 
-@php($spmb = config('sekolah.spmb'))
+@php
+    $spmb = config('sekolah.spmb');
+    $isPrototype = \App\Support\Sekolah::isPrototype();
+    $officialUrl = \App\Support\Sekolah::officialSiteUrl();
+    $formsDisabled = \App\Support\Sekolah::formsDisabled();
+@endphp
 
 @section('title', 'Informasi & Simulasi SPMB '.$spmb['tahun'].' — SMAN 1 Kota Mojokerto')
 @section('meta_description', 'Panduan SPMB SMAN 1 Kota Mojokerto: jalur, kuota, persyaratan, gambaran jadwal tahun lalu, simulasi jalur, dan helpdesk panitia.')
@@ -51,8 +56,10 @@
         <div
             id="vue-spmb-simulator"
             data-prop-tracks='@json($spmbTracks)'
-            data-prop-whatsapp-number="{{ $stats['whatsapp_number'] }}"
-            data-prop-read-only="{{ config('app.read_only') ? 'true' : 'false' }}"
+            data-prop-whatsapp-number="{{ $isPrototype ? '' : $stats['whatsapp_number'] }}"
+            data-prop-read-only="{{ $formsDisabled ? 'true' : 'false' }}"
+            data-prop-is-prototype="{{ $isPrototype ? 'true' : 'false' }}"
+            data-prop-official-url="{{ $officialUrl }}"
         >
             <div class="grid-2">
                 @foreach($spmbTracks as $track)
@@ -67,7 +74,11 @@
                 </div>
                 @endforeach
             </div>
+            @if($isPrototype)
+            <p style="margin-top:18px">Layanan tanya panitia &amp; WhatsApp nonaktif pada mode prototipe. Informasi resmi tersedia di <a href="{{ $officialUrl }}" target="_blank" rel="noopener">sman1mojokerto.sch.id &nearr;</a>.</p>
+            @else
             <p style="margin-top:18px">Pertanyaan? <a href="https://wa.me/{{ $stats['whatsapp_number'] }}" target="_blank" rel="noopener">Hubungi panitia lewat WhatsApp {{ $stats['whatsapp_display'] }}</a>.</p>
+            @endif
         </div>
     </div>
 </section>

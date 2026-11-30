@@ -7,19 +7,25 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 @php
     $site = \App\Models\Setting::values();
+    $isPrototype = \App\Support\Sekolah::isPrototype();
+    $officialUrl = \App\Support\Sekolah::officialSiteUrl();
     // @section('x', $nilai) sudah di-escape Blade; decode sekali agar tidak ter-escape dua kali.
     $section = fn (string $name) => trim(html_entity_decode($__env->yieldContent($name), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
-    $pageTitle = $section('title') ?: 'SMAN 1 Kota Mojokerto — Sekolah Adiwiyata Nasional';
-    $pageDesc = $section('meta_description') ?: 'Website resmi SMAN 1 Kota Mojokerto (Smansa): informasi SPMB, berita, prestasi, akademik, dan agenda sekolah.';
+    $rawTitle = $section('title') ?: 'SMAN 1 Kota Mojokerto — Sekolah Adiwiyata Nasional';
+    $pageTitle = $isPrototype ? '[Prototipe] '.$rawTitle : $rawTitle;
+    $rawDesc = $section('meta_description') ?: 'Konsep portal SMAN 1 Kota Mojokerto (Smansa): informasi SPMB, berita, prestasi, akademik, dan agenda sekolah.';
+    $pageDesc = $isPrototype
+        ? 'Prototipe presentasi (bukan situs resmi SMAN 1 Kota Mojokerto). '.preg_replace('/\b(website|portal)\s+resmi\b/iu', 'prototipe portal', $rawDesc)
+        : $rawDesc;
     $canonical = \App\Support\Seo::canonical();
     $ogImage = \App\Support\Seo::ogImage($section('og_image') ?: null);
     $breadcrumbLd = \App\Support\Seo::breadcrumbLd($section('crumb') ?: null);
 @endphp
     <title>{{ $pageTitle }}</title>
     <meta name="description" content="{{ $pageDesc }}">
-    <meta name="robots" content="@yield('meta_robots', 'index, follow')">
+    <meta name="robots" content="{{ $isPrototype ? 'noindex, nofollow' : ($section('meta_robots') ?: 'index, follow') }}">
     <link rel="canonical" href="{{ $canonical }}">
-    <meta property="og:site_name" content="SMAN 1 Kota Mojokerto">
+    <meta property="og:site_name" content="{{ $isPrototype ? 'Prototipe — SMAN 1 Kota Mojokerto' : 'SMAN 1 Kota Mojokerto' }}">
     <meta property="og:locale" content="id_ID">
     <meta property="og:type" content="@yield('og_type', 'website')">
     <meta property="og:title" content="{{ $pageTitle }}">
@@ -71,6 +77,18 @@
 <body>
 
 <a href="#main" class="skip">Langsung ke konten utama</a>
+
+@if($isPrototype)
+<div class="proto-banner" role="region" aria-label="Pemberitahuan prototipe">
+    <div class="wrap">
+        <div class="proto-banner-main">
+            <span class="proto-badge">Prototipe</span>
+            <span>Prototipe untuk presentasi. Bukan situs resmi SMAN 1 Kota Mojokerto.</span>
+        </div>
+        <a href="{{ $officialUrl }}" target="_blank" rel="noopener">Kunjungi situs resmi sekolah &nearr;</a>
+    </div>
+</div>
+@endif
 
 @php($tickerNews = rescue(fn () => \App\Models\News::published()->orderByDesc('published_at')->orderByDesc('id')->take(8)->get(['title', 'slug', 'category', 'published_at']), collect(), false))
 @if($tickerNews->isNotEmpty())
@@ -181,7 +199,11 @@
                 <p>{{ $site['address'] }}</p>
                 <ul class="foot-contact">
                     <li><a href="tel:{{ config('sekolah.kontak.telepon_link') }}">Telepon TU: {{ $site['phone_display'] }}</a></li>
+                    @unless($isPrototype)
                     <li><a href="https://wa.me/{{ $site['whatsapp_number'] }}" target="_blank" rel="noopener">WhatsApp: {{ $site['whatsapp_display'] }}</a></li>
+                    @else
+                    <li>Layanan daring: <a href="{{ $officialUrl }}" target="_blank" rel="noopener">sman1mojokerto.sch.id &nearr;</a></li>
+                    @endunless
                     <li><a href="mailto:{{ $site['email'] }}">{{ $site['email'] }}</a></li>
                     <li>{{ $site['office_hours'] }}</li>
                 </ul>
@@ -221,7 +243,11 @@
             </div>
         </div>
         <div class="copy">
+            @if($isPrototype)
+            <span>Prototipe untuk presentasi &bull; Bukan situs resmi SMAN 1 Kota Mojokerto (<a href="{{ $officialUrl }}" target="_blank" rel="noopener">sman1mojokerto.sch.id</a>).</span>
+            @else
             <span>&copy; {{ date('Y') }} SMAN 1 Kota Mojokerto. Hak cipta dilindungi.</span>
+            @endif
             <span>Arsitektur Laravel + Blade + Vue 3 &bull; Konsep desain oleh Jibreel Benjamin</span>
         </div>
     </div>

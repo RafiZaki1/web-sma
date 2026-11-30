@@ -12,7 +12,7 @@ class SeoPerformanceSecurityTest extends TestCase
 
     public function test_pages_render_canonical_og_twitter_and_school_jsonld(): void
     {
-        config(['app.url' => 'https://sman1mojokerto.sch.id']);
+        config(['app.url' => 'https://sman1mojokerto.sch.id', 'app.site_mode' => 'official']);
         $this->seed();
 
         $html = $this->get('/profil')->assertOk()->getContent();
@@ -27,7 +27,7 @@ class SeoPerformanceSecurityTest extends TestCase
 
     public function test_news_detail_renders_article_jsonld_and_og_image(): void
     {
-        config(['app.url' => 'https://sman1mojokerto.sch.id']);
+        config(['app.url' => 'https://sman1mojokerto.sch.id', 'app.site_mode' => 'official']);
         $this->seed();
 
         $news = News::published()->firstOrFail();
@@ -40,7 +40,7 @@ class SeoPerformanceSecurityTest extends TestCase
 
     public function test_sitemap_and_robots_txt_are_served_dynamically(): void
     {
-        config(['app.url' => 'https://sman1mojokerto.sch.id']);
+        config(['app.url' => 'https://sman1mojokerto.sch.id', 'app.site_mode' => 'official']);
         $this->seed();
 
         $news = News::published()->firstOrFail();
