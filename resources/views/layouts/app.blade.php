@@ -248,7 +248,6 @@
             @else
             <span>&copy; {{ date('Y') }} SMAN 1 Kota Mojokerto. Hak cipta dilindungi.</span>
             @endif
-            <span>Arsitektur Laravel + Blade + Vue 3 &bull; Konsep desain oleh Jibreel Benjamin</span>
         </div>
     </div>
 </footer>
