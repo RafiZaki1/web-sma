@@ -35,11 +35,8 @@ class PublicServiceController extends Controller
     private function guardReadOnly(): ?RedirectResponse
     {
         if (Sekolah::formsDisabled()) {
-            $msg = Sekolah::isPrototype()
-                ? 'Mode prototipe: formulir tidak aktif dan tidak menyimpan laporan. Silakan kunjungi situs resmi sekolah di '.Sekolah::officialSiteUrl()
-                : 'Formulir online sedang tidak aktif. Silakan hubungi sekolah lewat WhatsApp atau datang langsung ke kantor TU.';
-
-            return back()->withInput()->withErrors(['form' => $msg]);
+            // Normalnya formulir demo ditangani JavaScript di browser; ini cadangan bila JS tidak aktif.
+            return back()->withInput()->withErrors(['form' => 'Mode demo: data formulir tidak dikirim ke mana pun. Untuk layanan langsung, hubungi sekolah lewat WhatsApp atau datang ke kantor TU.']);
         }
 
         return null;

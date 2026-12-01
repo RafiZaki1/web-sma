@@ -34,7 +34,7 @@
         </div>
         <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px">
             <span class="badge">{{ $news->category }}</span>
-            <span class="badge">{{ match($news->source) { 'instagram' => 'Sinkronisasi Instagram', 'media' => 'Liputan Media', default => 'Redaksi Humas' } }}</span>
+            <span class="badge">{{ match($news->source) { 'instagram' => 'Dari Instagram', 'media' => 'Liputan Media', default => 'Redaksi Humas' } }}</span>
         </div>
         <h1 style="max-width:24ch;font-size:clamp(28px,3.8vw,46px)">{{ $news->title }}</h1>
         <p style="font-size:14px;margin-top:14px;color:rgba(255,255,255,.78)">
@@ -60,17 +60,24 @@
                     <figcaption style="padding:10px 32px 0;font-size:13px;color:var(--muted)">{{ $news->image_credit }}</figcaption>
                 @endif
             </figure>
-            <div style="padding:32px;display:grid;gap:18px;font-size:17px;line-height:1.75;color:var(--text)">
-                <p style="font-weight:600;color:var(--heading);font-size:18px">{{ $news->excerpt }}</p>
-                {!! $news->content !!}
+            {{-- Hanya ringkasan; isi lengkap dibaca di media aslinya (tidak menyalin artikel). --}}
+            <div class="news-summary">
+                <h2 class="news-summary-title">Ringkasan</h2>
+                <p class="news-summary-lead">{{ $news->excerpt }}</p>
 
-                <div style="margin-top:16px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+                @if($news->source_url)
+                <div class="news-source-cta">
+                    <div>
+                        <small>Artikel lengkap</small>
+                        <b>{{ $news->sourceName() }}</b>
+                    </div>
+                    <a href="{{ $news->source_url }}" target="_blank" rel="noopener" class="btn btn-ink">Baca di sumber<span class="sr-only">: {{ $news->sourceName() }} (membuka tab baru)</span> <span aria-hidden="true">&nearr;</span></a>
+                </div>
+                @endif
+
+                <div class="news-actions">
                     <a href="{{ route('berita.index') }}" class="btn btn-outline">&larr; Kembali ke semua berita</a>
-                    @unless(\App\Support\Sekolah::isPrototype())
-                    <a href="https://wa.me/?text={{ urlencode($news->title . ' - ' . request()->fullUrl()) }}" target="_blank" rel="noopener" class="btn btn-sun">
-                        Bagikan via WhatsApp
-                    </a>
-                    @endunless
+                    <a href="https://wa.me/?text={{ rawurlencode($news->title.' - '.\App\Support\Seo::canonical()) }}" target="_blank" rel="noopener" class="btn btn-sun">Bagikan via WhatsApp<span class="sr-only"> (membuka WhatsApp)</span></a>
                 </div>
             </div>
         </article>
@@ -96,7 +103,7 @@
                 <p style="font-size:14px;color:#3A3208;margin-top:6px">
                     Cek simulasi rekomendasi jalur pendaftaran dan syarat berkas SPMB SMAN 1 Kota Mojokerto.
                 </p>
-                <a href="{{ route('spmb') }}" class="btn btn-ink" style="margin-top:14px;width:100%">Buka Portal SPMB</a>
+                <a href="{{ route('spmb') }}" class="btn btn-ink" style="margin-top:14px;width:100%">Buka simulasi SPMB</a>
             </div>
         </aside>
     </div>

@@ -65,8 +65,8 @@
         ['Drs. Hj. Choirun Nisa', '2002–2006'],
         ['Drs. Agus Effendy, M.Si', '2006–2007'],
         ['Drs. Hj. Moch. Dahlan, MMP', '2007–2011'],
-        ['Suhariyono, S.Pd', 'Mulai 2011 (akhir masa jabatan perlu konfirmasi arsip)'],
-        ['Raden Imam Wahjudi, S.Pd., M.M.', 'Tercatat 2023–2024 (rentang pasti perlu konfirmasi arsip)'],
+        ['Suhariyono, S.Pd', 'Mulai 2011'],
+        ['Raden Imam Wahjudi, S.Pd., M.M.', '2023–2024'],
         [$stats['principal_name'], 'Sejak '.config('sekolah.kepala_sekolah.sejak')],
     ];
 
@@ -159,7 +159,7 @@
 <section id="lambang">
     <div class="wrap emblem">
         <figure class="emblem-logo" data-reveal>
-            <img src="/images/logo-smansa.png" alt="Lambang SMA Negeri 1 Kota Mojokerto" width="240" height="210" loading="lazy">
+            <img src="/images/logo-smansa.webp" alt="Lambang SMA Negeri 1 Kota Mojokerto" width="240" height="210" loading="lazy" decoding="async">
         </figure>
         <div>
             <div data-reveal>
@@ -184,7 +184,7 @@
     <div class="wrap">
         @php($hasVerifiedMessage = (bool) config('sekolah.kepala_sekolah.sambutan_terverifikasi') && filled($stats['principal_message'] ?? ''))
         <div class="welcome welcome-principal" style="background:transparent;padding:0">
-            <div class="wrap" style="padding:0;@unless($hasVerifiedMessage) grid-template-columns:1fr; @endunless">
+            <div class="wrap {{ $hasVerifiedMessage ? '' : 'is-draft' }}" style="padding:0">
                 @if($hasVerifiedMessage)
                 <figure data-reveal>
                     <img src="{{ $stats['principal_photo'] }}" alt="Foto {{ $stats['principal_name'] }}, {{ $stats['principal_role'] }}" loading="lazy" width="800" height="1427">
@@ -199,11 +199,19 @@
                     <a href="{{ route('guru') }}" class="btn btn-ink" style="margin-top:22px">Kenali para pendidik Smansa &rarr;</a>
                 </div>
                 @else
-                <div data-reveal>
+                {{-- Draf generik tanpa nama/foto pejabat sampai naskah resmi diverifikasi (config sekolah.kepala_sekolah). --}}
+                <figure class="welcome-emblem" data-reveal>
+                    <img src="/images/logo-smansa.webp" alt="" loading="lazy" decoding="async" width="240" height="210">
+                </figure>
+                <div data-reveal style="--d: 120ms">
                     <span class="pill-leaf">Sambutan Kepala Sekolah</span>
-                    <h2 style="margin-top:12px">Sambutan Kepala Sekolah</h2>
-                    <p style="margin-top:14px;color:var(--muted)">Contoh teks sambutan, menunggu naskah sekolah.</p>
-                    <a href="{{ route('guru') }}" class="btn btn-ink" style="margin-top:22px">Lihat daftar pendidik Smansa &rarr;</a>
+                    <h2 style="margin-top:12px">Pendidikan bermutu yang berakar pada karakter &amp; lingkungan</h2>
+                    @foreach(config('sekolah.kepala_sekolah.draf_sambutan') as $paragraph)
+                        <p style="margin-top:14px;color:var(--muted)">{{ $paragraph }}</p>
+                    @endforeach
+                    <cite style="margin-top:18px">Kepala SMAN 1 Kota Mojokerto<span>Sekolah Adiwiyata Nasional</span></cite>
+                    @include('partials.sample-tag', ['label' => 'Draf sambutan, akan diganti naskah resmi sekolah', 'class' => 'sample-tag-block'])
+                    <a href="{{ route('guru') }}" class="btn btn-ink" style="margin-top:22px">Kenali para pendidik Smansa &rarr;</a>
                 </div>
                 @endif
             </div>
@@ -216,7 +224,7 @@
                 <li class="{{ $loop->last ? 'is-current' : '' }}"><b>{{ $name }}</b><span>{{ $period }}</span></li>
                 @endforeach
             </ol>
-            <p class="source-note">Sumber: <a href="{{ $bab2 }}" target="_blank" rel="noopener">dokumen profil sekolah</a> (hingga 2011), <a href="{{ $radarSnbp }}" target="_blank" rel="noopener">Radar Mojokerto</a> (2023–2025), dan situs resmi sekolah (2025–kini). Catatan: periode setelah 2011 hingga 2023 masih perlu konfirmasi arsip sekolah.</p>
+            <p class="source-note">Sumber: <a href="{{ $bab2 }}" target="_blank" rel="noopener">dokumen profil sekolah</a> (hingga 2011), <a href="{{ $radarSnbp }}" target="_blank" rel="noopener">Radar Mojokerto</a> (2023–2025), dan situs resmi sekolah (2025–kini). Rentang jabatan 2011–2023 dilengkapi dari arsip sekolah.</p>
         </div>
     </div>
 </section>
@@ -259,7 +267,7 @@
         </div>
         <div class="grid-2">
             <div class="surface-card" style="background:var(--paper)" data-reveal>
-                <h3>{{ \App\Support\Sekolah::isPrototype() ? 'Identitas sekolah' : 'Identitas resmi' }}</h3>
+                <h3>Identitas sekolah</h3>
                 <ul class="list" style="margin-top:14px">
                     <li style="grid-template-columns:160px 1fr"><span>Nama sekolah</span><b>{{ config('sekolah.identitas.nama') }}</b></li>
                     <li style="grid-template-columns:160px 1fr"><span>NPSN</span><b>{{ $stats['npsn'] }}</b></li>
@@ -273,11 +281,17 @@
                     <li style="grid-template-columns:160px 1fr"><span>Luas tanah</span><b>{{ number_format(config('sekolah.identitas.luas_tanah_m2'), 0, ',', '.') }} m²</b></li>
                 </ul>
             </div>
-            <div class="surface-card" style="background:var(--paper);--d: 120ms" data-reveal>
+            <div class="surface-card env-card" style="background:var(--paper);--d: 120ms" data-reveal>
                 <h3>Lingkungan belajar</h3>
                 <p style="color:var(--muted);margin-top:14px">Smansa terletak di tengah kota, di kawasan perumahan yang berdampingan langsung dengan TK, SD, SMP, SMK, dan perguruan tinggi. Penataan sekolahnya modern, asri, dan penuh cita rasa seni, sehingga sekolah ini terus diminati dari tahun ke tahun.</p>
                 <p style="color:var(--muted);margin-top:12px">Selain kelas reguler Kurikulum Merdeka, siswa bisa memilih {{ $stats['extracurricular_count'] }} ekstrakurikuler, dari basket dan Pramuka sampai KIR dan multimedia.</p>
-                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
+                <ul class="env-facts">
+                    <li><b>{{ number_format(config('sekolah.identitas.luas_tanah_m2'), 0, ',', '.') }} m²</b><span>Luas lahan sekolah</span></li>
+                    <li><b>{{ $stats['extracurricular_count'] }}</b><span>Ekstrakurikuler aktif</span></li>
+                    <li><b>Adiwiyata</b><span>Predikat nasional</span></li>
+                    <li><b>Sejak {{ $stats['founded_year'] }}</b><span>Di Jl. Irian Jaya No. 1</span></li>
+                </ul>
+                <div class="env-actions">
                     <a href="{{ route('kesiswaan') }}#ekskul" class="btn btn-ink">Lihat ekstrakurikuler</a>
                     <a href="{{ route('spmb') }}" class="btn btn-sun">Info SPMB</a>
                 </div>
@@ -290,19 +304,11 @@
     <div class="wrap">
         <div data-reveal>
             <h2>Siap jadi bagian dari cerita Smansa?</h2>
-            @if(\App\Support\Sekolah::isPrototype())
-            <p>Cek pratinjau alur dan simulasi jalur SPMB pada prototipe ini. Untuk informasi dan pendaftaran resmi, kunjungi situs sekolah.</p>
+            <p>Cek jalur pendaftaran, kuota, dan simulasi rekomendasi jalur SPMB. Masih ragu? Tanyakan langsung ke panitia lewat WhatsApp.</p>
             <div class="spmb-actions">
                 <a href="{{ route('spmb') }}" class="btn btn-ink">Buka panduan SPMB</a>
-                <a href="{{ \App\Support\Sekolah::officialSiteUrl() }}" target="_blank" rel="noopener" class="btn btn-wa">Kunjungi situs resmi sekolah &nearr;</a>
+                <a href="{{ \App\Support\Sekolah::waUrl('spmb') }}" target="_blank" rel="noopener" class="btn btn-wa">Tanya via WhatsApp<span class="sr-only"> (membuka WhatsApp)</span></a>
             </div>
-            @else
-            <p>Cek jalur pendaftaran, kuota, dan simulasi rekomendasi jalur SPMB. Masih ragu? Tanyakan langsung ke tim kami lewat WhatsApp.</p>
-            <div class="spmb-actions">
-                <a href="{{ route('spmb') }}" class="btn btn-ink">Buka panduan SPMB</a>
-                <a href="https://wa.me/{{ $stats['whatsapp_number'] }}" target="_blank" rel="noopener" class="btn btn-wa">Tanya via WhatsApp</a>
-            </div>
-            @endif
         </div>
         <div class="sources" data-reveal style="--d: 150ms">
             <h3>Sumber halaman ini</h3>

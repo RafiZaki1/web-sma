@@ -7,8 +7,7 @@
     $lat = config('sekolah.alamat.lat');
     $lng = config('sekolah.alamat.lng');
     $phoneLink = config('sekolah.kontak.telepon_link');
-    $isPrototype = \App\Support\Sekolah::isPrototype();
-    $officialUrl = \App\Support\Sekolah::officialSiteUrl();
+    $demoForms = \App\Support\Sekolah::demoForms();
 @endphp
 
 @section('content')
@@ -27,28 +26,19 @@
         <div style="display:grid;gap:20px;align-content:start">
             <div class="surface-card">
                 <span class="src">Kantor Tata Usaha &amp; Humas</span>
-                <h2 style="margin-top:10px;font-size:24px">{{ $isPrototype ? 'Informasi kontak' : 'Kontak resmi' }}</h2>
+                <h2 style="margin-top:10px;font-size:24px">Informasi kontak</h2>
                 <ul class="list contact-list" style="margin-top:14px">
                     <li><span>Alamat</span><b>{{ $stats['address'] }}</b></li>
                     <li><span>Telepon TU</span><b><a href="tel:{{ $phoneLink }}">{{ $stats['phone_display'] }}</a></b></li>
-                    @unless($isPrototype)
-                    <li><span>WhatsApp layanan</span><b><a href="https://wa.me/{{ $stats['whatsapp_number'] }}" target="_blank" rel="noopener">{{ $stats['whatsapp_display'] }}</a></b></li>
-                    @else
-                    <li><span>Situs resmi sekolah</span><b><a href="{{ $officialUrl }}" target="_blank" rel="noopener">sman1mojokerto.sch.id &nearr;</a></b></li>
-                    @endunless
+                    <li><span>WhatsApp layanan</span><b><a href="{{ \App\Support\Sekolah::waUrl() }}" target="_blank" rel="noopener">{{ $stats['whatsapp_display'] }}<span class="sr-only"> (membuka WhatsApp)</span></a></b></li>
                     <li><span>Email</span><b><a href="mailto:{{ $stats['email'] }}">{{ $stats['email'] }}</a></b></li>
                     <li><span>Jam layanan</span><b>{{ $stats['office_hours'] }}</b></li>
                     <li><span>NPSN</span><b>{{ $stats['npsn'] }}</b></li>
                 </ul>
                 <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
-                    @if($isPrototype)
-                    <a href="{{ $officialUrl }}" target="_blank" rel="noopener" class="btn btn-sun">Buka situs resmi sekolah &nearr;</a>
-                    <button type="button" class="btn btn-soon" disabled title="Dinonaktifkan pada mode prototipe">WhatsApp (nonaktif di prototipe)</button>
-                    @else
-                    <a href="https://wa.me/{{ $stats['whatsapp_number'] }}" target="_blank" rel="noopener" class="btn btn-sun">Chat WhatsApp</a>
+                    <a href="{{ \App\Support\Sekolah::waUrl() }}" target="_blank" rel="noopener" class="btn btn-sun">Chat WhatsApp<span class="sr-only"> (membuka WhatsApp)</span></a>
                     <a href="tel:{{ $phoneLink }}" class="btn btn-outline">Telepon TU</a>
                     <a href="mailto:{{ $stats['email'] }}" class="btn btn-outline">Kirim email</a>
-                    @endif
                 </div>
                 @include('partials.social-links', ['class' => 'social-inline'])
             </div>
@@ -66,6 +56,22 @@
         </div>
 
         <div style="display:grid;gap:20px;align-content:start">
+            {{-- Belum ada backend email: mode demo hanya memvalidasi; mode resmi meneruskan pesan ke WhatsApp sekolah. --}}
+            <form id="form-kontak" class="surface-card public-form" novalidate action="{{ route('kontak') }}" method="get"
+                  @if($demoForms) data-demo-form data-ref-prefix="KTK" data-success-title="Pesan terkirim" data-success-msg="Terima kasih. Petugas TU akan membalas melalui kontak yang Anda cantumkan pada jam layanan."
+                  @else data-wa-form="{{ \App\Support\Sekolah::waNumber() }}" @endif>
+                <h2 style="font-size:22px;margin-bottom:6px">Kirim pesan</h2>
+                <p class="muted-note" style="margin-bottom:14px">Pertanyaan umum untuk tata usaha. Untuk aduan, gunakan halaman <a href="{{ route('pengaduan') }}">Pengaduan</a>.</p>
+                @include('partials.form-status', ['readOnly' => $demoForms])
+                @include('partials.field', ['name' => 'name', 'label' => 'Nama lengkap *', 'autocomplete' => 'name', 'required' => true, 'max' => 120])
+                <div class="form-row">
+                    @include('partials.field', ['name' => 'contact', 'label' => 'Email atau WhatsApp *', 'autocomplete' => 'email', 'required' => true, 'max' => 150, 'pattern' => '([^\s@]+@[^\s@]+\.[^\s@]+)|([0-9+\-\s]{8,30})', 'patternMessage' => 'Isi alamat email yang valid atau nomor WhatsApp (angka saja).'])
+                    @include('partials.field', ['name' => 'topic', 'label' => 'Topik *', 'type' => 'select', 'required' => true, 'options' => ['Informasi umum' => 'Informasi umum', 'Akademik' => 'Akademik', 'Kesiswaan' => 'Kesiswaan', 'SPMB' => 'SPMB', 'Alumni' => 'Alumni', 'Lainnya' => 'Lainnya']])
+                </div>
+                @include('partials.field', ['name' => 'message', 'label' => 'Pesan *', 'type' => 'textarea', 'required' => true, 'minlength' => 10, 'max' => 2000, 'rows' => 4])
+                <button type="submit" class="btn btn-ink">Kirim pesan</button>
+            </form>
+
             @include('partials.contact-services')
 
             <div class="surface-card">

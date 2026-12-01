@@ -14,9 +14,9 @@ class Document extends Model
         'ppid_setiap_saat' => 'PPID: Informasi Tersedia Setiap Saat',
     ];
 
-    protected $fillable = ['title', 'section', 'category', 'year', 'file_path', 'published_at', 'sort_order'];
+    protected $fillable = ['title', 'section', 'category', 'year', 'file_path', 'published_at', 'sort_order', 'is_sample'];
 
-    protected $casts = ['published_at' => 'date'];
+    protected $casts = ['published_at' => 'date', 'is_sample' => 'boolean'];
 
     public function scopeSection(Builder $query, string $section): Builder
     {

@@ -7,9 +7,11 @@ use Illuminate\Support\Str;
 
 class Teacher extends Model
 {
-    protected $fillable = ['name', 'role', 'nip', 'photo_url', 'motto', 'sort_order', 'is_active'];
+    public const STAFF_TYPES = ['pendidik' => 'Tenaga Pendidik', 'tendik' => 'Tenaga Kependidikan'];
 
-    protected $casts = ['is_active' => 'boolean'];
+    protected $fillable = ['name', 'role', 'nip', 'photo_url', 'motto', 'sort_order', 'is_active', 'is_sample', 'staff_type'];
+
+    protected $casts = ['is_active' => 'boolean', 'is_sample' => 'boolean'];
 
     /** Name without academic titles, e.g. "Dra. Dyah Renaningtyas" -> "Dyah Renaningtyas". */
     public function getPlainNameAttribute(): string

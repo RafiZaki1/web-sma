@@ -26,7 +26,7 @@
     <div class="wrap">
         <ul class="facility-grid">
             @foreach($items as $f)
-            <li class="facility-card {{ $f['has_count'] || $f['has_photo'] ? '' : 'is-pending' }}">
+            <li class="facility-card">
                 <div class="facility-media">
                     @if($f['has_photo'])
                         <img src="{{ $f['foto'] }}" alt="{{ $f['nama'] }} SMAN 1 Kota Mojokerto" loading="lazy" width="480" height="300">
@@ -39,8 +39,6 @@
                     <p>{{ $f['deskripsi'] }}</p>
                     @if($f['has_count'])
                         <p class="facility-count">Jumlah: <b>{{ $f['jumlah'] }}</b></p>
-                    @else
-                        <p class="facility-pending">Data menyusul</p>
                     @endif
                 </div>
             </li>

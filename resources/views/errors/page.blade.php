@@ -8,7 +8,7 @@
 <section class="error-page">
     <div class="wrap">
         <div class="error-card">
-            <img src="/images/logo-smansa.png" alt="" width="96" height="84">
+            <img src="/images/logo-smansa.webp" alt="" width="96" height="84">
             <p class="error-code">Kode {{ $code }}</p>
             <h1>{{ $heading }}</h1>
             <p class="error-lead">{{ $message }}</p>

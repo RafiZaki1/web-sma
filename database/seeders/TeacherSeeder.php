@@ -47,5 +47,54 @@ class TeacherSeeder extends Seeder
                 $teacher->update(['photo_url' => $t['photo_url']]);
             }
         }
+
+        // Data contoh untuk presentasi: melengkapi mapel yang belum tercantum di situs sekolah.
+        // Bertanda is_sample (label "Data contoh") dan diganti data Dapodik saat implementasi.
+        foreach (self::SAMPLE_TEACHERS as $i => [$name, $role]) {
+            Teacher::updateOrCreate(['name' => $name], [
+                'role' => $role, 'staff_type' => 'pendidik', 'is_sample' => true, 'is_active' => true, 'sort_order' => 600 + $i * 10,
+            ]);
+        }
+        foreach (self::SAMPLE_STAFF as $i => [$name, $role]) {
+            Teacher::updateOrCreate(['name' => $name], [
+                'role' => $role, 'staff_type' => 'tendik', 'is_sample' => true, 'is_active' => true, 'sort_order' => 900 + $i * 10,
+            ]);
+        }
     }
+
+    /** [nama contoh, mata pelajaran] — bukan data resmi. */
+    private const SAMPLE_TEACHERS = [
+        ['Bambang Prasetyo, S.Pd., M.Pd.', 'Guru Matematika'],
+        ['Dwi Rahmawati, S.Pd.', 'Guru Matematika'],
+        ['Nur Aini Fitriyah, S.Pd.', 'Guru Matematika'],
+        ['Hendra Kurniawan, S.Pd.', 'Guru Fisika'],
+        ['Ratna Sari Wijayanti, S.Pd., M.Si.', 'Guru Fisika'],
+        ['Endang Wahyuningsih, S.Pd.', 'Guru Kimia'],
+        ['Fajar Nugroho, S.Pd.', 'Guru Kimia'],
+        ['Siti Mardiyah, S.Pd.', 'Guru Ekonomi'],
+        ['Yudha Pratama, S.Pd.', 'Guru Ekonomi'],
+        ['Anik Susanti, S.Pd.', 'Guru Sosiologi'],
+        ['Rizky Amalia, S.Pd.', 'Guru Sosiologi'],
+        ['Agung Wibowo, S.Pd.', 'Guru PJOK'],
+        ['Dimas Arya Putra, S.Pd.', 'Guru PJOK'],
+        ['Wulan Septiani, S.Sn.', 'Guru Seni Budaya'],
+        ['Eko Haryanto, S.Pd.', 'Guru Seni Budaya'],
+        ['Taufik Hidayat, S.Kom.', 'Guru Informatika'],
+        ['Nanda Puspitasari, S.Kom., Gr.', 'Guru Informatika'],
+        ['Sri Wahyuni Handayani, S.Pd.', 'Guru PPKn'],
+        ['Lukman Hakim, S.Pd.', 'Guru Geografi'],
+        ['Ahmad Fauzi, S.Pd.I.', 'Guru PAI'],
+    ];
+
+    /** [nama contoh, jabatan] — bukan data resmi. */
+    private const SAMPLE_STAFF = [
+        ['Rina Oktaviani, S.E.', 'Staf Tata Usaha, Keuangan'],
+        ['Lilik Indrawati', 'Staf Tata Usaha, Kepegawaian'],
+        ['Ari Setiawan, S.Kom.', 'Operator Dapodik'],
+        ['Mochammad Ilham', 'Staf Administrasi Kesiswaan'],
+        ['Puji Rahayu, A.Md.', 'Pustakawan'],
+        ['Yoga Saputra, A.Md.', 'Laboran IPA'],
+        ['Hari Wicaksono, A.Md.', 'Teknisi Laboratorium Komputer'],
+        ['Sugeng Riyadi', 'Petugas Keamanan Sekolah'],
+    ];
 }

@@ -1,7 +1,7 @@
 <?php
 
-use App\Http\Controllers\Admin\AuthController;
 use App\Admin\AdminResources;
+use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Admin\ResourceController;
@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\CronController;
 use App\Http\Controllers\PublicServiceController;
 use App\Http\Controllers\SchoolPortalController;
+use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')->group(function () {
@@ -60,6 +61,10 @@ Route::controller(SchoolPortalController::class)->group(function () {
     Route::get('/berita/{slug}', 'beritaShow')->name('berita.show');
     Route::get('/spmb', 'spmb')->name('spmb');
     Route::get('/kontak', 'kontak')->name('kontak');
+    Route::get('/tentang-proposal', 'proposal')->name('proposal');
+    Route::get('/admin-demo', 'adminDemo')->name('admin-demo');
+    Route::get('/kebijakan-privasi', 'privasi')->name('privasi');
+    Route::get('/peta-situs', 'petaSitus')->name('peta-situs');
 
     // Interactive JSON endpoints consumed by Vue 3 components
     Route::get('/api/portal/search', 'apiSearch')->name('api.search');
@@ -77,8 +82,8 @@ Route::controller(PublicServiceController::class)->group(function () {
     Route::get('/terkirim', 'terkirim')->name('layanan.terkirim');
 });
 
-Route::get('/sitemap.xml', [\App\Http\Controllers\SitemapController::class, 'sitemap'])->name('sitemap');
-Route::get('/robots.txt', [\App\Http\Controllers\SitemapController::class, 'robots'])->name('robots');
+Route::get('/sitemap.xml', [SitemapController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
 
 // External scheduler (e.g. hosting panel cron hitting a URL): GET with "Authorization: Bearer <CRON_SECRET>".
 Route::get('/cron/import-news', CronController::class)->middleware('throttle:10,1')->name('cron.import-news');

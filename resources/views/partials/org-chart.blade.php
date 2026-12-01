@@ -1,10 +1,10 @@
-{{-- Bagan organisasi berbasis CSS (bukan gambar). Nama kosong/placeholder tampil "—" redup. --}}
+{{-- Bagan organisasi berbasis CSS (bukan gambar). Nama yang belum diisi tidak ditampilkan; kotak cukup memuat jabatan. --}}
 @php
     $s = config('sekolah.struktur');
     $box = function (array $p, string $variant = '') {
         $filled = \App\Support\Sekolah::filled($p['nama'] ?? '');
-        return '<div class="org-box '.$variant.($filled ? '' : ' is-empty').'"><span class="org-role">'.e($p['jabatan']).'</span><span class="org-name">'
-            .($filled ? e($p['nama']) : '<span aria-hidden="true">—</span><span class="sr-only">belum diisi</span>').'</span></div>';
+        return '<div class="org-box '.$variant.'"><span class="org-role">'.e($p['jabatan']).'</span>'
+            .($filled ? '<span class="org-name">'.e($p['nama']).'</span>' : '').'</div>';
     };
 @endphp
 <div class="org-chart" role="group" aria-label="Bagan struktur organisasi SMAN 1 Kota Mojokerto">

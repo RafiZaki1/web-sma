@@ -50,13 +50,15 @@ class Seo
         'ppid' => ['ppid', 'PPID', null],
         'pengaduan' => ['pengaduan', 'Pengaduan', null],
         'alumni' => ['alumni', 'Layanan Alumni', null],
+        'proposal' => ['beranda', 'Tentang Proposal', null],
+        'admin-demo' => ['beranda', 'Demo Panel Admin', 'proposal'],
+        'privasi' => ['beranda', 'Kebijakan Privasi', null],
+        'peta-situs' => ['beranda', 'Peta Situs', null],
     ];
 
+    /** Gambar OG per halaman (1200×630); berita memakai fotonya sendiri. */
     public static function ogImage(?string $override = null): string
     {
-        if (Sekolah::isPrototype()) {
-            return self::url('/images/og/prototype.jpg');
-        }
         if ($override) {
             return self::url($override);
         }
@@ -127,7 +129,8 @@ class Seo
                 'addressCountry' => 'ID',
             ],
             'geo' => ['@type' => 'GeoCoordinates', 'latitude' => $a['lat'], 'longitude' => $a['lng']],
-            'sameAs' => array_values(Sekolah::sosial()) ?: null,
+            // Tautan medsos contoh tidak dimasukkan ke structured data.
+            'sameAs' => Sekolah::sosialIsSample() ? null : (array_values(Sekolah::sosial()) ?: null),
         ]);
     }
 

@@ -1,4 +1,5 @@
 import { createApp } from 'vue';
+import { initForms } from './forms';
 
 // Komponen dimuat terpisah (code splitting): halaman hanya mengunduh island yang dipakainya.
 const islands = {
@@ -8,6 +9,7 @@ const islands = {
     '#vue-achievement-board': () => import('./components/AchievementBoard.vue'),
     '#vue-gallery-lightbox': () => import('./components/GalleryLightbox.vue'),
     '#vue-spmb-simulator': () => import('./components/SpmbSimulator.vue'),
+    '#vue-admin-demo': () => import('./components/AdminDemo.vue'),
 };
 
 const mountIsland = async (selector, loader) => {
@@ -85,7 +87,12 @@ const initMotion = () => {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-    Object.entries(islands).forEach(([selector, loader]) => mountIsland(selector, loader));
+    // Setelah island Vue terpasang, lompat ulang ke #jangkar yang baru ada di dalamnya (mis. /spmb#simulasi).
+    Promise.all(Object.entries(islands).map(([selector, loader]) => mountIsland(selector, loader))).then(() => {
+        const id = decodeURIComponent(window.location.hash.slice(1));
+        const target = id && document.getElementById(id);
+        if (target && target.closest('[id^="vue-"]')) target.scrollIntoView();
+    });
 
     initMotion();
 
@@ -127,7 +134,11 @@ document.addEventListener('DOMContentLoaded', () => {
         list.hidden = false;
         root.classList.add('is-enhanced');
         tabs.forEach((t, i) => {
-            t.addEventListener('click', () => select(i));
+            t.addEventListener('click', () => {
+                select(i);
+                // Simpan tab aktif di URL agar bisa dibagikan, tanpa melompat ke panel.
+                history.replaceState(null, '', `#${panels[i].id}`);
+            });
             t.addEventListener('keydown', (e) => {
                 const keys = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 };
                 if (!(e.key in keys)) return;
@@ -135,7 +146,25 @@ document.addEventListener('DOMContentLoaded', () => {
                 select((keys[e.key] + tabs.length) % tabs.length, true);
             });
         });
-        select(0);
+        const fromHash = () => panels.findIndex((p) => p && `#${p.id}` === window.location.hash);
+        select(Math.max(0, fromHash()));
+        window.addEventListener('hashchange', () => {
+            const i = fromHash();
+            if (i >= 0) select(i);
+        });
+    });
+
+    initForms();
+
+    // Dialog demo (E-Learning, CBT): <dialog> native menangani fokus dan tombol Esc.
+    document.querySelectorAll('[data-open-dialog]').forEach((btn) => {
+        const dialog = document.getElementById(btn.dataset.openDialog);
+        if (!dialog || typeof dialog.showModal !== 'function') return;
+        btn.addEventListener('click', () => dialog.showModal());
+        dialog.addEventListener('click', (e) => {
+            if (e.target === dialog) dialog.close();
+        });
+        dialog.addEventListener('close', () => btn.focus());
     });
 
     // Submenu header (hover/fokus sudah lewat CSS; tombol untuk layar sentuh & keyboard)

@@ -1,6 +1,6 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-NCGtRCeb.css",
+    "file": "assets/app-xfnynEqU.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -9,7 +9,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-ZOQxPiii.js",
+    "file": "assets/app-CkYWQuxi.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -19,11 +19,12 @@
       "resources/js/components/NewsExplorer.vue",
       "resources/js/components/AchievementBoard.vue",
       "resources/js/components/GalleryLightbox.vue",
-      "resources/js/components/SpmbSimulator.vue"
+      "resources/js/components/SpmbSimulator.vue",
+      "resources/js/components/AdminDemo.vue"
     ]
   },
   "resources/js/components/AchievementBoard.vue": {
-    "file": "assets/AchievementBoard-B-hRugYu.js",
+    "file": "assets/AchievementBoard-DOUAR7wl.js",
     "name": "AchievementBoard",
     "src": "resources/js/components/AchievementBoard.vue",
     "isDynamicEntry": true,
@@ -31,8 +32,17 @@
       "resources/js/app.js"
     ]
   },
+  "resources/js/components/AdminDemo.vue": {
+    "file": "assets/AdminDemo-BThPDHD_.js",
+    "name": "AdminDemo",
+    "src": "resources/js/components/AdminDemo.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
   "resources/js/components/GalleryLightbox.vue": {
-    "file": "assets/GalleryLightbox-DtP3iXs9.js",
+    "file": "assets/GalleryLightbox-18X0jBoC.js",
     "name": "GalleryLightbox",
     "src": "resources/js/components/GalleryLightbox.vue",
     "isDynamicEntry": true,
@@ -41,7 +51,7 @@
     ]
   },
   "resources/js/components/NewsExplorer.vue": {
-    "file": "assets/NewsExplorer-BsPWJlyo.js",
+    "file": "assets/NewsExplorer-DUVO_UYr.js",
     "name": "NewsExplorer",
     "src": "resources/js/components/NewsExplorer.vue",
     "isDynamicEntry": true,
@@ -50,7 +60,7 @@
     ]
   },
   "resources/js/components/PortalSearchModal.vue": {
-    "file": "assets/PortalSearchModal-BbkUIkwK.js",
+    "file": "assets/PortalSearchModal-RFiD3COf.js",
     "name": "PortalSearchModal",
     "src": "resources/js/components/PortalSearchModal.vue",
     "isDynamicEntry": true,
@@ -59,7 +69,7 @@
     ]
   },
   "resources/js/components/SpmbSimulator.vue": {
-    "file": "assets/SpmbSimulator-DF6KfZbU.js",
+    "file": "assets/SpmbSimulator-CuqSL91J.js",
     "name": "SpmbSimulator",
     "src": "resources/js/components/SpmbSimulator.vue",
     "isDynamicEntry": true,
@@ -68,7 +78,7 @@
     ]
   },
   "resources/js/components/ThemeSwitcher.vue": {
-    "file": "assets/ThemeSwitcher-DjxFFGmR.js",
+    "file": "assets/ThemeSwitcher-BwQdS20y.js",
     "name": "ThemeSwitcher",
     "src": "resources/js/components/ThemeSwitcher.vue",
     "isDynamicEntry": true,

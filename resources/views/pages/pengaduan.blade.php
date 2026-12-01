@@ -10,30 +10,26 @@
             <a href="{{ route('home') }}">Beranda</a> &rsaquo; <span aria-current="page">Pengaduan &amp; Aspirasi</span>
         </nav>
         <h1>Pengaduan &amp; Aspirasi</h1>
-        @if($isPrototype ?? false)
-        <p>Pratinjau halaman layanan pengaduan. <strong>Prototipe ini tidak menerima atau memproses laporan apa pun.</strong></p>
-        @else
         <p>Sampaikan keluhan, laporan, atau saran untuk SMAN 1 Kota Mojokerto. Anda boleh mengirim tanpa nama. Setiap aduan mendapat nomor tiket untuk memantau tindak lanjutnya.</p>
-        @endif
     </div>
 </div>
 
 <section>
     <div class="wrap two" style="align-items:start">
-        <form method="post" action="{{ route('pengaduan.store') }}" enctype="multipart/form-data" class="surface-card public-form" novalidate>
+        <form method="post" action="{{ route('pengaduan.store') }}" enctype="multipart/form-data" class="surface-card public-form" novalidate
+              @if($readOnly) data-demo-form data-ref-prefix="ADU" data-success-title="Aduan terkirim" data-success-msg="Aduan Anda sudah tercatat. Simpan nomor tiket ini untuk memantau status tindak lanjut di halaman ini." @endif>
             @csrf
             <h2 style="font-size:24px;margin-bottom:14px">Kirim aduan</h2>
             @include('partials.form-status')
             @include('partials.form-honeypot')
 
-            <fieldset class="proto-fieldset" @disabled($readOnly)>
             @include('partials.field', ['name' => 'category', 'label' => 'Kategori *', 'type' => 'select', 'required' => true, 'options' => \App\Models\Complaint::CATEGORIES])
-            @include('partials.field', ['name' => 'body', 'label' => 'Isi aduan *', 'type' => 'textarea', 'required' => true, 'max' => 5000, 'rows' => 6, 'hint' => 'Ceritakan apa yang terjadi, kapan, dan di mana. Hindari menuliskan data pribadi orang lain.'])
+            @include('partials.field', ['name' => 'body', 'label' => 'Isi aduan *', 'type' => 'textarea', 'required' => true, 'minlength' => 10, 'max' => 5000, 'rows' => 6, 'hint' => 'Ceritakan apa yang terjadi, kapan, dan di mana. Minimal 10 karakter. Hindari menuliskan data pribadi orang lain.'])
 
-            @if($uploadsEnabled)
+            @if($uploadsEnabled || $readOnly)
             <div class="form-group">
                 <label for="f-attachment">Lampiran foto (opsional)</label>
-                <input id="f-attachment" type="file" name="attachment" accept="image/jpeg,image/png,image/webp" class="form-input" aria-describedby="f-attachment-hint @error('attachment') f-attachment-err @enderror" @error('attachment') aria-invalid="true" @enderror>
+                <input id="f-attachment" type="file" name="attachment" accept="image/jpeg,image/png,image/webp" class="form-input" data-max-mb="3" aria-describedby="f-attachment-hint @error('attachment') f-attachment-err @enderror" @error('attachment') aria-invalid="true" @enderror>
                 <small id="f-attachment-hint" class="field-hint">JPG, PNG, atau WebP, maks. 3 MB. Lampiran hanya dapat dibuka petugas sekolah.</small>
                 @error('attachment')<small id="f-attachment-err" class="field-error">{{ $message }}</small>@enderror
             </div>
@@ -49,23 +45,19 @@
                 @include('partials.field', ['name' => 'contact', 'label' => 'Email atau WhatsApp (opsional)', 'autocomplete' => 'email', 'max' => 150, 'hint' => 'Isi bila ingin dihubungi untuk tindak lanjut.'])
             </div>
 
-            <button type="submit" class="btn btn-ink" @disabled($readOnly)>Kirim aduan</button>
-            </fieldset>
+            <button type="submit" class="btn btn-ink">Kirim aduan</button>
         </form>
 
         <aside style="display:grid;gap:20px">
             <div class="surface-card" id="status">
                 <h2 style="font-size:22px">Cek status aduan</h2>
-                @if($isPrototype ?? false)
-                <p class="muted-note" style="margin-top:8px">Pencarian tiket tidak aktif pada mode prototipe karena sistem ini belum menerima laporan.</p>
-                @else
-                <form method="get" action="{{ route('pengaduan') }}#status" class="inline-form" role="search">
+                <form method="get" action="{{ route('pengaduan') }}#status" class="inline-form" role="search" @if($readOnly) data-demo-lookup @endif>
                     <label for="f-tiket" class="sr-only">Nomor tiket</label>
-                    <input id="f-tiket" type="text" name="tiket" class="form-input" placeholder="Contoh: ADU-2611-ABC234" value="{{ $lookup['ticket'] ?? '' }}" autocomplete="off" maxlength="30">
+                    <input id="f-tiket" type="text" name="tiket" class="form-input" placeholder="Contoh: ADU-2612-ABC23" value="{{ $lookup['ticket'] ?? '' }}" autocomplete="off" maxlength="30" required>
                     <button type="submit" class="btn btn-outline">Cek</button>
                 </form>
-                @if($lookup)
-                    <div class="lookup-result" role="status">
+                <div class="lookup-result" role="status" aria-live="polite" @unless($lookup) hidden @endunless data-lookup-result>
+                    @if($lookup)
                         @if($lookup['item'])
                             <p><b>{{ $lookup['item']->ticket }}</b> &middot; {{ $lookup['item']->categoryLabel() }}</p>
                             <p>Status: <span class="status-pill">{{ $lookup['item']->status }}</span></p>
@@ -73,23 +65,15 @@
                         @else
                             <p>Nomor tiket <b>{{ $lookup['ticket'] }}</b> tidak ditemukan. Periksa kembali penulisannya.</p>
                         @endif
-                    </div>
-                @endif
-                @endif
+                    @endif
+                </div>
             </div>
 
             <div class="surface-card">
                 <span class="pill-leaf">Perundungan</span>
                 <h3 style="margin-top:10px">Butuh bantuan segera?</h3>
-                @if($isPrototype ?? false)
-                <p style="color:var(--muted);margin-top:6px;font-size:15px">
-                    Prototipe ini tidak menerima laporan. Untuk kasus perundungan atau keadaan mendesak, segera hubungi <b>guru BK</b>, <b>wali kelas</b>, atau <b>orang dewasa tepercaya</b> (orang tua/wali) secara langsung.
-                </p>
-                <a href="{{ \App\Support\Sekolah::officialSiteUrl() }}" target="_blank" rel="noopener" class="btn btn-outline" style="margin-top:12px">Kunjungi situs resmi sekolah &nearr;</a>
-                @else
                 <p style="color:var(--muted);margin-top:6px;font-size:15px">Untuk kasus perundungan atau keadaan mendesak, hubungi guru BK, wali kelas, orang dewasa tepercaya, atau WhatsApp layanan sekolah.</p>
-                <a href="https://wa.me/{{ $stats['whatsapp_number'] }}" target="_blank" rel="noopener" class="btn btn-sun" style="margin-top:12px">WhatsApp {{ $stats['whatsapp_display'] }}</a>
-                @endif
+                <a href="{{ \App\Support\Sekolah::waUrl('pengaduan') }}" target="_blank" rel="noopener" class="btn btn-sun" style="margin-top:12px">WhatsApp {{ $stats['whatsapp_display'] }}<span class="sr-only"> (membuka WhatsApp)</span></a>
             </div>
 
             <div class="surface-card">

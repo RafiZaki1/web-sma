@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\Sekolah;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
@@ -9,8 +10,11 @@ use Illuminate\Support\Facades\Schema;
 class Setting extends Model
 {
     protected $primaryKey = 'key';
+
     public $incrementing = false;
+
     protected $keyType = 'string';
+
     protected $fillable = ['key', 'value'];
 
     /**
@@ -49,11 +53,11 @@ class Setting extends Model
             'accreditation' => $c['identitas']['akreditasi'],
             'npsn' => $c['identitas']['npsn'],
             'founded_year' => $c['identitas']['tahun_berdiri'],
-            'address' => \App\Support\Sekolah::alamatLengkap(),
+            'address' => Sekolah::alamatLengkap(),
             'office_hours' => $c['kontak']['jam_layanan'],
             'phone_display' => $c['kontak']['telepon'],
             'email' => $c['kontak']['email'],
-            'whatsapp_number' => $c['kontak']['whatsapp_link'],
+            'whatsapp_number' => $c['whatsapp']['nomor'] ?? $c['kontak']['whatsapp_link'],
             'whatsapp_display' => $c['kontak']['whatsapp'],
             'instagram_url' => $c['sosial']['instagram'],
             'tiktok_url' => $c['sosial']['tiktok'],
@@ -61,7 +65,7 @@ class Setting extends Model
             'facebook_url' => $c['sosial']['facebook'],
         ];
 
-        return array_map(fn ($v) => \App\Support\Sekolah::filled($v) ? (string) $v : '', $map);
+        return array_map(fn ($v) => Sekolah::filled($v) ? (string) $v : '', $map);
     }
 
     public static function values(): array
