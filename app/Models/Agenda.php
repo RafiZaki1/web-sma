@@ -15,11 +15,13 @@ class Agenda extends Model
         'description',
         'source_url',
         'is_published',
+        'is_sample',
     ];
 
     protected $casts = [
         'event_date' => 'date',
         'is_published' => 'boolean',
+        'is_sample' => 'boolean',
     ];
 
     public function scopePublished($query)

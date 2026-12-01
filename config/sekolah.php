@@ -10,8 +10,8 @@
 | di satu tempat.
 |
 | Nilai berawalan "[[ISI" adalah placeholder yang WAJIB diisi pihak sekolah.
-| Selama masih placeholder, nilainya TIDAK ditampilkan di web (tombol jadi
-| "Segera hadir", ikon medsos disembunyikan, kotak struktur tampil "—").
+| Selama masih placeholder, nilainya TIDAK ditampilkan di web (layanan digital
+| tampil sebagai demo, kotak struktur hanya menampilkan jabatan).
 | Daftar lengkapnya bisa dilihat dengan:  php artisan sekolah:placeholder
 |
 | Beberapa nilai (nama kepala sekolah, alamat, WhatsApp, medsos) juga bisa
@@ -58,16 +58,35 @@ return [
         'jam_layanan' => 'Senin–Jumat, 07.00–15.00 WIB',
     ],
 
+    /*
+    | Tombol WhatsApp (format wa.me + pesan awal otomatis). Ganti "nomor" dengan nomor
+    | layanan resmi (format 62…, tanpa spasi/tanda +) atau isi SEKOLAH_WHATSAPP di .env.
+    | Admin → Pengaturan → "Nomor WhatsApp" menimpa nilai ini.
+    */
+    'whatsapp' => [
+        'nomor' => env('SEKOLAH_WHATSAPP', '6281330243882'),
+        'pesan' => [
+            'umum' => 'Halo Admin SMAN 1 Kota Mojokerto, saya ingin bertanya tentang ',
+            'spmb' => 'Halo Panitia SPMB SMAN 1 Kota Mojokerto, saya ingin bertanya tentang pendaftaran SPMB ',
+            'bk' => 'Halo, saya ingin menjadwalkan konsultasi BK di SMAN 1 Kota Mojokerto. ',
+            'alumni' => 'Halo TU SMAN 1 Kota Mojokerto, saya alumni dan ingin bertanya tentang layanan ',
+            'pengaduan' => 'Halo SMAN 1 Kota Mojokerto, saya membutuhkan bantuan segera terkait ',
+        ],
+    ],
+
     // Ikon hanya tampil jika URL sudah diisi (bukan placeholder).
+    // URL di bawah adalah TAUTAN CONTOH (halaman utama platform) sampai akun resmi sekolah diisi;
+    // ubah 'sosial_contoh' menjadi false setelah URL resmi dimasukkan.
+    'sosial_contoh' => true,
     'sosial' => [
-        'instagram' => '[[ISI: URL Instagram resmi, mis. https://www.instagram.com/...]]',
+        'instagram' => 'https://www.instagram.com/',
         'tiktok' => '[[ISI: URL TikTok resmi]]',
-        'youtube' => '[[ISI: URL kanal YouTube resmi]]',
-        'facebook' => '[[ISI: URL halaman Facebook resmi]]',
+        'youtube' => 'https://www.youtube.com/',
+        'facebook' => 'https://www.facebook.com/',
     ],
 
     'layanan_digital' => [
-        // Kosong / placeholder = tombol tampil nonaktif "Segera hadir".
+        // Kosong / placeholder = tombol membuka tampilan demo (mockup); disambungkan ke sistem sekolah saat implementasi.
         'elearning_url' => '[[ISI: URL E-Learning / LMS sekolah]]',
         'cbt_url' => '[[ISI: URL portal ujian CBT]]',
         'ppid_dindik_url' => '[[ISI: URL PPID Dinas Pendidikan Provinsi Jawa Timur]]',
@@ -78,8 +97,16 @@ return [
         'nama' => 'Subandi, S.Pd., M.Pd.',
         'jabatan' => 'Kepala SMAN 1 Kota Mojokerto',
         'sejak' => '2025',
-        // Ubah ke true hanya setelah naskah sambutan resmi dari sekolah tersedia & diverifikasi.
+        // Ubah ke true hanya setelah naskah sambutan resmi dari sekolah tersedia & diverifikasi
+        // (isi naskahnya di Admin → Pengaturan). Selama false, yang tampil adalah draf generik di bawah
+        // dengan label "Draf sambutan" dan TANPA nama/foto kepala sekolah.
         'sambutan_terverifikasi' => false,
+        'draf_kutipan' => 'Sekolah adalah rumah kedua tempat setiap anak belajar menjadi pribadi yang cerdas, berkarakter, dan peduli lingkungan.',
+        'draf_sambutan' => [
+            'Selamat datang di website SMA Negeri 1 Kota Mojokerto. Website ini kami hadirkan sebagai pintu informasi bagi siswa, orang tua, alumni, dan masyarakat yang ingin mengenal Smansa lebih dekat.',
+            'Melalui pembelajaran Kurikulum Merdeka, kegiatan ekstrakurikuler, dan budaya sekolah Adiwiyata, kami berupaya menumbuhkan generasi yang cerdas, berkarakter, dan siap melanjutkan pendidikan ke jenjang yang lebih tinggi.',
+            'Kami mengajak seluruh warga sekolah dan orang tua untuk terus bekerja sama. Semoga website ini memudahkan komunikasi dan menjadi ruang berbagi kabar baik dari Smansa.',
+        ],
     ],
 
     /*
@@ -115,10 +142,10 @@ return [
         'jumlah_siswa' => ['nilai' => '[[ISI: jumlah siswa aktif dari Dapodik]]', 'label' => 'Siswa aktif', 'sumber' => 'Dapodik'],
         'jumlah_guru' => ['nilai' => '[[ISI: jumlah guru dari Dapodik]]', 'label' => 'Guru', 'sumber' => 'Dapodik'],
         'jumlah_tendik' => ['nilai' => '[[ISI: jumlah tenaga kependidikan dari Dapodik]]', 'label' => 'Tenaga kependidikan', 'sumber' => 'Dapodik'],
-        'lolos_ptn' => ['nilai' => '88', 'label' => 'Lolos PTN 2025', 'sumber' => 'Data 2025: 44 SNBP + 44 SNBT'],
+        'lolos_ptn' => ['nilai' => '88', 'label' => 'Siswa lolos PTN', 'sumber' => '44 SNBP + 44 SNBT', 'tahun' => 'Data 2025'],
         'guru_serdik' => ['nilai' => '[[ISI: persentase guru bersertifikat pendidik dari Dapodik]]', 'label' => 'Guru bersertifikat pendidik', 'sumber' => 'Dapodik'],
-        'lulusan' => ['nilai' => '320', 'label' => 'Lulusan TA 2025/2026', 'sumber' => 'Radar Mojokerto, Mei 2026'],
-        'tahun_berdiri' => ['nilai' => '1981', 'label' => 'Tahun berdiri', 'sumber' => 'Dokumen profil sekolah', 'plain' => true],
+        'lulusan' => ['nilai' => '320', 'label' => 'Lulusan TA 2025/2026', 'sumber' => 'Radar Mojokerto', 'tahun' => 'Data 2026'],
+        'tahun_berdiri' => ['nilai' => '1981', 'label' => 'Tahun berdiri', 'sumber' => 'Dokumen profil sekolah', 'tahun' => 'Profil sekolah', 'plain' => true],
     ],
 
     'spmb' => [
@@ -127,10 +154,10 @@ return [
         'daya_tampung' => 320,
         'rombel' => 10,
         'daya_tampung_tahun' => 'TA 2026/2027',
-        'status_jadwal' => 'Jadwal 2027 menunggu Juknis Dinas Pendidikan Provinsi Jawa Timur',
+        'status_jadwal' => 'Berdasarkan juknis 2026, akan diperbarui',
         'catatan_kuota' => 'Persentase kuota mengacu juknis tahun sebelumnya dan dapat berubah.',
 
-        // Gambaran tahun lalu (SPMB Jatim 2026), ditampilkan sebagai referensi saja.
+        // Jadwal SPMB Jatim 2026, tampil sebagai timeline berlabel "Berdasarkan juknis 2026, akan diperbarui".
         'jadwal_tahun_lalu' => [
             ['tahap' => 'Verifikasi data fisik terjadwal', 'tanggal' => '29 Mei – 10 Juni 2026'],
             ['tahap' => 'Jalur Domisili: pendaftaran', 'tanggal' => '11–12 Juni 2026'],
@@ -182,27 +209,38 @@ return [
 
     'alumni' => [
         'highlight' => 'Sejak 2025, lulusan Smansa dapat langsung menerima ijazah saat dinyatakan lulus.',
+        // Persyaratan & alur di bawah adalah CONTOH prosedur umum (tampil label "Contoh prosedur").
+        // Ganti dengan SOP resmi TU, lalu ubah 'layanan_contoh' menjadi false.
+        'layanan_contoh' => true,
         'layanan' => [
             [
                 'judul' => 'Legalisir ijazah',
-                'persyaratan' => ['[[ISI: persyaratan legalisir ijazah]]'],
-                'alur' => ['[[ISI: alur legalisir ijazah]]'],
+                'persyaratan' => ['Ijazah asli', 'Fotokopi ijazah yang akan dilegalisir', 'Kartu identitas (KTP/kartu pelajar)'],
+                'alur' => ['Serahkan berkas ke loket TU', 'Petugas mencocokkan fotokopi dengan ijazah asli', 'Legalisir diambil sesuai waktu yang diinformasikan petugas'],
             ],
             [
                 'judul' => 'Surat keterangan pengganti / keterangan lulus',
-                'persyaratan' => ['[[ISI: persyaratan surat keterangan]]'],
-                'alur' => ['[[ISI: alur pengajuan surat keterangan]]'],
+                'persyaratan' => ['Surat kehilangan dari kepolisian (untuk ijazah hilang)', 'Fotokopi ijazah atau data diri lulusan', 'Kartu identitas (KTP)'],
+                'alur' => ['Ajukan permohonan ke TU', 'Sekolah memeriksa arsip kelulusan', 'Surat keterangan diterbitkan dan ditandatangani kepala sekolah'],
             ],
             [
                 'judul' => 'Pengambilan ijazah',
-                'persyaratan' => ['[[ISI: persyaratan pengambilan ijazah angkatan lama]]'],
-                'alur' => ['[[ISI: alur pengambilan ijazah]]'],
+                'persyaratan' => ['Kartu identitas (KTP/kartu pelajar)', 'Surat kuasa bila diwakilkan'],
+                'alur' => ['Datang ke TU pada jam layanan', 'Petugas mencocokkan data lulusan', 'Ijazah diserahkan dan dicatat di buku ekspedisi'],
             ],
         ],
         // Tampil hanya jika terisi. Format: ['nama' => '', 'angkatan' => '', 'kini' => '', 'kutipan' => '', 'foto' => '']
         'berkesan' => [],
         // Ringkasan tracer study baru ditampilkan jika jumlah respons minimal segini.
         'tracer_min_respons' => 10,
+    ],
+
+    // Kontak pengembang di halaman /tentang-proposal. Isi lewat .env agar tidak tertanam di kode.
+    'pengembang' => [
+        'nama' => env('PENGEMBANG_NAMA', 'Tim Pengembang Website'),
+        'peran' => env('PENGEMBANG_PERAN', 'Perancang & pengembang website'),
+        'email' => env('PENGEMBANG_EMAIL', ''),
+        'whatsapp' => env('PENGEMBANG_WHATSAPP', ''),
     ],
 
     // Notifikasi ke admin saat ada formulir masuk (opsional).

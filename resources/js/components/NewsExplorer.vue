@@ -1,13 +1,14 @@
 <template>
   <div>
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:28px">
-      <div class="filter-bar" style="margin-bottom:0">
+      <div class="filter-bar" style="margin-bottom:0" role="group" aria-label="Saring kategori berita">
         <button
           v-for="cat in categories"
           :key="cat"
           type="button"
           class="pill-btn"
           :class="{ active: selectedCategory === cat }"
+          :aria-pressed="selectedCategory === cat"
           @click="selectedCategory = cat"
         >
           {{ cat }}
@@ -15,22 +16,26 @@
       </div>
 
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-        <select v-model="selectedSource" class="form-input" style="width:auto;padding:8px 14px;font-size:14px">
+        <label for="news-source" class="sr-only">Saring sumber berita</label>
+        <select id="news-source" v-model="selectedSource" class="form-input" style="width:auto;padding:8px 14px;font-size:14px">
           <option value="Semua">Semua Sumber</option>
           <option value="instagram">Dari Instagram</option>
           <option value="manual">Berita Sekolah</option>
           <option value="media">Liputan Media</option>
         </select>
+        <label for="news-q" class="sr-only">Cari judul berita</label>
         <input
+          id="news-q"
           v-model="search"
           type="search"
           class="form-input"
           placeholder="Cari judul berita..."
-          style="width:240px;padding:8px 14px;font-size:14px"
+          style="width:min(240px,100%);padding:8px 14px;font-size:14px"
         />
       </div>
     </div>
 
+    <p class="sr-only" aria-live="polite">{{ filteredNews.length }} berita ditampilkan</p>
     <div v-if="filteredNews.length" class="news-grid">
       <a
         v-for="item in filteredNews"
@@ -40,7 +45,7 @@
         style="border:1px solid var(--line);border-radius:20px;padding:16px;background:var(--paper)"
       >
         <div class="ph">
-          <img :src="item.image_url" :alt="item.title" loading="lazy" />
+          <img :src="item.image_url" alt="" loading="lazy" decoding="async" width="640" height="400" />
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
           <span class="src" :class="{ manual: item.source !== 'instagram' }">
@@ -59,7 +64,7 @@
         </p>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
           <time class="date">{{ formatDate(item.published_at) }}</time>
-          <span style="font-size:12px;font-weight:600;color:var(--ink-2)">Baca selengkapnya &rarr;</span>
+          <span style="font-size:12px;font-weight:600;color:var(--ink-2)">Baca ringkasan &rarr;</span>
         </div>
       </a>
     </div>

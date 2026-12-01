@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\Setting;
 use Illuminate\Support\Arr;
 
 /**
@@ -23,6 +24,38 @@ class Sekolah
     public static function formsDisabled(): bool
     {
         return (bool) config('app.read_only') || self::isPrototype();
+    }
+
+    /**
+     * Formulir publik berjalan dalam mode demo: validasi + notifikasi sukses di browser,
+     * tanpa mengirim data ke mana pun (prototipe, atau Vercel tanpa database online).
+     */
+    public static function demoForms(): bool
+    {
+        return self::formsDisabled();
+    }
+
+    /** Nomor WhatsApp layanan (format 62…): Admin → Pengaturan, lalu config sekolah.whatsapp.nomor. */
+    public static function waNumber(): string
+    {
+        $number = Setting::get('whatsapp_number') ?: (string) self::get('whatsapp.nomor', '');
+
+        return preg_replace('/\D+/', '', $number);
+    }
+
+    /** Tautan wa.me dengan pesan awal otomatis. $topic = kunci di config sekolah.whatsapp.pesan. */
+    public static function waUrl(string $topic = 'umum', string $suffix = ''): string
+    {
+        // Spasi di akhir pesan sengaja dipertahankan agar pengunjung bisa langsung melanjutkan kalimat.
+        $text = ltrim(((string) self::get("whatsapp.pesan.{$topic}", self::get('whatsapp.pesan.umum', ''))).$suffix);
+
+        return 'https://wa.me/'.self::waNumber().($text !== '' ? '?text='.rawurlencode($text) : '');
+    }
+
+    /** true selama URL media sosial masih tautan contoh (bukan akun resmi sekolah). */
+    public static function sosialIsSample(): bool
+    {
+        return (bool) self::get('sosial_contoh', false);
     }
 
     public static function officialSiteUrl(): string
@@ -67,7 +100,7 @@ class Sekolah
     /** Medsos yang sudah terisi: ['instagram' => url, ...]. */
     public static function sosial(): array
     {
-        $settings = \App\Models\Setting::values();
+        $settings = Setting::values();
 
         return collect(['instagram', 'tiktok', 'youtube', 'facebook'])
             ->mapWithKeys(fn ($k) => [$k => $settings["{$k}_url"] ?? null])

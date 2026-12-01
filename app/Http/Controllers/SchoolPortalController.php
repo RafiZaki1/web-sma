@@ -12,6 +12,7 @@ use App\Models\Setting;
 use App\Models\SpmbInquiry;
 use App\Models\SpmbTrack;
 use App\Models\Teacher;
+use App\Support\PageIndex;
 use App\Support\Search;
 use App\Support\Sekolah;
 use Illuminate\Http\JsonResponse;
@@ -71,7 +72,7 @@ class SchoolPortalController extends Controller
         return view('pages.akademik', [
             'stats' => $this->schoolStats(),
             'agendas' => $this->upcomingAgendas(),
-            'documents' => Document::section('unduhan')->get(),
+            'documents' => Document::section('unduhan')->get()->filter->isAvailable()->values(),
         ]);
     }
 
@@ -86,12 +87,60 @@ class SchoolPortalController extends Controller
 
     public function guru(): View
     {
-        $teachers = Teacher::where('is_active', true)->orderBy('sort_order')->orderBy('name')->get();
+        $all = Teacher::where('is_active', true)->orderBy('sort_order')->orderBy('name')->get();
+        $teachers = $all->where('staff_type', '!=', 'tendik')->values();
 
         return view('pages.guru', [
             'stats' => $this->schoolStats(),
             'teachers' => $teachers,
-            'subjects' => $teachers->map(fn ($t) => $this->subjectGroup($t->role))->unique()->values(),
+            'staff' => $all->where('staff_type', 'tendik')->values(),
+            'subjects' => $teachers->reject(fn ($t) => $t->role === 'Kepala Sekolah')
+                ->map(fn ($t) => $this->subjectGroup($t->role))->unique()->sort()->values(),
+        ]);
+    }
+
+    public function proposal(): View
+    {
+        return view('pages.proposal', ['stats' => $this->schoolStats()]);
+    }
+
+    /** Simulasi panel admin: data awal diambil dari isi website, perubahan hanya di browser. */
+    public function adminDemo(): View
+    {
+        return view('pages.admin-demo', [
+            'stats' => $this->schoolStats(),
+            'demoNews' => News::published()->orderByDesc('published_at')->take(8)
+                ->get(['id', 'title', 'category', 'source', 'source_url', 'author', 'excerpt', 'published_at', 'image_url'])
+                ->map(fn ($n) => [
+                    'id' => $n->id, 'title' => $n->title, 'category' => $n->category, 'image' => $n->image_url,
+                    'date' => $n->published_at->toDateString(), 'status' => 'Terbit',
+                    'summary' => (string) $n->excerpt, 'sourceUrl' => (string) $n->source_url,
+                ]),
+            'demoAgendas' => Agenda::published()->orderBy('event_date')->take(8)->get()
+                ->map(fn ($a) => [
+                    'id' => $a->id, 'title' => $a->title, 'date' => $a->event_date->toDateString(),
+                    'time' => $a->time_range, 'location' => $a->location, 'category' => $a->category,
+                ]),
+            'demoDocuments' => Document::section('unduhan')->get()
+                ->filter->isAvailable()
+                ->map(fn ($d) => [
+                    'id' => $d->id, 'title' => $d->title, 'category' => $d->category, 'size' => $d->sizeLabel(),
+                    'type' => $d->extension(), 'date' => $d->published_at?->toDateString(),
+                ])->values(),
+        ]);
+    }
+
+    public function privasi(): View
+    {
+        return view('pages.privasi', ['stats' => $this->schoolStats()]);
+    }
+
+    public function petaSitus(): View
+    {
+        return view('pages.peta-situs', [
+            'stats' => $this->schoolStats(),
+            'groups' => collect(PageIndex::all())->groupBy('group'),
+            'latestNews' => News::published()->orderByDesc('published_at')->take(10)->get(['title', 'slug', 'published_at']),
         ]);
     }
 
@@ -148,45 +197,64 @@ class SchoolPortalController extends Controller
         ]);
     }
 
-    // JSON API endpoints for Vue components
+    /**
+     * Pencarian global (modal "Cari info"): halaman, berita, guru & staf, unduhan, agenda,
+     * prestasi, dan ekskul. Setiap hasil membawa URL tujuan agar bisa langsung dibuka.
+     */
     public function apiSearch(Request $request): JsonResponse
     {
-        $q = trim((string) $request->query('q', ''));
+        $q = mb_substr(trim((string) $request->query('q', '')), 0, 80);
+        $newsUrl = fn ($n) => route('berita.show', $n->slug, false);
+        $agendaRow = fn ($a) => ['title' => $a->title, 'meta' => $a->event_date->translatedFormat('d M Y').' · '.$a->location, 'url' => route('akademik', [], false).'#kalender'];
+
         if (mb_strlen($q) < 2) {
             return response()->json([
-                'news' => News::published()->orderByDesc('published_at')->take(3)->get(['id', 'title', 'slug', 'category', 'published_at']),
-                'achievements' => Achievement::latestFirst()->take(3)->get(['id', 'title', 'student_name', 'medal_label', 'level', 'year', 'date_label']),
-                'agendas' => Agenda::published()->whereDate('event_date', '>=', today())->orderBy('event_date')->take(2)->get(['id', 'title', 'event_date', 'location']),
+                'query' => $q,
+                'groups' => array_values(array_filter([
+                    ['key' => 'news', 'label' => 'Berita terbaru', 'items' => News::published()->orderByDesc('published_at')->take(3)->get(['title', 'slug', 'category', 'published_at'])
+                        ->map(fn ($n) => ['title' => $n->title, 'meta' => $n->category.' · '.$n->published_at->translatedFormat('d M Y'), 'url' => $newsUrl($n)])->all()],
+                    ['key' => 'agendas', 'label' => 'Agenda terdekat', 'items' => Agenda::published()->whereDate('event_date', '>=', today())->orderBy('event_date')->take(3)->get()->map($agendaRow)->all()],
+                    ['key' => 'pages', 'label' => 'Halaman populer', 'items' => collect(PageIndex::all())->whereIn('route', ['spmb', 'guru', 'ppid'])->where('is_section', false)
+                        ->map(fn ($p) => ['title' => $p['title'], 'meta' => $p['description'], 'url' => $p['url']])->values()->all()],
+                ], fn ($g) => $g['items'])),
             ]);
         }
 
-        return response()->json([
-            'news' => News::published()
+        $groups = [
+            ['key' => 'pages', 'label' => 'Halaman', 'items' => array_map(fn ($p) => ['title' => $p['title'], 'meta' => $p['description'], 'url' => $p['url']], PageIndex::search($q, 4))],
+            ['key' => 'news', 'label' => 'Berita', 'items' => News::published()
                 ->where(fn ($w) => Search::any($w, ['title', 'excerpt', 'category'], $q))
-                ->orderByDesc('published_at')
-                ->take(5)
-                ->get(['id', 'title', 'slug', 'category', 'published_at']),
-            'achievements' => Achievement::where(fn ($w) => Search::any($w, ['title', 'student_name', 'level'], $q))
-                ->latestFirst()
-                ->take(5)
-                ->get(['id', 'title', 'student_name', 'medal_label', 'level', 'year', 'date_label']),
-            'agendas' => Agenda::published()
-                ->whereDate('event_date', '>=', today())
-                ->where(fn ($w) => Search::any($w, ['title', 'location'], $q))
-                ->orderBy('event_date')
-                ->take(4)
-                ->get(['id', 'title', 'event_date', 'location']),
+                ->orderByDesc('published_at')->take(5)->get(['title', 'slug', 'category', 'published_at'])
+                ->map(fn ($n) => ['title' => $n->title, 'meta' => $n->category.' · '.$n->published_at->translatedFormat('d M Y'), 'url' => $newsUrl($n)])->all()],
+            ['key' => 'teachers', 'label' => 'Guru & staf', 'items' => Teacher::where('is_active', true)
+                ->where(fn ($w) => Search::any($w, ['name', 'role'], $q))
+                ->orderBy('sort_order')->take(5)->get(['name', 'role', 'staff_type'])
+                ->map(fn ($t) => ['title' => $t->name, 'meta' => $t->role, 'url' => route('guru', ['q' => $t->plain_name], false).($t->staff_type === 'tendik' ? '#tendik' : '')])->all()],
+            ['key' => 'documents', 'label' => 'Unduhan', 'items' => Document::where(fn ($w) => Search::any($w, ['title', 'category'], $q))
+                ->orderBy('section')->orderBy('sort_order')->get()
+                ->filter->isAvailable()->unique('title')->take(5)
+                ->map(fn ($d) => ['title' => $d->title, 'meta' => collect([$d->extension(), $d->sizeLabel(), $d->category])->filter()->join(' · '), 'url' => $d->url(), 'download' => ! $d->isExternal()])->values()->all()],
+            ['key' => 'agendas', 'label' => 'Agenda', 'items' => Agenda::published()->whereDate('event_date', '>=', today())
+                ->where(fn ($w) => Search::any($w, ['title', 'location', 'category'], $q))
+                ->orderBy('event_date')->take(4)->get()->map($agendaRow)->all()],
+            ['key' => 'achievements', 'label' => 'Prestasi', 'items' => Achievement::where(fn ($w) => Search::any($w, ['title', 'student_name', 'level'], $q))
+                ->latestFirst()->take(4)->get()
+                ->map(fn ($a) => ['title' => $a->medal_label.' · '.$a->title, 'meta' => $a->student_name.' · '.$a->when, 'url' => route('kesiswaan', [], false).'#prestasi'])->all()],
+            ['key' => 'extracurriculars', 'label' => 'Ekstrakurikuler', 'items' => Extracurricular::where(fn ($w) => Search::any($w, ['name', 'category', 'description'], $q))
+                ->orderBy('sort_order')->take(3)->get()
+                ->map(fn ($e) => ['title' => $e->name, 'meta' => $e->category, 'url' => route('kesiswaan', [], false).'#ekskul'])->all()],
+        ];
+
+        return response()->json([
+            'query' => $q,
+            'groups' => array_values(array_filter($groups, fn ($g) => $g['items'])),
         ]);
     }
 
     public function apiStoreInquiry(Request $request): JsonResponse
     {
         if (Sekolah::formsDisabled()) {
-            $message = Sekolah::isPrototype()
-                ? 'Formulir nonaktif pada mode prototipe. Silakan kunjungi situs resmi SMAN 1 Kota Mojokerto di '.Sekolah::officialSiteUrl()
-                : 'Formulir online sedang tidak aktif. Silakan kirim pertanyaan lewat tombol WhatsApp Panitia SPMB.';
-
-            return response()->json(['message' => $message], 503);
+            return response()->json(['message' => 'Mode demo: pertanyaan tidak dikirim ke mana pun. Gunakan tombol WhatsApp untuk bertanya langsung ke panitia.'], 503);
         }
 
         // Honeypot: bot biasanya mengisi semua kolom. Balas seolah berhasil, tanpa menyimpan.

@@ -11,12 +11,10 @@
     $officialUrl = \App\Support\Sekolah::officialSiteUrl();
     // @section('x', $nilai) sudah di-escape Blade; decode sekali agar tidak ter-escape dua kali.
     $section = fn (string $name) => trim(html_entity_decode($__env->yieldContent($name), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
-    $rawTitle = $section('title') ?: 'SMAN 1 Kota Mojokerto — Sekolah Adiwiyata Nasional';
-    $pageTitle = $isPrototype ? '[Prototipe] '.$rawTitle : $rawTitle;
-    $rawDesc = $section('meta_description') ?: 'Konsep portal SMAN 1 Kota Mojokerto (Smansa): informasi SPMB, berita, prestasi, akademik, dan agenda sekolah.';
-    $pageDesc = $isPrototype
-        ? 'Prototipe presentasi (bukan situs resmi SMAN 1 Kota Mojokerto). '.preg_replace('/\b(website|portal)\s+resmi\b/iu', 'prototipe portal', $rawDesc)
-        : $rawDesc;
+    // Judul seragam "<Halaman> — SMAN 1 Kota Mojokerto". Status prototipe cukup di strip atas,
+    // satu baris footer, dan meta robots noindex; tidak diulang di judul tab.
+    $pageTitle = $section('title') ?: 'SMAN 1 Kota Mojokerto — Sekolah Adiwiyata Nasional';
+    $pageDesc = $section('meta_description') ?: 'Website SMAN 1 Kota Mojokerto (Smansa): informasi SPMB, berita, prestasi, akademik, dan agenda sekolah.';
     $canonical = \App\Support\Seo::canonical();
     $ogImage = \App\Support\Seo::ogImage($section('og_image') ?: null);
     $breadcrumbLd = \App\Support\Seo::breadcrumbLd($section('crumb') ?: null);
@@ -25,7 +23,7 @@
     <meta name="description" content="{{ $pageDesc }}">
     <meta name="robots" content="{{ $isPrototype ? 'noindex, nofollow' : ($section('meta_robots') ?: 'index, follow') }}">
     <link rel="canonical" href="{{ $canonical }}">
-    <meta property="og:site_name" content="{{ $isPrototype ? 'Prototipe — SMAN 1 Kota Mojokerto' : 'SMAN 1 Kota Mojokerto' }}">
+    <meta property="og:site_name" content="SMAN 1 Kota Mojokerto">
     <meta property="og:locale" content="id_ID">
     <meta property="og:type" content="@yield('og_type', 'website')">
     <meta property="og:title" content="{{ $pageTitle }}">
@@ -37,7 +35,9 @@
     <meta name="twitter:title" content="{{ $pageTitle }}">
     <meta name="twitter:description" content="{{ $pageDesc }}">
     <meta name="twitter:image" content="{{ $ogImage }}">
-    <link rel="icon" href="/images/logo-smansa.png" type="image/png">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <script>
         (function () {
             var root = document.documentElement;
@@ -79,13 +79,10 @@
 <a href="#main" class="skip">Langsung ke konten utama</a>
 
 @if($isPrototype)
-<div class="proto-banner" role="region" aria-label="Pemberitahuan prototipe">
+<div class="proto-strip" role="note" aria-label="Status website">
     <div class="wrap">
-        <div class="proto-banner-main">
-            <span class="proto-badge">Prototipe</span>
-            <span>Prototipe untuk presentasi. Bukan situs resmi SMAN 1 Kota Mojokerto.</span>
-        </div>
-        <a href="{{ $officialUrl }}" target="_blank" rel="noopener">Kunjungi situs resmi sekolah &nearr;</a>
+        <span>Rancangan website untuk SMAN 1 Kota Mojokerto — bukan situs resmi</span>
+        <a href="{{ route('proposal') }}">Tentang proposal</a>
     </div>
 </div>
 @endif
@@ -113,17 +110,14 @@
             @endforeach
         </div>
     </div>
-    <button type="button" class="marquee-pause" aria-pressed="false" aria-label="Jeda animasi berita berjalan">
-        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
-        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>
-    </button>
+    {{-- Tanpa tombol jeda: animasi berhenti saat disorot mouse/difokus keyboard (CSS) dan mati bila pengguna memilih reduced motion. --}}
 </div>
 @endif
 
 <header>
     <div class="wrap nav">
         <a href="{{ route('home') }}" class="brand">
-            <img src="/images/logo-smansa.png" alt="Logo SMAN 1 Kota Mojokerto" width="54" height="47">
+            <img src="/images/logo-smansa-sm.webp" alt="Logo SMAN 1 Kota Mojokerto" width="54" height="47">
             <div>
                 <strong>SMAN 1 Kota Mojokerto</strong>
                 <span>Sekolah Adiwiyata Nasional</span>
@@ -199,11 +193,7 @@
                 <p>{{ $site['address'] }}</p>
                 <ul class="foot-contact">
                     <li><a href="tel:{{ config('sekolah.kontak.telepon_link') }}">Telepon TU: {{ $site['phone_display'] }}</a></li>
-                    @unless($isPrototype)
-                    <li><a href="https://wa.me/{{ $site['whatsapp_number'] }}" target="_blank" rel="noopener">WhatsApp: {{ $site['whatsapp_display'] }}</a></li>
-                    @else
-                    <li>Layanan daring: <a href="{{ $officialUrl }}" target="_blank" rel="noopener">sman1mojokerto.sch.id &nearr;</a></li>
-                    @endunless
+                    <li><a href="{{ \App\Support\Sekolah::waUrl() }}" target="_blank" rel="noopener">WhatsApp: {{ $site['whatsapp_display'] }}<span class="sr-only"> (membuka WhatsApp)</span></a></li>
                     <li><a href="mailto:{{ $site['email'] }}">{{ $site['email'] }}</a></li>
                     <li>{{ $site['office_hours'] }}</li>
                 </ul>
@@ -243,11 +233,7 @@
             </div>
         </div>
         <div class="copy">
-            @if($isPrototype)
-            <span>Prototipe untuk presentasi &bull; Bukan situs resmi SMAN 1 Kota Mojokerto (<a href="{{ $officialUrl }}" target="_blank" rel="noopener">sman1mojokerto.sch.id</a>).</span>
-            @else
             <span>&copy; {{ date('Y') }} SMAN 1 Kota Mojokerto. Hak cipta dilindungi.</span>
-            @endif
         </div>
     </div>
 </footer>

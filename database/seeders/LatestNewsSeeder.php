@@ -103,7 +103,7 @@ class LatestNewsSeeder extends Seeder
                 'source_url' => 'https://www.dbl.id/r/31052/ultras-smansa-hidupkan-kisah-majapahit-di-tribun-dbl-arena',
                 'publisher' => 'DBL.ID',
                 'published_at' => '2026-08-30',
-                'image_url' => '/images/berita/ultras-smansa-dbl-2026.jpg',
+                'image_url' => '/images/berita/ultras-smansa-dbl-2026.webp',
                 'image_credit' => 'Koreografi Raden Wijaya karya Ultras Smansa di DBL Arena Surabaya. Foto: DBL.ID',
                 'excerpt' => 'Suporter SMAN 1 Mojokerto membentangkan koreografi 4D bertema Majapahit, dari Raden Wijaya hingga Hayam Wuruk, di DBL East Java-North 2026.',
                 'paragraphs' => [
@@ -120,7 +120,7 @@ class LatestNewsSeeder extends Seeder
                 'source_url' => 'https://www.dbl.id/r/30081/bukan-cuma-dance-cintya-ramadhani-juga-lihai-lempar-cakram',
                 'publisher' => 'DBL.ID',
                 'published_at' => '2026-08-07',
-                'image_url' => '/images/berita/cintya-ramadhani-dbl-dance-2026.jpg',
+                'image_url' => '/images/berita/cintya-ramadhani-dbl-dance-2026.webp',
                 'image_credit' => 'Cintya Ramadhani tampil bersama Glow Dance Crew di AQUA DBL Dance 2026 East Java-North. Foto: DBL.ID',
                 'excerpt' => 'Anggota Glow Dance Crew SMAN 1 Mojokerto ini debut di AQUA DBL Dance 2026, sekaligus peraih medali perunggu lempar cakram POPKOT Mojokerto 2026.',
                 'paragraphs' => [

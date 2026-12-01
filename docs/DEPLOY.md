@@ -122,3 +122,25 @@ Catatan:
 **Tanpa akses Terminal?** Isi `CRON_SECRET` di `.env`, lalu panggil sekali
 `POST /cron/setup` dengan header `Authorization: Bearer <CRON_SECRET>` untuk migrasi & data awal,
 dan jadwalkan `GET /cron/import-news` (header yang sama) dari layanan cron URL.
+
+## Konten contoh untuk presentasi
+
+Agenda, dokumen unduhan, sebagian data guru, tenaga kependidikan, prosedur alumni, draf sambutan,
+dan tautan media sosial saat ini adalah **contoh** dan tampil dengan label halus "Data contoh".
+
+- Isi ulang/perbarui contoh di database lokal (MySQL Laragon harus menyala):
+  ```
+  php artisan migrate
+  php artisan db:seed --class=AgendaSeeder
+  php artisan db:seed --class=DocumentSeeder
+  php artisan db:seed --class=TeacherSeeder
+  php artisan db:seed --class=AchievementSeeder
+  ```
+- PDF contoh berlogo sekolah dibuat dengan `php docs/tools/buat-pdf-contoh.php` (hasil di `public/dokumen/`).
+- Mengganti dengan data resmi: lewat Admin (Agenda, Dokumen, Pendidik), lalu set kolom
+  "Sumber data" ke "Data resmi sekolah" supaya label contoh hilang. Draf sambutan, WhatsApp,
+  media sosial, dan prosedur alumni diatur di `config/sekolah.php` (lihat komentar di file).
+- Kontak pengembang di `/tentang-proposal`: isi `PENGEMBANG_NAMA`, `PENGEMBANG_EMAIL`,
+  `PENGEMBANG_WHATSAPP` di environment.
+- Formulir publik berjalan dalam **mode demo** selama `SITE_MODE=prototype` atau tanpa database
+  online: divalidasi dan menampilkan notifikasi sukses, tetapi tidak mengirim data.

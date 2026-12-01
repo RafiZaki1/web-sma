@@ -5,14 +5,14 @@ namespace App\Admin;
 use App\Models\Achievement;
 use App\Models\Agenda;
 use App\Models\Complaint;
-use App\Models\InformationRequest;
-use App\Models\TracerResponse;
 use App\Models\Document;
 use App\Models\Extracurricular;
 use App\Models\Gallery;
+use App\Models\InformationRequest;
 use App\Models\SpmbInquiry;
 use App\Models\SpmbTrack;
 use App\Models\Teacher;
+use App\Models\TracerResponse;
 
 /**
  * Field definitions that drive the generic admin CRUD screens.
@@ -60,7 +60,9 @@ class AdminResources
                     'photo_url' => ['type' => 'image', 'label' => 'Foto (potret)', 'rules' => 'nullable', 'dir' => 'teachers'],
                     'motto' => ['type' => 'textarea', 'label' => 'Catatan pendidik (internal, tidak ditampilkan di kartu publik)', 'rules' => 'nullable|string|max:300', 'hint' => 'Disimpan internal untuk arsip; kartu publik tidak menampilkan motto seragam.'],
                     'sort_order' => ['type' => 'number', 'label' => 'Urutan tampil', 'rules' => 'required|integer|min:0|max:9999', 'default' => 500, 'hint' => 'Angka kecil tampil lebih dulu.'],
+                    'staff_type' => ['type' => 'select', 'label' => 'Kelompok', 'options' => Teacher::STAFF_TYPES, 'rules' => 'required|in:pendidik,tendik', 'default' => 'pendidik'],
                     'is_active' => ['type' => 'select', 'label' => 'Status', 'options' => ['1' => 'Tampil', '0' => 'Disembunyikan'], 'rules' => 'required|boolean', 'default' => 1],
+                    'is_sample' => ['type' => 'select', 'label' => 'Sumber data', 'options' => ['0' => 'Data resmi sekolah', '1' => 'Data contoh (tampil label "Data contoh")'], 'rules' => 'required|boolean', 'default' => 0],
                 ],
             ],
             'agenda' => [
@@ -79,6 +81,7 @@ class AdminResources
                     'description' => ['type' => 'textarea', 'label' => 'Keterangan', 'rules' => 'nullable|string|max:2000'],
                     'source_url' => ['type' => 'url', 'label' => 'Sumber jadwal (URL)', 'rules' => 'nullable|url|max:1000'],
                     'is_published' => ['type' => 'select', 'label' => 'Status', 'options' => ['1' => 'Terverifikasi & tampil', '0' => 'Disembunyikan'], 'rules' => 'required|boolean', 'default' => 1],
+                    'is_sample' => ['type' => 'select', 'label' => 'Sumber data', 'options' => ['0' => 'Data resmi sekolah', '1' => 'Data contoh (tampil label "Data contoh")'], 'rules' => 'required|boolean', 'default' => 0],
                 ],
             ],
             'dokumen' => [
@@ -93,9 +96,10 @@ class AdminResources
                     'section' => ['type' => 'select', 'label' => 'Tampil di', 'options' => Document::SECTIONS, 'rules' => 'required|in:'.implode(',', array_keys(Document::SECTIONS))],
                     'category' => ['type' => 'text', 'label' => 'Unit penerbit', 'rules' => 'nullable|string|max:120', 'hint' => 'Contoh: Kurikulum, Kesiswaan, Tata Usaha'],
                     'year' => ['type' => 'text', 'label' => 'Tahun', 'rules' => 'nullable|string|max:20', 'hint' => 'Contoh: 2026 atau 2026/2027'],
-                    'file_path' => ['type' => 'file', 'label' => 'File dokumen', 'rules' => 'nullable', 'dir' => 'dokumen', 'hint' => 'Kosong = tampil "Belum tersedia". Bisa juga taruh PDF di public/dokumen/ lalu isi /dokumen/nama-file.pdf. Ukuran file dihitung otomatis.'],
+                    'file_path' => ['type' => 'file', 'label' => 'File dokumen', 'rules' => 'nullable', 'dir' => 'dokumen', 'hint' => 'Kosong = dokumen disembunyikan dari pusat unduhan. Bisa juga taruh PDF di public/dokumen/ lalu isi /dokumen/nama-file.pdf. Ukuran file dihitung otomatis.'],
                     'published_at' => ['type' => 'date', 'label' => 'Tanggal terbit', 'rules' => 'nullable|date'],
                     'sort_order' => ['type' => 'number', 'label' => 'Urutan tampil', 'rules' => 'required|integer|min:0|max:9999', 'default' => 500],
+                    'is_sample' => ['type' => 'select', 'label' => 'Sumber data', 'options' => ['0' => 'Data resmi sekolah', '1' => 'Data contoh (tampil label "Data contoh")'], 'rules' => 'required|boolean', 'default' => 0],
                 ],
             ],
             'galeri' => [

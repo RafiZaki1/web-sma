@@ -88,7 +88,7 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $fig['icon'] !!}</svg>
                     {{ $fig['label'] }}
                 </p>
-                <p class="stat-source">{{ $fig['sumber'] }}</p>
+                <p class="stat-source">@if(!empty($fig['tahun']))<span class="stat-year">{{ $fig['tahun'] }}</span>@endif{{ $fig['sumber'] }}</p>
             </li>
             @endforeach
         </ul>
@@ -119,7 +119,7 @@
         <div class="head" data-reveal>
             <div>
                 <h2>Kabar dari Smansa</h2>
-                <p class="lead">Kabar dari humas sekolah dan liputan media tentang SMAN 1 Kota Mojokerto, diperbarui otomatis.</p>
+                <p class="lead">Ringkasan kabar sekolah dan liputan media. Artikel lengkap dapat dibaca di sumber aslinya.</p>
             </div>
             <a href="{{ route('berita.index') }}" class="more-link">Semua berita &rarr;</a>
         </div>
@@ -182,8 +182,8 @@
 
 <!-- Sambutan Kepala Sekolah -->
 @php($hasVerifiedWelcome = (bool) config('sekolah.kepala_sekolah.sambutan_terverifikasi') && filled($stats['principal_quote'] ?? ''))
-<section class="welcome welcome-principal">
-    <div class="wrap" @unless($hasVerifiedWelcome) style="grid-template-columns:1fr" @endunless>
+<section class="welcome welcome-principal {{ $hasVerifiedWelcome ? '' : 'is-draft' }}">
+    <div class="wrap">
         @if($hasVerifiedWelcome)
         <figure data-reveal>
             <img src="{{ $stats['principal_photo'] }}" alt="Foto {{ $stats['principal_name'] }}, {{ $stats['principal_role'] }}" loading="lazy" width="800" height="1427">
@@ -198,13 +198,19 @@
             <a href="{{ route('profil') }}" class="btn btn-ink" style="margin-top:24px">Baca profil &amp; sambutan lengkap</a>
         </div>
         @else
-        <div data-reveal>
+        {{-- Draf generik tanpa nama/foto pejabat: tidak menaruh kata-kata atas nama orang sungguhan. --}}
+        <figure class="welcome-emblem" data-reveal>
+            <img src="/images/logo-smansa.webp" alt="" loading="lazy" decoding="async" width="240" height="210">
+        </figure>
+        <div data-reveal style="--d: 120ms">
             <span class="pill-leaf">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14Z"/><path d="M5 19 13 11"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14Z"/><path d="M5 19 13 11"/></svg>
                 Sambutan Kepala Sekolah
             </span>
-            <p class="lead" style="margin-top:16px;font-size:18px;color:var(--heading);font-weight:600">Contoh teks sambutan, menunggu naskah sekolah.</p>
-            <a href="{{ route('profil') }}" class="btn btn-ink" style="margin-top:20px">Baca profil sekolah</a>
+            <blockquote>“{{ config('sekolah.kepala_sekolah.draf_kutipan') }}”</blockquote>
+            <cite>Kepala SMAN 1 Kota Mojokerto<span>Sekolah Adiwiyata Nasional</span></cite>
+            @include('partials.sample-tag', ['label' => 'Draf sambutan, akan diganti naskah resmi sekolah', 'class' => 'sample-tag-block'])
+            <a href="{{ route('profil') }}#pimpinan" class="btn btn-ink" style="margin-top:20px">Baca sambutan lengkap</a>
         </div>
         @endif
     </div>
@@ -232,7 +238,7 @@
                 <a href="{{ route('akademik') }}#kalender" class="more-link">Kalender &rarr;</a>
             </div>
             <div data-reveal style="--d: 120ms">
-                @include('partials.agenda-list', ['agendas' => $agendas])
+                @include('partials.agenda-list', ['agendas' => $agendas, 'compact' => true])
             </div>
         </div>
     </div>
@@ -261,19 +267,11 @@
     <div class="wrap">
         <div data-reveal>
             <h2>Mau jadi bagian dari Smansa?</h2>
-            @if(\App\Support\Sekolah::isPrototype())
-            <p>Ini adalah pratinjau alur informasi SPMB pada prototipe. Untuk pendaftaran dan informasi resmi, silakan kunjungi situs resmi SMAN 1 Kota Mojokerto.</p>
+            <p>Semua informasi SPMB ada di satu tempat: jalur, kuota, simulasi rekomendasi jalur, dan persyaratan. Ada pertanyaan? Panitia siap membantu lewat WhatsApp.</p>
             <div class="spmb-actions">
                 <a href="{{ route('spmb') }}" class="btn btn-ink">Buka panduan &amp; simulasi SPMB</a>
-                <a href="{{ \App\Support\Sekolah::officialSiteUrl() }}" target="_blank" rel="noopener" class="btn btn-wa">Kunjungi situs resmi sekolah &nearr;</a>
+                <a href="{{ \App\Support\Sekolah::waUrl('spmb') }}" target="_blank" rel="noopener" class="btn btn-wa">Tanya via WhatsApp<span class="sr-only"> (membuka WhatsApp)</span></a>
             </div>
-            @else
-            <p>Semua informasi SPMB ada di satu tempat: jalur, kuota, simulasi rekomendasi jalur, dan persyaratan. Ada pertanyaan? Tim kami siap membantu lewat WhatsApp.</p>
-            <div class="spmb-actions">
-                <a href="{{ route('spmb') }}" class="btn btn-ink">Buka panduan &amp; simulasi SPMB</a>
-                <a href="https://wa.me/{{ $stats['whatsapp_number'] }}" target="_blank" rel="noopener" class="btn btn-wa">Tanya via WhatsApp</a>
-            </div>
-            @endif
         </div>
         <ol class="steps" data-reveal style="--d: 150ms">
             <li>Pilih jalur: domisili, afirmasi, prestasi, atau mutasi</li>

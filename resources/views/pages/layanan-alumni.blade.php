@@ -33,26 +33,19 @@
             @php($flow = collect($svc['alur'])->filter(fn ($v) => Sekolah::filled($v)))
             <div class="surface-card">
                 <h2 style="font-size:20px">{{ $svc['judul'] }}</h2>
-                <h3 class="mini-title">Persyaratan</h3>
+                @if(!empty($alumni['layanan_contoh']))@include('partials.sample-tag', ['label' => 'Contoh prosedur', 'title' => 'Prosedur umum, akan disesuaikan SOP resmi TU'])@endif
                 @if($req->isNotEmpty())
+                    <h3 class="mini-title">Persyaratan</h3>
                     <ul class="plain-list">@foreach($req as $r)<li>{{ $r }}</li>@endforeach</ul>
-                @else
-                    <p class="muted-note">Persyaratan sedang dilengkapi. Hubungi TU untuk informasi terbaru.</p>
                 @endif
-                <h3 class="mini-title">Alur</h3>
                 @if($flow->isNotEmpty())
+                    <h3 class="mini-title">Alur</h3>
                     <ol class="plain-list">@foreach($flow as $f)<li>{{ $f }}</li>@endforeach</ol>
-                @else
-                    <p class="muted-note">Alur sedang dilengkapi.</p>
                 @endif
             </div>
             @endforeach
         </div>
-        @if($isPrototype ?? false)
-        <p style="margin-top:18px">Layanan alumni dikelola melalui kanal sekolah pada <a href="{{ \App\Support\Sekolah::officialSiteUrl() }}" target="_blank" rel="noopener">situs resmi sman1mojokerto.sch.id &nearr;</a> ({{ $stats['office_hours'] }}).</p>
-        @else
-        <p style="margin-top:18px">Pertanyaan layanan alumni: <a href="https://wa.me/{{ $stats['whatsapp_number'] }}" target="_blank" rel="noopener">WhatsApp {{ $stats['whatsapp_display'] }}</a> &middot; <a href="tel:{{ config('sekolah.kontak.telepon_link') }}">Telepon TU {{ $stats['phone_display'] }}</a> ({{ $stats['office_hours'] }}).</p>
-        @endif
+        <p style="margin-top:18px">Pertanyaan layanan alumni: <a href="{{ Sekolah::waUrl('alumni') }}" target="_blank" rel="noopener">WhatsApp {{ $stats['whatsapp_display'] }}<span class="sr-only"> (membuka WhatsApp)</span></a> &middot; <a href="tel:{{ config('sekolah.kontak.telepon_link') }}">Telepon TU {{ $stats['phone_display'] }}</a> ({{ $stats['office_hours'] }}).</p>
     </div>
 </section>
 
@@ -107,12 +100,12 @@
             <p class="lead">Bantu sekolah mengetahui ke mana lulusan melangkah. Butuh sekitar 2 menit. Kolom bertanda * wajib diisi.</p>
         </div></div>
 
-        <form method="post" action="{{ route('alumni.tracer') }}" class="surface-card public-form" style="background:var(--paper)" novalidate>
+        <form method="post" action="{{ route('alumni.tracer') }}" class="surface-card public-form" style="background:var(--paper)" novalidate
+              @if($readOnly) data-demo-form data-ref-prefix="TS" data-success-title="Tracer study terkirim" data-success-msg="Terima kasih sudah mengisi tracer study. Data Anda membantu sekolah memetakan perjalanan lulusan." @endif>
             @csrf
             @include('partials.form-status')
             @include('partials.form-honeypot')
 
-            <fieldset class="proto-fieldset" @disabled($readOnly)>
             @include('partials.field', ['name' => 'name', 'label' => 'Nama lengkap *', 'autocomplete' => 'name', 'required' => true, 'max' => 120])
             <div class="form-row">
                 @include('partials.field', ['name' => 'graduation_year', 'label' => 'Tahun lulus *', 'type' => 'number', 'required' => true, 'inputmode' => 'numeric', 'min' => 1983, 'maxValue' => now()->year])
@@ -126,11 +119,10 @@
                 <input id="f-contactable" type="checkbox" name="contactable" value="1" @checked(old('contactable'))>
                 <label for="f-contactable">Saya bersedia dihubungi sekolah (mis. untuk berbagi pengalaman dengan adik kelas)</label>
             </div>
-            @include('partials.field', ['name' => 'contact', 'label' => 'Email atau WhatsApp', 'autocomplete' => 'email', 'max' => 150, 'hint' => 'Wajib bila bersedia dihubungi.'])
+            @include('partials.field', ['name' => 'contact', 'label' => 'Email atau WhatsApp', 'autocomplete' => 'email', 'max' => 150, 'requiredIf' => 'contactable', 'hint' => 'Wajib bila bersedia dihubungi.'])
             @include('partials.field', ['name' => 'testimonial', 'label' => 'Kesan untuk Smansa (opsional)', 'type' => 'textarea', 'max' => 1000, 'rows' => 3])
 
-            <button type="submit" class="btn btn-ink" @disabled($readOnly)>Kirim tracer study</button>
-            </fieldset>
+            <button type="submit" class="btn btn-ink">Kirim tracer study</button>
         </form>
     </div>
 </section>

@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Kesiswaan, Prestasi & Ekstrakurikuler — SMAN 1 Kota Mojokerto')
+@section('meta_description', 'Papan prestasi siswa SMAN 1 Kota Mojokerto dan pilihan ekstrakurikuler olahraga, seni, keagamaan, media, dan ilmiah.')
 
 @section('content')
 <div class="page-hero">

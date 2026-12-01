@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Berita & Kabar Sekolah — SMAN 1 Kota Mojokerto')
+@section('meta_description', 'Ringkasan berita kegiatan, prestasi siswa, Adiwiyata, dan liputan media tentang SMAN 1 Kota Mojokerto, dengan tautan ke sumber aslinya.')
 
 @section('content')
 <div class="page-hero">

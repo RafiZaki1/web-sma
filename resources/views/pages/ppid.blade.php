@@ -35,7 +35,7 @@
             <div class="head">
                 <div>
                     <h2>Daftar Informasi Publik</h2>
-                    <p class="lead">Dokumen yang belum diunggah ditandai "Dalam proses unggah". Bila Anda membutuhkannya sekarang, ajukan permohonan informasi.</p>
+                    <p class="lead">Dokumen dapat diunduh langsung. Informasi lain yang belum tercantum bisa diminta lewat formulir permohonan di bawah.</p>
                 </div>
             </div>
 
@@ -49,7 +49,7 @@
                 <div class="tab-panel" role="tabpanel" id="panel-{{ $key }}" aria-labelledby="tab-{{ $key }}">
                     <h3 class="tab-panel-title">{{ $label }}</h3>
                     <p class="muted-note" style="margin-bottom:12px">{{ $desc }}</p>
-                    @include('partials.document-list', ['documents' => $documents[$key] ?? collect(), 'emptyLabel' => 'Dalam proses unggah'])
+                    @include('partials.document-list', ['documents' => $documents[$key] ?? collect()])
                 </div>
                 @endforeach
             </div>
@@ -93,24 +93,23 @@
             <p class="lead">Kolom bertanda * wajib diisi. Data pribadi hanya dipakai untuk menjawab permohonan Anda.</p>
         </div></div>
 
-        <form method="post" action="{{ route('ppid.store') }}" class="surface-card public-form" novalidate>
+        <form method="post" action="{{ route('ppid.store') }}" class="surface-card public-form" novalidate data-require-one="email,whatsapp"
+              @if($readOnly) data-demo-form data-ref-prefix="PPID" data-success-title="Permohonan informasi terkirim" data-success-msg="Permohonan Anda sudah kami terima. Jawaban paling lambat 10 hari kerja melalui email atau WhatsApp yang Anda cantumkan." @endif>
             @csrf
             @include('partials.form-status')
             @include('partials.form-honeypot')
 
-            <fieldset class="proto-fieldset" @disabled($readOnly)>
             @include('partials.field', ['name' => 'name', 'label' => 'Nama lengkap *', 'autocomplete' => 'name', 'required' => true, 'max' => 120])
-            @include('partials.field', ['name' => 'nik', 'label' => 'NIK (opsional)', 'autocomplete' => 'off', 'inputmode' => 'numeric', 'max' => 16, 'hint' => '16 digit sesuai KTP.'])
+            @include('partials.field', ['name' => 'nik', 'label' => 'NIK (opsional)', 'autocomplete' => 'off', 'inputmode' => 'numeric', 'max' => 16, 'pattern' => '[0-9]{16}', 'patternMessage' => 'NIK harus 16 digit angka.', 'hint' => '16 digit sesuai KTP.'])
             <div class="form-row">
                 @include('partials.field', ['name' => 'email', 'label' => 'Email', 'type' => 'email', 'autocomplete' => 'email', 'max' => 150])
-                @include('partials.field', ['name' => 'whatsapp', 'label' => 'Nomor WhatsApp', 'type' => 'tel', 'autocomplete' => 'tel', 'inputmode' => 'tel', 'max' => 30])
+                @include('partials.field', ['name' => 'whatsapp', 'label' => 'Nomor WhatsApp', 'type' => 'tel', 'autocomplete' => 'tel', 'inputmode' => 'tel', 'max' => 30, 'pattern' => '[0-9+\-\s]{8,30}', 'patternMessage' => 'Nomor WhatsApp hanya berisi angka, mis. 081234567890.'])
             </div>
             <p class="muted-note" style="margin:-6px 0 12px">Isi minimal salah satu: email atau WhatsApp.</p>
             @include('partials.field', ['name' => 'details', 'label' => 'Rincian informasi yang dibutuhkan *', 'type' => 'textarea', 'required' => true, 'max' => 3000])
             @include('partials.field', ['name' => 'purpose', 'label' => 'Tujuan penggunaan informasi *', 'type' => 'textarea', 'required' => true, 'max' => 1000, 'rows' => 3])
 
-            <button type="submit" class="btn btn-ink" @disabled($readOnly)>Kirim permohonan</button>
-            </fieldset>
+            <button type="submit" class="btn btn-ink">Kirim permohonan</button>
         </form>
     </div>
 </section>
