@@ -44,5 +44,9 @@ class DatabaseSeeder extends Seeder
 
         // 6. Jalur SPMB
         $this->call(SpmbTrackSeeder::class);
+
+        // 7. Daftar awal moderasi Cek Fakta
+        $this->call(BlockedWordSeeder::class);
+        $this->call(BlockedDomainSeeder::class);
     }
 }

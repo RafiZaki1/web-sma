@@ -125,7 +125,17 @@
             </div>
             <a href="{{ route('akademik') }}" class="{{ request()->routeIs('akademik') ? 'active' : '' }}">Akademik</a>
             <a href="{{ route('kesiswaan') }}" class="{{ request()->routeIs('kesiswaan') ? 'active' : '' }}">Kesiswaan</a>
-            <a href="{{ route('berita.index') }}" class="{{ request()->routeIs('berita.*') ? 'active' : '' }}">Berita</a>
+            <div class="menu-item has-sub">
+                <a href="{{ route('berita.index') }}" class="{{ request()->routeIs('berita.*', 'cek-fakta') ? 'active' : '' }}" @if(request()->routeIs('berita.index')) aria-current="page" @endif>Berita</a>
+                <button type="button" class="sub-toggle" aria-expanded="false" aria-controls="sub-berita">
+                    <span class="sr-only">Buka submenu Berita</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <ul class="submenu" id="sub-berita">
+                    <li><a href="{{ route('berita.index') }}">Berita Sekolah</a></li>
+                    <li><a href="{{ route('cek-fakta') }}" @if(request()->routeIs('cek-fakta')) aria-current="page" @endif>Cek Fakta &amp; Lapor Hoaks</a></li>
+                </ul>
+            </div>
             <a href="{{ route('kontak') }}" class="{{ request()->routeIs('kontak') ? 'active' : '' }}">Kontak</a>
         </nav>
 
@@ -159,6 +169,9 @@
         <a href="{{ route('akademik') }}">Akademik &amp; Layanan</a>
         <a href="{{ route('kesiswaan') }}">Kesiswaan &amp; Prestasi</a>
         <a href="{{ route('berita.index') }}">Berita Terbaru</a>
+        <div class="mobile-sub">
+            <a href="{{ route('cek-fakta') }}">Cek Fakta &amp; Lapor Hoaks</a>
+        </div>
         <a href="{{ route('kontak') }}">Kontak &amp; Lokasi</a>
         <div class="mobile-sub">
             <a href="{{ route('ppid') }}">PPID &amp; Informasi Publik</a>
@@ -208,6 +221,7 @@
                     <li><a href="{{ route('akademik') }}#kalender">Kalender Akademik</a></li>
                     <li><a href="{{ route('ppid') }}">PPID &amp; Informasi Publik</a></li>
                     <li><a href="{{ route('pengaduan') }}">Pengaduan &amp; Aspirasi</a></li>
+                    <li><a href="{{ route('cek-fakta') }}">Cek Fakta &amp; Lapor Hoaks</a></li>
                     <li><a href="{{ route('alumni') }}">Layanan Alumni</a></li>
                     <li><a href="{{ route('alumni') }}#tracer">Tracer Study</a></li>
                     <li><a href="{{ route('kontak') }}">Kontak &amp; Lokasi</a></li>
@@ -246,7 +260,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
         <span>Ekskul</span>
     </a>
-    <a href="{{ route('berita.index') }}" class="{{ request()->routeIs('berita.*') ? 'is-active' : '' }}" @if(request()->routeIs('berita.*')) aria-current="page" @endif>
+    <a href="{{ route('berita.index') }}" class="{{ request()->routeIs('berita.*', 'cek-fakta') ? 'is-active' : '' }}" @if(request()->routeIs('berita.*')) aria-current="page" @endif>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>
         <span>Berita</span>
     </a>

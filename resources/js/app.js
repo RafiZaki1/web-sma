@@ -9,6 +9,7 @@ const islands = {
     '#vue-gallery-lightbox': () => import('./components/GalleryLightbox.vue'),
     '#vue-spmb-simulator': () => import('./components/SpmbSimulator.vue'),
     '#vue-admin-demo': () => import('./components/AdminDemo.vue'),
+    '#vue-cek-fakta': () => import('./components/factcheck/PublicPortal.vue'),
 };
 
 const mountIsland = async (selector, loader) => {

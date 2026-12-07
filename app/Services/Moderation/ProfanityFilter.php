@@ -1,0 +1,52 @@
+<?php
+
+namespace App\Services\Moderation;
+
+use App\Models\BlockedWord;
+use Illuminate\Support\Facades\Cache;
+
+class ProfanityFilter
+{
+    private const CACHE_KEY = 'moderation.blocked_words';
+
+    public function __construct(private readonly TextNormalizer $normalizer) {}
+
+    public static function flush(): void
+    {
+        Cache::forget(self::CACHE_KEY);
+    }
+
+    /** @return array{term: string, type: string}|null Kata dari daftar yang cocok, bukan potongan teks pengguna. */
+    public function match(string $text): ?array
+    {
+        $normalized = $this->normalizer->normalize($text);
+        $haystacks = [$normalized, $this->normalizer->compact($normalized)];
+
+        foreach ($this->words() as $entry) {
+            $needle = $this->normalizer->normalize($entry['word']);
+            if ($needle === '') {
+                continue;
+            }
+            // Batas kata mencegah "asu" cocok dengan "masuk"; akhiran umum tetap tertangkap.
+            $pattern = '/(?<![\p{L}\p{N}])'.preg_quote($needle, '/').'(?:nya|lah|mu|ku)?(?![\p{L}\p{N}])/u';
+
+            foreach ($haystacks as $haystack) {
+                if (preg_match($pattern, $haystack)) {
+                    return ['term' => $entry['word'], 'type' => $entry['type']];
+                }
+            }
+        }
+
+        return null;
+    }
+
+    /** @return list<array{word: string, type: string}> */
+    private function words(): array
+    {
+        return Cache::remember(self::CACHE_KEY, now()->addMinutes(10), fn () => BlockedWord::query()
+            ->where('is_active', true)
+            ->get(['word', 'type'])
+            ->map(fn (BlockedWord $w) => ['word' => $w->word, 'type' => $w->type])
+            ->all());
+    }
+}

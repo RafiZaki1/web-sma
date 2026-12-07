@@ -1,0 +1,56 @@
+/*
+ * Tailwind khusus halaman Cek Fakta (publik & admin), tanpa preflight agar gaya situs tidak
+ * berubah. Utilitas dibuat "important" supaya menang atas selektor elemen di app.css dan
+ * styles panel admin (mis. input[type=text]).
+ */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" source(none) important;
+
+@source "../js/components/factcheck";
+@source "../views/pages/cek-fakta.blade.php";
+
+@theme inline {
+  --color-surface: var(--cf-bg);
+  --color-subtle: var(--cf-subtle);
+  --color-line: var(--cf-line);
+  --color-fg: var(--cf-fg);
+  --color-fg-muted: var(--cf-muted);
+  --color-accent: var(--cf-accent);
+}
+
+.cf {
+  --cf-bg: #FFFFFF;
+  --cf-subtle: #F8FAFC;
+  --cf-line: #E4E4E7;
+  --cf-fg: #09090B;
+  --cf-muted: #52525B;
+  --cf-accent: var(--ink, var(--app-primary, #1D4691));
+  color: var(--cf-fg);
+}
+
+/* Mode gelap situs publik. */
+html[data-mode="dark"] .cf {
+  --cf-bg: var(--paper);
+  --cf-subtle: var(--surface);
+  --cf-line: var(--line);
+  --cf-fg: var(--text);
+  --cf-muted: var(--muted);
+}
+
+:where(.cf) :where(button, input, select, textarea) { font: inherit; color: inherit; margin: 0; }
+:where(.cf) button { background: transparent; border: 0; padding: 0; cursor: pointer; }
+:where(.cf) :where(h1, h2, h3, h4, p, ul, dl, dd) { margin: 0; padding: 0; }
+:where(.cf) :where(ul) { list-style: none; }
+
+/* Admin tables become stacked cards on phones. The header stays available to screen readers. */
+@media (max-width: 39.999rem) {
+  .cf-stack,
+  .cf-stack tbody,
+  .cf-stack tr { display: block; }
+  .cf-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .cf-stack tbody tr { padding: .75rem 1rem; border-top: 1px solid var(--cf-line); }
+  .cf-stack tbody tr:first-child { border-top: 0; }
+  .cf-stack tbody td { display: block; padding: .25rem 0 !important; border: 0 !important; }
+  .cf-stack tbody td[data-label] { display: flex; align-items: center; justify-content: space-between; gap: .75rem; text-align: right; }
+  .cf-stack tbody td[data-label]::before { content: attr(data-label); font-size: .75rem; font-weight: 600; color: var(--cf-muted); text-align: left; }
+}

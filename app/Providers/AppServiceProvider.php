@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Services\Moderation\ModerationAiClient;
+use App\Services\Moderation\NullClient;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -11,7 +13,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind(ModerationAiClient::class, fn ($app) => $app->make(
+            config('moderation.ai.clients.'.config('moderation.ai.driver'), NullClient::class)
+        ));
     }
 
     /**

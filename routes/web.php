@@ -27,6 +27,9 @@ Route::prefix('admin')->group(function () {
             ->names('news');
         Route::post('/berita-impor', [SettingsController::class, 'importNews'])->name('news.import')->middleware('throttle:3,1');
 
+        // Halaman moderasi; datanya diambil dari /api/admin/* (routes/api.php).
+        Route::view('/cek-fakta', 'admin.factcheck')->name('factcheck');
+
         Route::get('/pengaduan-lampiran/{id}', [PublicServiceController::class, 'attachment'])->whereNumber('id')->name('complaint.attachment');
 
         Route::get('/akun', [AuthController::class, 'editPassword'])->name('password.edit');
@@ -81,6 +84,8 @@ Route::controller(PublicServiceController::class)->group(function () {
     Route::get('/sarana-prasarana', 'sarpras')->name('sarpras');
     Route::get('/terkirim', 'terkirim')->name('layanan.terkirim');
 });
+
+Route::view('/cek-fakta', 'pages.cek-fakta')->name('cek-fakta');
 
 Route::get('/sitemap.xml', [SitemapController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
