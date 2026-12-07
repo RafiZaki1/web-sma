@@ -29,7 +29,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-AJi5nFZ7.js",
+    "file": "assets/app-D1WYgpsm.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -111,7 +111,7 @@
     ]
   },
   "resources/js/components/factcheck/PublicPortal.vue": {
-    "file": "assets/PublicPortal-B5g11MYC.js",
+    "file": "assets/PublicPortal-t0X23kSU.js",
     "name": "PublicPortal",
     "src": "resources/js/components/factcheck/PublicPortal.vue",
     "isDynamicEntry": true,

@@ -12,8 +12,10 @@ class BlockedWordSeeder extends Seeder
         'PROFANITY' => [
             'anjing', 'anjg', 'anjir', 'bangsat', 'bajingan', 'brengsek', 'kontol', 'memek', 'ngentot',
             'jancok', 'jancuk', 'dancok', 'asu', 'goblok', 'tolol', 'bacot', 'tai', 'keparat',
+            'anjeng', 'anjay', 'ajg', 'asw', 'kntl', 'mmk', 'ngtd', 'ngentod', 'cok', 'cuk',
+            'kampret', 'bangke', 'pepek', 'jembut', 'fuck', 'shit', 'bitch',
         ],
-        'HARASSMENT' => ['lonte', 'pelacur', 'sundal', 'idiot', 'cacat mental', 'anak haram'],
+        'HARASSMENT' => ['lonte', 'pelacur', 'sundal', 'perek', 'idiot', 'bodoh', 'cacat mental', 'anak haram'],
     ];
 
     public function run(): void

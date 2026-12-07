@@ -62,6 +62,20 @@ class FactCheckModerationTest extends TestCase
         }
     }
 
+    public function test_stretched_spellings_and_slang_from_the_built_in_list_are_caught(): void
+    {
+        $this->seed(\Database\Seeders\BlockedWordSeeder::class);
+        ProfanityFilter::flush();
+        $filter = app(ProfanityFilter::class);
+
+        foreach (['ANJINGG', 'kontool', 'anjingg lu', 'ajg', 'kntl', 'asw', 'kampret', 'jembut', 'cok', 'fuck you', 'dasar bodoh'] as $text) {
+            $this->assertNotNull($filter->match($text), $text);
+        }
+        foreach (['kantin dituduh menjual daging babi', 'cukup cocok', 'masuk taman', 'mata pelajaran', 'maaf saat ini', 'asumsi keliru'] as $text) {
+            $this->assertNull($filter->match($text), $text);
+        }
+    }
+
     public function test_word_cache_is_flushed_when_the_list_changes(): void
     {
         $filter = app(ProfanityFilter::class);

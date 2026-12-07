@@ -143,6 +143,21 @@ watch(() => [form.link, form.catatan], ([link, catatan], [oldLink]) => {
 const submit = async () => {
     if (!canSend.value) return;
     if (props.demo) {
+        // Nothing is sent in demo mode, so a failed typing check must not count as a pass.
+        sending.value = true;
+        formError.value = '';
+        try {
+            const { data } = await props.api('POST', '/api/fact-checks/precheck', { link: form.link.trim(), catatan: form.catatan });
+            if (!data.ok) {
+                issues.value = data.issues;
+                return;
+            }
+        } catch (error) {
+            formError.value = errorMessage(error);
+            return;
+        } finally {
+            sending.value = false;
+        }
         Object.assign(form, blank());
         view.value = 'success';
         return;

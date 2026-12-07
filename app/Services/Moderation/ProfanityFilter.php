@@ -29,8 +29,14 @@ class ProfanityFilter
             if ($needle === '') {
                 continue;
             }
+            // Stretched spellings ("anjingg", "kontool") count; a letter run is never shortened.
+            $body = preg_replace_callback(
+                '/(\p{L})\1*/u',
+                fn (array $m) => $m[1].'{'.mb_strlen($m[0]).',}',
+                preg_quote($needle, '/'),
+            );
             // Batas kata mencegah "asu" cocok dengan "masuk"; akhiran umum tetap tertangkap.
-            $pattern = '/(?<![\p{L}\p{N}])'.preg_quote($needle, '/').'(?:nya|lah|mu|ku)?(?![\p{L}\p{N}])/u';
+            $pattern = '/(?<![\p{L}\p{N}])'.$body.'(?:nya|lah|mu|ku)?(?![\p{L}\p{N}])/u';
 
             foreach ($haystacks as $haystack) {
                 if (preg_match($pattern, $haystack)) {
