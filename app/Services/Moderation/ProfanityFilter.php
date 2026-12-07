@@ -3,7 +3,9 @@
 namespace App\Services\Moderation;
 
 use App\Models\BlockedWord;
+use Database\Seeders\BlockedWordSeeder;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Schema;
 
 class ProfanityFilter
 {
@@ -43,6 +45,18 @@ class ProfanityFilter
     /** @return list<array{word: string, type: string}> */
     private function words(): array
     {
+        // The read-only demo database has no word table; the built-in list still applies there.
+        if (config('app.read_only') && ! Schema::hasTable('blocked_words')) {
+            $builtIn = [];
+            foreach (BlockedWordSeeder::WORDS as $type => $words) {
+                foreach ($words as $word) {
+                    $builtIn[] = ['word' => $word, 'type' => $type];
+                }
+            }
+
+            return $builtIn;
+        }
+
         return Cache::remember(self::CACHE_KEY, now()->addMinutes(10), fn () => BlockedWord::query()
             ->where('is_active', true)
             ->get(['word', 'type'])

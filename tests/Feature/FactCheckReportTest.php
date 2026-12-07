@@ -207,6 +207,11 @@ class FactCheckReportTest extends TestCase
         $this->getJson('/api/fact-checks/'.Str::uuid())->assertNotFound();
         $this->postJson('/api/fact-checks/precheck', ['catatan' => 'halo', 'link' => 'https://contoh.com'])
             ->assertOk()->assertJsonPath('data.ok', true);
+        // Without the tables the rules must still reject, not wave everything through.
+        $this->postJson('/api/fact-checks/precheck', ['catatan' => 'anjing, kontol', 'link' => 'https:://'])
+            ->assertOk()->assertJsonPath('data.ok', false)
+            ->assertJsonPath('data.issues.0.code', 'PROFANITY')
+            ->assertJsonPath('data.issues.1.code', 'LINK_SCHEME');
     }
 
     public function test_honeypot_rejects_bots(): void

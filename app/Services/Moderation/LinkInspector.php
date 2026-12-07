@@ -7,6 +7,7 @@ use App\Models\BlockedDomain;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Schema;
 
 /**
  * Memeriksa link TANPA pernah membukanya. Satu-satunya permintaan keluar adalah ke
@@ -196,6 +197,10 @@ class LinkInspector
         $candidates = [];
         for ($i = 0; $i < count($labels) - 1; $i++) {
             $candidates[] = implode('.', array_slice($labels, $i));
+        }
+
+        if (config('app.read_only') && ! Schema::hasTable('blocked_domains')) {
+            return null;
         }
 
         return BlockedDomain::query()->whereIn('domain', $candidates)->value('domain');

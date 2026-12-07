@@ -8,7 +8,7 @@ use Illuminate\Database\Seeder;
 /** Daftar awal; admin menambah atau menonaktifkan lewat panel. Aman dijalankan berulang. */
 class BlockedWordSeeder extends Seeder
 {
-    private const WORDS = [
+    public const WORDS = [
         'PROFANITY' => [
             'anjing', 'anjg', 'anjir', 'bangsat', 'bajingan', 'brengsek', 'kontol', 'memek', 'ngentot',
             'jancok', 'jancuk', 'dancok', 'asu', 'goblok', 'tolol', 'bacot', 'tai', 'keparat',
