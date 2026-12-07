@@ -12,3 +12,6 @@
 /public/index.php
 /public/.htaccess
 *.sql
+
+# Cadangan .env tidak boleh ikut terunggah.
+/.env.*
