@@ -54,6 +54,7 @@ class FactCheckController extends Controller
     public function show(string $id): JsonResponse
     {
         // Belum terbit dan tidak ada dijawab sama, supaya keberadaan laporan tidak bocor.
+        abort_if(config('app.read_only') && ! Schema::hasTable('fact_checks'), 404);
         $factCheck = FactCheck::query()->published()->findOrFail($id);
 
         return ApiResponse::success($this->present($factCheck), 'Detail cek fakta.');
@@ -62,6 +63,11 @@ class FactCheckController extends Controller
     public function precheck(PrecheckRequest $request, ContentModerationService $moderation): JsonResponse
     {
         $input = $request->validated();
+        // The read-only demo database may predate the moderation tables.
+        if (config('app.read_only') && ! Schema::hasTable('blocked_words')) {
+            return ApiResponse::success(['ok' => true, 'issues' => []], 'Isian dapat dikirim.');
+        }
+
         // Runs on every typing pause, so it uses local rules only.
         $result = $moderation->check($input['catatan'] ?? null, $input['link'] ?? '', persist: false, external: false);
 

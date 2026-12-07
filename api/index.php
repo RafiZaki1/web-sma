@@ -13,6 +13,10 @@ define('LARAVEL_START', microtime(true));
 
 require __DIR__.'/../vendor/autoload.php';
 
+// Vercel reports /api/index.php as the script, so Laravel would treat /api as the install
+// folder and strip it from /api/* URLs ("The route fact-checks could not be found").
+$_SERVER['SCRIPT_NAME'] = $_SERVER['PHP_SELF'] = '/index.php';
+
 /** @var Application $app */
 $app = require_once __DIR__.'/../bootstrap/app.php';
 

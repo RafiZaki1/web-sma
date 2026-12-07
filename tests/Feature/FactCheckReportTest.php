@@ -10,6 +10,8 @@ use App\Models\FactCheck;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class FactCheckReportTest extends TestCase
@@ -192,6 +194,19 @@ class FactCheckReportTest extends TestCase
         $this->report(['catatan' => 'hinaan terselubung'])->assertStatus(422);
         $this->report(['catatan' => 'kalimat lain'])->assertStatus(429);
         Http::assertSentCount(1);
+    }
+
+    public function test_read_only_demo_without_the_tables_still_answers(): void
+    {
+        config(['app.read_only' => true]);
+        foreach (['fact_checks', 'blocked_words', 'blocked_domains', 'moderation_logs'] as $table) {
+            Schema::drop($table);
+        }
+
+        $this->getJson('/api/fact-checks')->assertOk()->assertJsonPath('data', []);
+        $this->getJson('/api/fact-checks/'.Str::uuid())->assertNotFound();
+        $this->postJson('/api/fact-checks/precheck', ['catatan' => 'halo', 'link' => 'https://contoh.com'])
+            ->assertOk()->assertJsonPath('data.ok', true);
     }
 
     public function test_honeypot_rejects_bots(): void
