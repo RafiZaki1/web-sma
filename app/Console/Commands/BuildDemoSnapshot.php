@@ -23,7 +23,7 @@ class BuildDemoSnapshot extends Command
     protected $description = 'Ekspor isi web (tanpa akun & data pribadi) ke file database untuk Vercel';
 
     /** Content tables published to the static site. */
-    private const TABLES = ['news', 'achievements', 'agendas', 'galleries', 'extracurriculars', 'spmb_tracks', 'teachers', 'settings', 'documents'];
+    private const TABLES = ['news', 'achievements', 'agendas', 'galleries', 'extracurriculars', 'spmb_tracks', 'teachers', 'settings', 'documents', 'fact_checks'];
 
     public function handle(): int
     {
@@ -45,7 +45,15 @@ class BuildDemoSnapshot extends Command
             if (! Schema::connection($source->getName())->hasTable($table)) {
                 continue;
             }
-            $rows = $source->table($table)->get()->map(fn ($row) => (array) $row)->all();
+            $query = $source->table($table);
+            if ($table === 'fact_checks') {
+                // Antrean laporan dan catatan pelapor tidak boleh ikut terbit.
+                $query->whereNotNull('published_at')->whereNull('deleted_at');
+            }
+            $rows = $query->get()->map(fn ($row) => (array) $row)->all();
+            if ($table === 'fact_checks') {
+                $rows = array_map(fn ($row) => ['reporter_note' => null, 'link_risk_note' => null] + $row, $rows);
+            }
             foreach ($rows as &$row) {
                 foreach ($row as $col => $value) {
                     if (is_string($value) && str_contains($value, '/storage/')) {

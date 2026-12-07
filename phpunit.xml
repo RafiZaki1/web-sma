@@ -27,6 +27,10 @@
         <env name="DB_DATABASE" value=":memory:"/>
         <env name="DB_URL" value=""/>
         <env name="MAIL_MAILER" value="array"/>
+        <!-- Tests must never reach real services with the keys in .env. -->
+        <env name="MODERATION_AI_DRIVER" value="null"/>
+        <env name="GEMINI_API_KEY" value=""/>
+        <env name="SAFE_BROWSING_API_KEY" value=""/>
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>
         <env name="PULSE_ENABLED" value="false"/>

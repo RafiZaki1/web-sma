@@ -1,0 +1,4 @@
+# Apache di Laragon menyajikan seluruh d:\laragon\www. Hanya folder public/ yang boleh
+# diakses; tanpa aturan ini .env (kata sandi dan kunci API) serta .git bisa diunduh.
+RewriteEngine On
+RewriteRule !^public(/|$) - [F]

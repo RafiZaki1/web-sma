@@ -1,6 +1,17 @@
 {
+  "_api-C8S0_Qcb.js": {
+    "file": "assets/api-C8S0_Qcb.js",
+    "name": "api",
+    "imports": [
+      "_runtime-dom.esm-bundler-VieO8VPT.js"
+    ]
+  },
+  "_runtime-dom.esm-bundler-VieO8VPT.js": {
+    "file": "assets/runtime-dom.esm-bundler-VieO8VPT.js",
+    "name": "runtime-dom.esm-bundler"
+  },
   "resources/css/app.css": {
-    "file": "assets/app-xfnynEqU.css",
+    "file": "assets/app-IjXflDoo.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -8,82 +19,105 @@
       "app.css"
     ]
   },
+  "resources/css/cek-fakta.css": {
+    "file": "assets/cek-fakta-BxZWU60U.css",
+    "src": "resources/css/cek-fakta.css",
+    "isEntry": true,
+    "name": "cek-fakta",
+    "names": [
+      "cek-fakta.css"
+    ]
+  },
   "resources/js/app.js": {
-    "file": "assets/app-CkYWQuxi.js",
+    "file": "assets/app-AJi5nFZ7.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
+    "imports": [
+      "_runtime-dom.esm-bundler-VieO8VPT.js"
+    ],
     "dynamicImports": [
       "resources/js/components/PortalSearchModal.vue",
-      "resources/js/components/ThemeSwitcher.vue",
       "resources/js/components/NewsExplorer.vue",
       "resources/js/components/AchievementBoard.vue",
       "resources/js/components/GalleryLightbox.vue",
       "resources/js/components/SpmbSimulator.vue",
-      "resources/js/components/AdminDemo.vue"
+      "resources/js/components/AdminDemo.vue",
+      "resources/js/components/factcheck/PublicPortal.vue"
+    ]
+  },
+  "resources/js/cek-fakta-admin.js": {
+    "file": "assets/cek-fakta-admin-aE3oSlmS.js",
+    "name": "cek-fakta-admin",
+    "src": "resources/js/cek-fakta-admin.js",
+    "isEntry": true,
+    "imports": [
+      "_runtime-dom.esm-bundler-VieO8VPT.js",
+      "_api-C8S0_Qcb.js"
     ]
   },
   "resources/js/components/AchievementBoard.vue": {
-    "file": "assets/AchievementBoard-DOUAR7wl.js",
+    "file": "assets/AchievementBoard-BYgngOqs.js",
     "name": "AchievementBoard",
     "src": "resources/js/components/AchievementBoard.vue",
     "isDynamicEntry": true,
     "imports": [
-      "resources/js/app.js"
+      "_runtime-dom.esm-bundler-VieO8VPT.js"
     ]
   },
   "resources/js/components/AdminDemo.vue": {
-    "file": "assets/AdminDemo-BThPDHD_.js",
+    "file": "assets/AdminDemo-CkDV000e.js",
     "name": "AdminDemo",
     "src": "resources/js/components/AdminDemo.vue",
     "isDynamicEntry": true,
     "imports": [
-      "resources/js/app.js"
+      "_runtime-dom.esm-bundler-VieO8VPT.js"
     ]
   },
   "resources/js/components/GalleryLightbox.vue": {
-    "file": "assets/GalleryLightbox-18X0jBoC.js",
+    "file": "assets/GalleryLightbox-Bp6it-ga.js",
     "name": "GalleryLightbox",
     "src": "resources/js/components/GalleryLightbox.vue",
     "isDynamicEntry": true,
     "imports": [
-      "resources/js/app.js"
+      "_runtime-dom.esm-bundler-VieO8VPT.js"
     ]
   },
   "resources/js/components/NewsExplorer.vue": {
-    "file": "assets/NewsExplorer-DUVO_UYr.js",
+    "file": "assets/NewsExplorer-DohOugdi.js",
     "name": "NewsExplorer",
     "src": "resources/js/components/NewsExplorer.vue",
     "isDynamicEntry": true,
     "imports": [
-      "resources/js/app.js"
+      "_runtime-dom.esm-bundler-VieO8VPT.js"
     ]
   },
   "resources/js/components/PortalSearchModal.vue": {
-    "file": "assets/PortalSearchModal-RFiD3COf.js",
+    "file": "assets/PortalSearchModal-DE2Il7oB.js",
     "name": "PortalSearchModal",
     "src": "resources/js/components/PortalSearchModal.vue",
     "isDynamicEntry": true,
     "imports": [
-      "resources/js/app.js"
+      "_runtime-dom.esm-bundler-VieO8VPT.js"
     ]
   },
   "resources/js/components/SpmbSimulator.vue": {
-    "file": "assets/SpmbSimulator-CuqSL91J.js",
+    "file": "assets/SpmbSimulator-D2wZGzox.js",
     "name": "SpmbSimulator",
     "src": "resources/js/components/SpmbSimulator.vue",
     "isDynamicEntry": true,
     "imports": [
-      "resources/js/app.js"
+      "_runtime-dom.esm-bundler-VieO8VPT.js"
     ]
   },
-  "resources/js/components/ThemeSwitcher.vue": {
-    "file": "assets/ThemeSwitcher-BwQdS20y.js",
-    "name": "ThemeSwitcher",
-    "src": "resources/js/components/ThemeSwitcher.vue",
+  "resources/js/components/factcheck/PublicPortal.vue": {
+    "file": "assets/PublicPortal-B5g11MYC.js",
+    "name": "PublicPortal",
+    "src": "resources/js/components/factcheck/PublicPortal.vue",
     "isDynamicEntry": true,
     "imports": [
-      "resources/js/app.js"
+      "_runtime-dom.esm-bundler-VieO8VPT.js",
+      "_api-C8S0_Qcb.js"
     ]
   }
 }

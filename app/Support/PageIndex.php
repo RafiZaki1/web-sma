@@ -35,6 +35,7 @@ class PageIndex
 
         ['ppid', null, 'PPID & Informasi Publik', 'Layanan', 'Daftar informasi publik dan formulir permohonan informasi.', 'ppid keterbukaan informasi publik rkas bos', '0.7'],
         ['pengaduan', null, 'Pengaduan & Aspirasi', 'Layanan', 'Sampaikan keluhan atau saran, boleh anonim.', 'aduan lapor perundungan bullying saran aspirasi', '0.5'],
+        ['cek-fakta', null, 'Cek Fakta', 'Layanan', 'Klarifikasi kabar seputar sekolah dan formulir lapor hoaks.', 'hoaks hoax klarifikasi lapor link penipuan berita palsu', '0.6'],
         ['alumni', null, 'Layanan Alumni & Tracer Study', 'Layanan', 'Legalisir ijazah, surat keterangan, dan tracer study.', 'alumni legalisir ijazah tracer', '0.6'],
 
         ['proposal', null, 'Tentang Proposal Website', 'Informasi', 'Manfaat, fitur, dan tahapan pengerjaan website.', 'proposal manfaat fitur tahapan pengembang', '0.4'],

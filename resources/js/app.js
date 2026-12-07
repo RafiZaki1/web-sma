@@ -4,12 +4,12 @@ import { initForms } from './forms';
 // Komponen dimuat terpisah (code splitting): halaman hanya mengunduh island yang dipakainya.
 const islands = {
     '#vue-portal-search': () => import('./components/PortalSearchModal.vue'),
-    '#vue-theme-switcher': () => import('./components/ThemeSwitcher.vue'),
     '#vue-news-explorer': () => import('./components/NewsExplorer.vue'),
     '#vue-achievement-board': () => import('./components/AchievementBoard.vue'),
     '#vue-gallery-lightbox': () => import('./components/GalleryLightbox.vue'),
     '#vue-spmb-simulator': () => import('./components/SpmbSimulator.vue'),
     '#vue-admin-demo': () => import('./components/AdminDemo.vue'),
+    '#vue-cek-fakta': () => import('./components/factcheck/PublicPortal.vue'),
 };
 
 const mountIsland = async (selector, loader) => {
@@ -30,6 +30,27 @@ const mountIsland = async (selector, loader) => {
         }
     }
     createApp(component, props).mount(el);
+};
+
+/** Tombol terang/gelap di header. Mode awal sudah dipasang skrip di <head>. */
+const initThemeToggle = () => {
+    const button = document.getElementById('themeToggle');
+    if (!button) return;
+    const root = document.documentElement;
+    const isDark = () => root.getAttribute('data-mode') === 'dark';
+    const sync = () => button.setAttribute('aria-pressed', String(isDark()));
+    let timer;
+    button.addEventListener('click', () => {
+        const mode = isDark() ? 'light' : 'dark';
+        root.classList.add('theme-animating');
+        clearTimeout(timer);
+        timer = setTimeout(() => root.classList.remove('theme-animating'), 400);
+        root.setAttribute('data-mode', mode);
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', mode === 'dark' ? '#0B111E' : '#1D4691');
+        try { localStorage.setItem('smansa_theme_mode', mode); } catch {}
+        sync();
+    });
+    sync();
 };
 
 const numberFormat = new Intl.NumberFormat('id-ID');
@@ -95,6 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     initMotion();
+    initThemeToggle();
 
     // Filter kategori (dipakai di grid ekstrakurikuler)
     document.querySelectorAll('[data-filter-for]').forEach((bar) => {

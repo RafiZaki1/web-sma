@@ -38,6 +38,9 @@
             $res('ppid-masuk', 'inbox') + ['badge' => ($n = \App\Models\InformationRequest::where('status', 'Baru')->count()) ? $n.' baru' : null],
             $res('pengaduan', 'alert') + ['badge' => ($n = \App\Models\Complaint::where('status', 'Diterima')->count()) ? $n.' baru' : null],
             $res('tracer-study', 'users'),
+            ['label' => 'Cek Fakta', 'href' => route('admin.factcheck'), 'icon' => 'check', 'on' => request()->routeIs('admin.factcheck'),
+                // rescue: panel lain tetap bisa dibuka bila migrasi Cek Fakta belum dijalankan.
+                'badge' => ($n = rescue(fn () => \App\Models\FactCheck::pending()->count(), 0, false)) ? $n.' antre' : null],
         ],
         'Sistem' => [
             ['label' => 'Pengaturan Sekolah', 'href' => route('admin.settings.edit'), 'icon' => 'sliders', 'on' => request()->routeIs('admin.settings.*')],
