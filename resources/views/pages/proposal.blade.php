@@ -25,7 +25,7 @@
         ['PPID & pengaduan', 'Keterbukaan informasi publik dan aduan anonim bernomor tiket.', route('ppid')],
         ['Layanan alumni', 'Prosedur legalisir dan tracer study lulusan.', route('alumni')],
         ['Berita & prestasi', 'Ringkasan kabar sekolah dengan tautan ke sumber asli.', route('berita.index')],
-        ['Tema warna & mode gelap', 'Pengunjung bisa memilih warna dan mode gelap (ikon gerigi).', null],
+        ['Mode terang & gelap', 'Pengunjung bisa beralih mode lewat tombol di bagian atas halaman.', null],
     ];
     $phases = [
         ['Persetujuan & pengumpulan data', 'Minggu 1–2', 'Sekolah menyerahkan naskah sambutan, data guru, agenda, dokumen, dan izin foto.'],

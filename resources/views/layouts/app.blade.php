@@ -43,26 +43,9 @@
             var root = document.documentElement;
             root.classList.add('js');
             try {
-                var color = localStorage.getItem('smansa_theme_color') || 'smansa';
-                var mode = localStorage.getItem('smansa_theme_mode') || 'light';
-                var resolved = mode === 'dark' ? 'dark' : 'light';
-                root.setAttribute('data-color', color);
-                root.setAttribute('data-mode', resolved);
-                var palette = {
-                    smansa: ['#1D4691', '#0B111E'],
-                    adiwiyata: ['#15603E', '#091410'],
-                    majapahit: ['#8E2429', '#160C0E'],
-                    royal: ['#4A2882', '#100C1A'],
-                    samudra: ['#0E5E6F', '#081317'],
-                    langit: ['#0B6AA8', '#07121B'],
-                    mawar: ['#A3214F', '#150A10'],
-                    jingga: ['#B4460F', '#150D08'],
-                    sawo: ['#7A4B2A', '#120E0B']
-                };
-                if (!palette[color]) { color = 'smansa'; root.setAttribute('data-color', color); }
-                var pair = palette[color] || palette.smansa;
-                var meta = document.querySelector('meta[name="theme-color"]');
-                if (meta) meta.setAttribute('content', resolved === 'dark' ? pair[1] : pair[0]);
+                var mode = localStorage.getItem('smansa_theme_mode') === 'dark' ? 'dark' : 'light';
+                root.setAttribute('data-mode', mode);
+                if (mode === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0B111E');
             } catch (e) {}
         })();
     </script>
@@ -149,6 +132,11 @@
         <div class="nav-actions">
             <!-- Vue 3 Interactive Global Search Modal -->
             <div id="vue-portal-search"></div>
+
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Mode gelap" aria-pressed="false" title="Ganti mode terang/gelap">
+                <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+                <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            </button>
 
             <a href="{{ route('spmb') }}" class="btn btn-sun">Info SPMB</a>
 
@@ -263,9 +251,6 @@
         <span>Berita</span>
     </a>
 </nav>
-
-<!-- Vue 3: tombol gerigi + panel Pengaturan Tema -->
-<div id="vue-theme-switcher"></div>
 
 </body>
 </html>
