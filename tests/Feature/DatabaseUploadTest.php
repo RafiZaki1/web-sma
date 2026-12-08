@@ -39,6 +39,7 @@ class DatabaseUploadTest extends TestCase
         $response = $this->get($url)->assertOk();
         $this->assertStringStartsWith('image/', $response->headers->get('Content-Type'));
         $this->assertStringContainsString('immutable', $response->headers->get('Cache-Control'));
+        $this->assertStringContainsString('s-maxage=3600', $response->headers->get('Cache-Control'));
         $this->assertSame([], $response->headers->getCookies());
         $this->assertSame(Media::firstOrFail()->size, strlen($response->getContent()));
         $this->get($url, ['If-None-Match' => $response->headers->get('ETag')])->assertStatus(304);

@@ -141,6 +141,19 @@
     document.querySelectorAll('[data-sidebar-close]').forEach((el) => el.addEventListener('click', () => setOpen(false)));
     document.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false));
 })();
+// Foto yang filenya tidak ada di server ini diganti logo, bukan ikon rusak.
+(() => {
+    const replace = (img) => {
+        if (img.dataset.fallback) return;
+        img.dataset.fallback = '1';
+        img.src = '/images/logo-smansa.webp';
+        img.style.objectFit = 'contain';
+        img.title = 'File foto tidak ditemukan. Buka Ubah lalu pilih fotonya lagi.';
+    };
+    document.addEventListener('error', (e) => e.target.tagName === 'IMG' && replace(e.target), true);
+    // Gambar yang sudah gagal sebelum skrip ini jalan.
+    [...document.images].filter((i) => i.getAttribute('src') && i.complete && !i.naturalWidth).forEach(replace);
+})();
 </script>
 @if(\App\Support\Uploads::disk() === 'database')
 <script>
