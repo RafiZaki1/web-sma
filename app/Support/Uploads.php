@@ -133,13 +133,21 @@ class Uploads
             return;
         }
 
+        if (str_starts_with($url, '/storage/')) {
+            Storage::disk('public')->delete(Str::after($url, '/storage/'));
+
+            return;
+        }
+        // "database" bukan disk Laravel; alamat lain (folder public, situs lain) memang tidak dihapus.
+        if (self::disk() === 'database') {
+            return;
+        }
+
         $disk = Storage::disk(self::disk());
         $base = rtrim($disk->url(''), '/').'/';
 
         if (str_starts_with($url, $base)) {
             $disk->delete(Str::after($url, $base));
-        } elseif (str_starts_with($url, '/storage/')) {
-            Storage::disk('public')->delete(Str::after($url, '/storage/'));
         }
     }
 }

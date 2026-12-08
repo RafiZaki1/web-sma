@@ -97,4 +97,20 @@ class DatabaseUploadTest extends TestCase
         $this->post('/admin/perbarui-database')->assertRedirect('/admin/login');
         $this->get('/pengaduan')->assertOk()->assertDontSee('name="attachment"', false);
     }
+
+    /** Data lama memakai foto dari komputer lokal, folder public, atau situs lain. */
+    public function test_old_photos_from_elsewhere_can_be_replaced_and_deleted(): void
+    {
+        foreach (['/storage/news/lama.jpg', '/images/logo-smansa.webp', 'https://contoh.test/foto.jpg'] as $old) {
+            $item = Achievement::create($this->achievement(['image_url' => $old]));
+
+            $this->put("/admin/prestasi/{$item->id}", $this->achievement(['image_url_file' => UploadedFile::fake()->image('baru.jpg')]))
+                ->assertRedirect()->assertSessionHasNoErrors();
+            $this->assertStringStartsWith('/media/', $item->refresh()->image_url);
+
+            $item->update(['image_url' => $old]);
+            $this->delete("/admin/prestasi/{$item->id}")->assertRedirect();
+            $this->assertNull(Achievement::find($item->id));
+        }
+    }
 }
