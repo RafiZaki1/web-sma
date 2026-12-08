@@ -45,7 +45,7 @@ class Document extends Model
     /** Dokumen dianggap tersedia jika file lokalnya ada, atau berupa URL eksternal. */
     public function isAvailable(): bool
     {
-        return $this->localPath() !== null || $this->isExternal();
+        return $this->localPath() !== null || $this->isExternal() || Media::findByUrl($this->file_path, ['id']) !== null;
     }
 
     public function isExternal(): bool
@@ -71,11 +71,10 @@ class Document extends Model
     public function sizeLabel(): ?string
     {
         $file = $this->localPath();
-        if (! $file) {
+        $bytes = $file ? filesize($file) : Media::findByUrl($this->file_path, ['size'])?->size;
+        if ($bytes === null) {
             return null;
         }
-
-        $bytes = filesize($file);
         if ($bytes >= 1048576) {
             return number_format($bytes / 1048576, 1, ',', '.').' MB';
         }

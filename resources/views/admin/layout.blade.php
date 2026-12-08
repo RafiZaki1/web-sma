@@ -112,6 +112,16 @@
 
         <main class="app-main">
             @if(session('status'))<div class="flash" role="status"><x-admin.icon name="check" :size="18" />{{ session('status') }}</div>@endif
+            @if(session('error'))<div class="app-card card-pad err" role="alert" style="margin-bottom:18px">{{ session('error') }}</div>@endif
+            @if(\App\Http\Controllers\Admin\DatabaseController::hasPending())
+                <div class="app-card card-pad" role="alert" style="margin-bottom:18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between">
+                    <div><strong>Database perlu diperbarui.</strong><div class="hint">Ada fitur baru yang butuh tabel baru. Isi yang sudah ada tidak dihapus.</div></div>
+                    <form method="POST" action="{{ route('admin.database.update') }}">
+                        @csrf
+                        <button type="submit" class="adm-btn adm-btn--normal">Perbarui database</button>
+                    </form>
+                </div>
+            @endif
             @yield('content')
         </main>
     </div>
@@ -132,6 +142,50 @@
     document.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false));
 })();
 </script>
+@if(\App\Support\Uploads::disk() === 'database')
+<script>
+// Foto diperkecil di browser sebelum dikirim: server online membatasi ukuran kiriman dan tidak bisa mengolah gambar.
+(() => {
+    const limit = {{ \App\Support\Uploads::maxDatabaseBytes() }};
+
+    const shrink = async (file) => {
+        const image = await createImageBitmap(file, { imageOrientation: 'from-image' });
+        const scale = Math.min(1, 1600 / Math.max(image.width, image.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(image.width * scale);
+        canvas.height = Math.round(image.height * scale);
+        canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+        const encode = (type) => new Promise((done) => canvas.toBlob(done, type, 0.82));
+        let blob = await encode('image/webp');
+        // Browser tanpa WebP mengembalikan PNG; JPEG jauh lebih kecil, kecuali untuk PNG transparan.
+        if (blob.type !== 'image/webp' && file.type === 'image/jpeg') blob = await encode('image/jpeg');
+        if (blob.size >= file.size) return file;
+        return new File([blob], file.name.replace(/\.[^.]+$/, '') + '.' + blob.type.split('/')[1], { type: blob.type });
+    };
+
+    document.addEventListener('change', async (event) => {
+        const input = event.target;
+        if (input.type !== 'file' || !input.files[0]) return;
+        const buttons = [...(input.form?.querySelectorAll('[type=submit]') ?? [])];
+        buttons.forEach((b) => (b.disabled = true));
+        try {
+            if (/^image\/(jpeg|png|webp)$/.test(input.files[0].type)) {
+                const list = new DataTransfer();
+                list.items.add(await shrink(input.files[0]));
+                input.files = list.files;
+            }
+        } catch {
+            // Gagal mengolah: kirim berkas asli, batas ukuran di bawah tetap berlaku.
+        }
+        if (input.files[0] && input.files[0].size > limit) {
+            alert('Berkas terlalu besar. Maksimal ' + (limit / 1048576).toFixed(1).replace('.', ',') + ' MB di server online.');
+            input.value = '';
+        }
+        buttons.forEach((b) => (b.disabled = false));
+    });
+})();
+</script>
+@endif
 @stack('scripts')
 @else
     @yield('content')

@@ -79,7 +79,7 @@
                     <input type="file" id="image" name="image" accept="image/*">
                     <div class="hint">JPG/PNG/WebP, maks. 8 MB.{{ $editing ? ' Kosongkan jika tidak diganti.' : '' }}</div>
                 @else
-                    <div class="hint">Upload belum aktif di server ini (UPLOAD_DISK belum diatur). Tempel URL gambar di kolom sebelah.</div>
+                    <div class="hint">Upload belum aktif. Bila ada tombol "Perbarui database" di atas, klik dulu. Tempel URL gambar di kolom sebelah.</div>
                 @endif
                 @error('image')<div class="err">{{ $message }}</div>@enderror
             </div>

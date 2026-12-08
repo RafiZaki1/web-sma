@@ -73,10 +73,14 @@ File `smansa.sql` berisi data admin: hapus setelah selesai, jangan di-commit.
 Buka `https://alamat-web/admin`, login, dashboard tampil.
 
 Catatan:
-- Upload foto langsung belum aktif di Vercel (penyimpanan Vercel terhapus tiap restart). Di form
-  tersedia kolom **URL gambar**; tempel alamat foto dari situs sekolah, Instagram, atau Google Drive publik.
-  Untuk upload langsung perlu penyimpanan S3 (mis. Cloudflare R2): isi `AWS_ACCESS_KEY_ID`,
-  `AWS_SECRET_ACCESS_KEY`, `AWS_DEFAULT_REGION`, `AWS_BUCKET`, `AWS_ENDPOINT`, `AWS_URL`.
+- Upload foto dan dokumen di admin online disimpan di database (tabel `media`). Foto diperkecil di
+  browser sebelum dikirim; dokumen dibatasi sekitar 2–4 MB sesuai batas server. Untuk berkas banyak
+  atau besar pakai S3 (mis. Cloudflare R2): isi `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`,
+  `AWS_DEFAULT_REGION`, `AWS_BUCKET`, `AWS_ENDPOINT`, `AWS_URL`.
+- Lampiran foto pada formulir pengaduan tetap nonaktif di Vercel kecuali memakai S3.
+- Foto yang diunggah di komputer lokal tidak ikut ke online; unggah ulang lewat admin online.
+- Setelah kode baru di-deploy, bila admin menampilkan **Database perlu diperbarui**, klik tombolnya
+  (hanya menjalankan migrasi, tanpa data contoh).
 - Setelah admin online aktif, kelola isi langsung di web online. `portal:snapshot` tidak dipakai lagi.
 
 

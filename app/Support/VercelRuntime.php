@@ -9,8 +9,8 @@ use Illuminate\Foundation\Application;
  *
  * Two modes:
  * - Live: DB_HOST and APP_KEY are set in the Vercel project's environment variables, pointing
- *   at an online MySQL database (e.g. TiDB Cloud). Admin login works; uploads go to S3-compatible
- *   storage when AWS_BUCKET is set (UPLOAD_DISK=s3).
+ *   at an online MySQL database (e.g. TiDB Cloud). Admin login works; uploads are kept in that
+ *   database, or in S3-compatible storage when AWS_BUCKET is set (UPLOAD_DISK=s3).
  * - Read-only (default): no online database. The site is served from database/vercel-demo.sqlite,
  *   a snapshot made locally with `php artisan portal:snapshot`. Admin login and forms are disabled.
  */
@@ -42,8 +42,8 @@ class VercelRuntime
             if (! getenv('MYSQL_ATTR_SSL_CA') && is_file(self::CA_BUNDLE)) {
                 $setEnv('MYSQL_ATTR_SSL_CA', self::CA_BUNDLE);
             }
-            if (getenv('AWS_BUCKET') && ! getenv('UPLOAD_DISK')) {
-                $setEnv('UPLOAD_DISK', 's3');
+            if (! getenv('UPLOAD_DISK')) {
+                $setEnv('UPLOAD_DISK', getenv('AWS_BUCKET') ? 's3' : 'database');
             }
 
             return;

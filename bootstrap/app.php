@@ -18,6 +18,9 @@ $app = Application::configure(basePath: dirname(__DIR__))
         // Grup "web" (bukan "api") agar admin memakai login sesi dan CSRF yang sudah ada.
         then: function () {
             Route::middleware('web')->prefix('api')->group(__DIR__.'/../routes/api.php');
+            // Tanpa grup "web" agar tidak mengirim cookie dan bisa di-cache.
+            Route::get('media/{path}', \App\Http\Controllers\MediaController::class)
+                ->where('path', '[A-Za-z0-9_\-]+/[A-Za-z0-9]+\.[A-Za-z0-9]+')->name('media');
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {

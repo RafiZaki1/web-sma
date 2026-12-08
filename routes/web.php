@@ -12,6 +12,9 @@ use App\Http\Controllers\SchoolPortalController;
 use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
 
+// Orang sering mengetik /login; arahkan ke halaman masuk admin.
+Route::redirect('/login', '/admin/login');
+
 Route::prefix('admin')->group(function () {
     Route::middleware('guest')->group(function () {
         Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -20,6 +23,7 @@ Route::prefix('admin')->group(function () {
 
     Route::middleware('auth')->name('admin.')->group(function () {
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+        Route::post('/perbarui-database', \App\Http\Controllers\Admin\DatabaseController::class)->name('database.update')->middleware('throttle:5,1');
         Route::get('/', DashboardController::class)->name('dashboard');
         Route::resource('berita', NewsController::class)
             ->parameters(['berita' => 'news'])

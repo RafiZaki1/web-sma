@@ -55,7 +55,7 @@
                                     <input type="file" id="{{ $name }}_file" name="{{ $name }}_file" accept="image/*">
                                     <div class="hint">Upload JPG/PNG/WebP, maks. 8 MB.</div>
                                 @else
-                                    <div class="hint">Upload belum aktif di server ini (UPLOAD_DISK belum diatur). Tempel URL gambar di kolom sebelah.</div>
+                                    <div class="hint">Upload belum aktif. Bila ada tombol "Perbarui database" di atas, klik dulu. Tempel URL gambar di kolom sebelah.</div>
                                 @endif
                             </div>
                             <div>

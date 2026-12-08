@@ -52,4 +52,9 @@ class AdminNewsTest extends TestCase
         $this->actingAs($admin)->delete("/admin/berita/{$news->id}")->assertRedirect('/admin/berita');
         $this->assertSame(0, News::count());
     }
+
+    public function test_short_login_address_leads_to_the_admin_login(): void
+    {
+        $this->get('/login')->assertRedirect('/admin/login');
+    }
 }

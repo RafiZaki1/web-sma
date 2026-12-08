@@ -27,7 +27,7 @@
                                     <input type="file" id="{{ $key }}" name="{{ $key }}_file" accept="image/*">
                                     <div class="hint">Upload foto baru (JPG/PNG/WebP, maks. 8 MB), atau ganti alamatnya di bawah.</div>
                                 @else
-                                    <div class="hint">Upload belum aktif di server ini (UPLOAD_DISK belum diatur). Tempel URL gambar di kolom sebelah.</div>
+                                    <div class="hint">Upload belum aktif. Bila ada tombol "Perbarui database" di atas, klik dulu. Tempel URL gambar di kolom sebelah.</div>
                                 @endif
                                 <input type="text" name="{{ $key }}" value="{{ old($key, $values[$key]) }}" aria-label="Alamat {{ $label }}" style="margin-top:8px">
                             </div>

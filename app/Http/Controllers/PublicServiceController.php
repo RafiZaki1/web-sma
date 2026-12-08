@@ -89,7 +89,7 @@ class PublicServiceController extends Controller
             $lookup = ['ticket' => $ticket, 'item' => Complaint::where('ticket', $ticket)->first(['ticket', 'category', 'status', 'created_at', 'updated_at'])];
         }
 
-        return view('pages.pengaduan', $this->common() + ['lookup' => $lookup, 'uploadsEnabled' => Uploads::enabled()]);
+        return view('pages.pengaduan', $this->common() + ['lookup' => $lookup, 'uploadsEnabled' => self::attachmentsEnabled()]);
     }
 
     public function storePengaduan(ComplaintForm $request): RedirectResponse
@@ -105,7 +105,7 @@ class PublicServiceController extends Controller
             $data['contact'] = null;
         }
 
-        if ($request->hasFile('attachment') && Uploads::enabled()) {
+        if ($request->hasFile('attachment') && self::attachmentsEnabled()) {
             // Lampiran disimpan privat; hanya admin yang bisa membukanya.
             $data['attachment_path'] = $request->file('attachment')->store('pengaduan', self::privateDisk());
         }
@@ -118,7 +118,13 @@ class PublicServiceController extends Controller
 
     public static function privateDisk(): string
     {
-        return Uploads::disk() === 'public' ? 'local' : Uploads::disk();
+        return in_array(Uploads::disk(), ['public', 'database'], true) ? 'local' : Uploads::disk();
+    }
+
+    /** Penyimpanan database hanya untuk berkas publik; lampiran privat butuh disk sungguhan. */
+    private static function attachmentsEnabled(): bool
+    {
+        return Uploads::disk() !== 'database' && Uploads::enabled();
     }
 
     public function alumni(): View
