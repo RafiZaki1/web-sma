@@ -11,7 +11,7 @@
     "name": "runtime-dom.esm-bundler"
   },
   "resources/css/app.css": {
-    "file": "assets/app-IjXflDoo.css",
+    "file": "assets/app-D_uI7htp.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -29,7 +29,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-D1WYgpsm.js",
+    "file": "assets/app-vOvQPCDn.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -57,7 +57,7 @@
     ]
   },
   "resources/js/components/AchievementBoard.vue": {
-    "file": "assets/AchievementBoard-BYgngOqs.js",
+    "file": "assets/AchievementBoard-Dmux_4_y.js",
     "name": "AchievementBoard",
     "src": "resources/js/components/AchievementBoard.vue",
     "isDynamicEntry": true,
@@ -84,7 +84,7 @@
     ]
   },
   "resources/js/components/NewsExplorer.vue": {
-    "file": "assets/NewsExplorer-DohOugdi.js",
+    "file": "assets/NewsExplorer-hHiFsXeP.js",
     "name": "NewsExplorer",
     "src": "resources/js/components/NewsExplorer.vue",
     "isDynamicEntry": true,
