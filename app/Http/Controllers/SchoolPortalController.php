@@ -46,7 +46,8 @@ class SchoolPortalController extends Controller
             ->get();
         $achievements = Achievement::latestFirst()->get();
         $agendas = $this->upcomingAgendas(4);
-        $galleries = Gallery::orderByDesc('taken_at')->get();
+        // Beranda cukup foto terbaru agar tetap ringan.
+        $galleries = Gallery::orderByDesc('taken_at')->orderByDesc('id')->take(12)->get();
         $spmbTracks = SpmbTrack::all();
 
         return view('pages.home', [
@@ -69,19 +70,94 @@ class SchoolPortalController extends Controller
 
     public function akademik(): View
     {
-        return view('pages.akademik', [
+        return view('pages.akademik', $this->unitContent(['Akademik'], ['Akademik']) + [
             'stats' => $this->schoolStats(),
-            'agendas' => $this->upcomingAgendas(),
-            'documents' => Document::section('unduhan')->get()->filter->isAvailable()->values(),
+            'unduhan' => Document::section('unduhan')->get()->filter->isAvailable()->values(),
         ]);
+    }
+
+    /** Isi satu bidang, disaring menurut kategori berita/agenda dan unit penerbit dokumen. */
+    private function unitContent(array $newsCategories, array $agendaCategories = [], array $documentUnits = []): array
+    {
+        return [
+            'news' => News::published()->whereIn('category', $newsCategories)
+                ->orderByDesc('published_at')->orderByDesc('id')->take(6)->get(News::LIST_COLUMNS),
+            'agendas' => $this->upcomingAgendas()->whereIn('category', $agendaCategories)->values(),
+            'documents' => Document::whereIn('category', $documentUnits)->orderBy('sort_order')->orderBy('title')
+                ->get()->filter->isAvailable()->values(),
+        ];
     }
 
     public function kesiswaan(): View
     {
-        return view('pages.kesiswaan', [
+        return view('pages.unit', $this->unitContent(['Kesiswaan'], ['Kesiswaan'], ['Kesiswaan']) + [
             'stats' => $this->schoolStats(),
-            'achievements' => Achievement::latestFirst()->get(),
+            'title' => 'Kesiswaan',
+            'intro' => 'Berita, agenda, dan dokumen seputar pembinaan siswa.',
+            'links' => [
+                ['Ekstrakurikuler', 'Pilihan kegiatan olahraga, seni, keagamaan, dan ilmiah.', route('ekskul'), 'Lihat ekstrakurikuler'],
+                ['Prestasi Siswa', 'Capaian lomba bidang akademik dan non akademik.', route('prestasi'), 'Lihat prestasi'],
+                ['Pengaduan & Aspirasi', 'Sampaikan keluhan atau saran, boleh anonim.', route('pengaduan'), 'Buka formulir'],
+            ],
+        ]);
+    }
+
+    public function humas(): View
+    {
+        return view('pages.unit', $this->unitContent(['Humas', 'Sekolah', 'Adiwiyata'], [], ['Humas']) + [
+            'stats' => $this->schoolStats(),
+            'title' => 'Humas',
+            'intro' => 'Kabar sekolah dan saluran informasi untuk masyarakat.',
+            'links' => [
+                ['Cek Fakta', 'Klarifikasi kabar seputar sekolah dan lapor hoaks.', route('cek-fakta'), 'Buka Cek Fakta'],
+                ['Informasi Publik', 'Daftar informasi publik dan formulir permohonan.', route('ppid'), 'Buka PPID'],
+                ['Hubungi Sekolah', 'Alamat, telepon, WhatsApp, dan email sekolah.', route('kontak'), 'Lihat kontak'],
+            ],
+        ]);
+    }
+
+    public function administrasi(): View
+    {
+        $stats = $this->schoolStats();
+
+        return view('pages.unit', $this->unitContent(['Administrasi'], [], ['Tata Usaha', 'Administrasi']) + [
+            'stats' => $stats,
+            'title' => 'Administrasi',
+            'intro' => 'Layanan dan dokumen tata usaha.',
+            'links' => [
+                ['Legalisir & Surat Keterangan', 'Layanan ijazah dan surat keterangan untuk alumni.', route('alumni'), 'Buka layanan alumni'],
+                ['Permohonan Informasi', 'Ajukan dokumen atau data sekolah lewat PPID.', route('ppid'), 'Ajukan permohonan'],
+                ['Loket Tata Usaha', 'Jam pelayanan: '.$stats['office_hours'], route('kontak'), 'Lihat kontak'],
+            ],
+        ]);
+    }
+
+    public function ekskul(): View
+    {
+        return view('pages.ekstrakurikuler', [
+            'stats' => $this->schoolStats(),
             'extracurriculars' => Extracurricular::orderBy('sort_order')->orderBy('name')->get(),
+        ]);
+    }
+
+    public function prestasi(): View
+    {
+        [$academic, $nonAcademic] = Achievement::latestFirst()->get()->partition(fn ($a) => $a->category === 'Akademik');
+
+        return view('pages.prestasi', [
+            'stats' => $this->schoolStats(),
+            'academic' => $academic->values(),
+            'nonAcademic' => $nonAcademic->values(),
+        ]);
+    }
+
+    public function pengumuman(): View
+    {
+        return view('pages.pengumuman', [
+            'stats' => $this->schoolStats(),
+            'announcements' => News::published()->where('category', 'Pengumuman')
+                ->orderByDesc('published_at')->orderByDesc('id')->take(12)->get(News::LIST_COLUMNS),
+            'agendas' => $this->upcomingAgendas(),
         ]);
     }
 
@@ -154,9 +230,19 @@ class SchoolPortalController extends Controller
 
     public function beritaIndex(Request $request): View
     {
+        $category = is_string($request->query('kategori')) ? mb_substr(trim($request->query('kategori')), 0, 40) : '';
+        $latest = fn () => News::published()->orderByDesc('published_at')->orderByDesc('id')->take(60);
+        $news = $latest()->get(News::LIST_COLUMNS);
+        if ($category !== '') {
+            // Berita kategori ini tetap muncul walau sudah di luar 60 terbaru.
+            $news = $news->concat($latest()->where('category', $category)->get(News::LIST_COLUMNS))
+                ->unique('id')->sortByDesc(fn ($n) => [$n->published_at, $n->id])->values();
+        }
+
         return view('pages.berita.index', [
             'stats' => $this->schoolStats(),
-            'allNews' => News::published()->orderByDesc('published_at')->orderByDesc('id')->take(60)->get(News::LIST_COLUMNS),
+            'allNews' => $news,
+            'category' => $category,
             'query' => mb_substr(trim((string) $request->query('q', '')), 0, 80),
         ]);
     }
@@ -205,7 +291,7 @@ class SchoolPortalController extends Controller
     {
         $q = mb_substr(trim((string) $request->query('q', '')), 0, 80);
         $newsUrl = fn ($n) => route('berita.show', $n->slug, false);
-        $agendaRow = fn ($a) => ['title' => $a->title, 'meta' => $a->event_date->translatedFormat('d M Y').' · '.$a->location, 'url' => route('akademik', [], false).'#kalender'];
+        $agendaRow = fn ($a) => ['title' => $a->title, 'meta' => $a->event_date->translatedFormat('d M Y').' · '.$a->location, 'url' => route('pengumuman', [], false).'#kalender'];
 
         if (mb_strlen($q) < 2) {
             return response()->json([
@@ -239,10 +325,10 @@ class SchoolPortalController extends Controller
                 ->orderBy('event_date')->take(4)->get()->map($agendaRow)->all()],
             ['key' => 'achievements', 'label' => 'Prestasi', 'items' => Achievement::where(fn ($w) => Search::any($w, ['title', 'student_name', 'level'], $q))
                 ->latestFirst()->take(4)->get()
-                ->map(fn ($a) => ['title' => $a->medal_label.' · '.$a->title, 'meta' => $a->student_name.' · '.$a->when, 'url' => route('kesiswaan', [], false).'#prestasi'])->all()],
+                ->map(fn ($a) => ['title' => $a->medal_label.' · '.$a->title, 'meta' => $a->student_name.' · '.$a->when, 'url' => route('prestasi', [], false)])->all()],
             ['key' => 'extracurriculars', 'label' => 'Ekstrakurikuler', 'items' => Extracurricular::where(fn ($w) => Search::any($w, ['name', 'category', 'description'], $q))
                 ->orderBy('sort_order')->take(3)->get()
-                ->map(fn ($e) => ['title' => $e->name, 'meta' => $e->category, 'url' => route('kesiswaan', [], false).'#ekskul'])->all()],
+                ->map(fn ($e) => ['title' => $e->name, 'meta' => $e->category, 'url' => route('ekskul', [], false).'#ekskul'])->all()],
         ];
 
         return response()->json([

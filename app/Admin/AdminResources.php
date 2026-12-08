@@ -9,10 +9,12 @@ use App\Models\Document;
 use App\Models\Extracurricular;
 use App\Models\Gallery;
 use App\Models\InformationRequest;
+use App\Models\MenuItem;
 use App\Models\SpmbInquiry;
 use App\Models\SpmbTrack;
 use App\Models\Teacher;
 use App\Models\TracerResponse;
+use Illuminate\Validation\Rule;
 
 /**
  * Field definitions that drive the generic admin CRUD screens.
@@ -23,13 +25,33 @@ class AdminResources
     public static function all(): array
     {
         return [
+            'menu' => [
+                'model' => MenuItem::class,
+                'label' => 'Menu Header',
+                'singular' => 'menu',
+                'order' => [['parent_id', 'asc'], ['sort_order', 'asc'], ['id', 'asc']],
+                'search' => ['label'],
+                'columns' => ['label' => 'Nama menu', 'parent_label' => 'Letak', 'target_label' => 'Tujuan', 'visibility_label' => 'Tampil', 'sort_order' => 'Urutan'],
+                'fields' => [
+                    'label' => ['type' => 'text', 'label' => 'Nama menu', 'rules' => 'required|string|max:40'],
+                    // Opsi dibuat saat formulir dibuka: all() juga dipanggil saat route didaftarkan.
+                    'parent_id' => ['type' => 'select', 'label' => 'Letak', 'rules' => ['nullable', Rule::exists('menu_items', 'id')->whereNull('parent_id'), self::parentRule()],
+                        'options' => fn () => ['' => 'Menu utama (tampil di header)'] + MenuItem::whereNull('parent_id')->orderBy('sort_order')->get()
+                            ->mapWithKeys(fn ($m) => [$m->id => 'Submenu di bawah '.$m->label])->all()],
+                    'page' => ['type' => 'select', 'label' => 'Halaman tujuan', 'options' => ['' => '— isi salah satu kolom di bawah —'] + MenuItem::PAGES, 'rules' => ['nullable', Rule::in(array_keys(MenuItem::PAGES))]],
+                    'news_category' => ['type' => 'text', 'label' => 'Atau: kategori berita', 'rules' => 'nullable|string|max:40', 'hint' => 'Contoh: Non Akademik. Menu membuka daftar berita kategori itu, dan kategorinya bisa dipilih saat menulis berita. Mengalahkan pilihan halaman di atas.'],
+                    'url' => ['type' => 'text', 'label' => 'Atau: alamat lain', 'rules' => 'nullable|required_without_all:page,news_category|string|max:500|starts_with:/,http://,https://', 'hint' => 'Contoh: https://spmbjatim.net'],
+                    'sort_order' => ['type' => 'number', 'label' => 'Urutan tampil', 'rules' => 'required|integer|min:0|max:9999', 'default' => 500, 'hint' => 'Angka kecil tampil lebih dulu.'],
+                    'visibility' => ['type' => 'select', 'label' => 'Tampil', 'options' => MenuItem::VISIBILITY, 'rules' => 'required|in:'.implode(',', array_keys(MenuItem::VISIBILITY)), 'default' => 'semua'],
+                ],
+            ],
             'prestasi' => [
                 'model' => Achievement::class,
                 'label' => 'Prestasi',
                 'singular' => 'prestasi',
                 'order' => [['year', 'desc'], ['achieved_on', 'desc'], ['rank', 'asc']],
                 'search' => ['title', 'student_name'],
-                'columns' => ['title' => 'Lomba', 'student_name' => 'Siswa', 'medal_label' => 'Peringkat', 'level' => 'Tingkat', 'date_label' => 'Waktu'],
+                'columns' => ['image_url' => 'Foto', 'title' => 'Lomba', 'student_name' => 'Siswa', 'medal_label' => 'Peringkat', 'level' => 'Tingkat', 'date_label' => 'Waktu'],
                 'fields' => [
                     'title' => ['type' => 'text', 'label' => 'Nama lomba', 'rules' => 'required|string|max:255'],
                     'student_name' => ['type' => 'text', 'label' => 'Nama siswa / tim', 'rules' => 'required|string|max:255'],
@@ -71,14 +93,15 @@ class AdminResources
                 'singular' => 'agenda',
                 'order' => [['event_date', 'desc']],
                 'search' => ['title', 'location'],
-                'columns' => ['title' => 'Kegiatan', 'event_date' => 'Tanggal', 'location' => 'Lokasi', 'category' => 'Kategori'],
+                'columns' => ['image_url' => 'Foto', 'title' => 'Kegiatan', 'event_date' => 'Tanggal', 'location' => 'Lokasi', 'category' => 'Kategori'],
                 'fields' => [
                     'title' => ['type' => 'text', 'label' => 'Nama kegiatan', 'rules' => 'required|string|max:255'],
                     'event_date' => ['type' => 'date', 'label' => 'Tanggal', 'rules' => 'required|date'],
                     'time_range' => ['type' => 'text', 'label' => 'Waktu', 'rules' => 'required|string|max:60', 'hint' => 'Contoh: 07.00 – 12.00 WIB'],
                     'location' => ['type' => 'text', 'label' => 'Lokasi', 'rules' => 'required|string|max:255'],
-                    'category' => ['type' => 'select', 'label' => 'Kategori', 'options' => self::opts(['Akademik', 'Kesiswaan', 'SPMB', 'Upacara', 'Libur']), 'rules' => 'required|string'],
+                    'category' => ['type' => 'select', 'label' => 'Kategori', 'options' => self::opts(['Akademik', 'Kesiswaan', 'Ekstrakurikuler', 'SPMB', 'Upacara', 'Libur']), 'rules' => 'required|string'],
                     'description' => ['type' => 'textarea', 'label' => 'Keterangan', 'rules' => 'nullable|string|max:2000'],
+                    'image_url' => ['type' => 'image', 'label' => 'Foto / poster kegiatan', 'rules' => 'nullable', 'dir' => 'agendas', 'hint' => 'Kosong = tampil logo sekolah.'],
                     'source_url' => ['type' => 'url', 'label' => 'Sumber jadwal (URL)', 'rules' => 'nullable|url|max:1000'],
                     'is_published' => ['type' => 'select', 'label' => 'Status', 'options' => ['1' => 'Terverifikasi & tampil', '0' => 'Disembunyikan'], 'rules' => 'required|boolean', 'default' => 1],
                     'is_sample' => ['type' => 'select', 'label' => 'Sumber data', 'options' => ['0' => 'Data resmi sekolah', '1' => 'Data contoh (tampil label "Data contoh")'], 'rules' => 'required|boolean', 'default' => 0],
@@ -94,7 +117,7 @@ class AdminResources
                 'fields' => [
                     'title' => ['type' => 'text', 'label' => 'Judul dokumen', 'rules' => 'required|string|max:255'],
                     'section' => ['type' => 'select', 'label' => 'Tampil di', 'options' => Document::SECTIONS, 'rules' => 'required|in:'.implode(',', array_keys(Document::SECTIONS))],
-                    'category' => ['type' => 'text', 'label' => 'Unit penerbit', 'rules' => 'nullable|string|max:120', 'hint' => 'Contoh: Kurikulum, Kesiswaan, Tata Usaha'],
+                    'category' => ['type' => 'text', 'label' => 'Unit penerbit', 'rules' => 'nullable|string|max:120', 'hint' => 'Contoh: Kurikulum, Kesiswaan, Humas, Tata Usaha. Kesiswaan, Humas, dan Tata Usaha ikut tampil di halaman Program terkait.'],
                     'year' => ['type' => 'text', 'label' => 'Tahun', 'rules' => 'nullable|string|max:20', 'hint' => 'Contoh: 2026 atau 2026/2027'],
                     'file_path' => ['type' => 'file', 'label' => 'File dokumen', 'rules' => 'nullable', 'dir' => 'dokumen', 'hint' => 'Kosong = dokumen disembunyikan dari pusat unduhan. Bisa juga taruh PDF di public/dokumen/ lalu isi /dokumen/nama-file.pdf. Ukuran file dihitung otomatis.'],
                     'published_at' => ['type' => 'date', 'label' => 'Tanggal terbit', 'rules' => 'nullable|date'],
@@ -237,6 +260,18 @@ class AdminResources
         abort_unless(isset($all[$key]), 404);
 
         return $all[$key] + ['key' => $key, 'creatable' => true];
+    }
+
+    private static function parentRule(): \Closure
+    {
+        return function (string $attribute, mixed $value, \Closure $fail) {
+            $id = (int) request()->route('id');
+            if ($id && (int) $value === $id) {
+                $fail('Menu tidak bisa diletakkan di bawah dirinya sendiri.');
+            } elseif ($id && MenuItem::where('parent_id', $id)->exists()) {
+                $fail('Menu ini masih punya submenu. Pindahkan submenunya dulu.');
+            }
+        };
     }
 
     private static function opts(array $values): array

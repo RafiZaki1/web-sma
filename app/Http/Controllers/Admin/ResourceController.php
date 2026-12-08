@@ -97,12 +97,15 @@ class ResourceController extends Controller
             if (in_array($field['type'], ['image', 'file'], true)) {
                 $required = str_contains($field['rules'], 'required') && ! ($item && $item->{$name});
                 $rules["{$name}_file"] = $field['type'] === 'image'
-                    ? ['nullable', 'image', 'max:3072']
+                    ? ['nullable', 'image', 'max:8192']
                     : ['nullable', 'file', 'mimes:pdf,doc,docx,xls,xlsx,ppt,pptx,jpg,jpeg,png', 'max:10240'];
-                $rules[$name] = [$required ? "required_without:{$name}_file" : 'nullable', 'nullable', 'string', 'max:500'];
+                $rules[$name] = [$required ? "required_without:{$name}_file" : 'nullable', 'nullable', 'string', 'max:500',
+                    ...($field['type'] === 'image' ? ['starts_with:/,https://'] : [])];
                 continue;
             }
-            $rules[$name] = str_replace('{id}', (string) ($item?->getKey() ?? 'NULL'), $field['rules']);
+            $rules[$name] = is_string($field['rules'])
+                ? str_replace('{id}', (string) ($item?->getKey() ?? 'NULL'), $field['rules'])
+                : $field['rules'];
         }
 
         $data = $request->validate($rules);
@@ -112,7 +115,10 @@ class ResourceController extends Controller
                 unset($data["{$name}_file"]);
                 if ($request->hasFile("{$name}_file")) {
                     Uploads::delete($item?->{$name});
-                    $data[$name] = Uploads::store($request->file("{$name}_file"), $field['dir']);
+                    // Dokumen disimpan utuh; hanya kolom gambar yang dikecilkan.
+                    $data[$name] = $field['type'] === 'image'
+                        ? Uploads::storeImage($request->file("{$name}_file"), $field['dir'])
+                        : Uploads::store($request->file("{$name}_file"), $field['dir']);
                 } elseif (empty($data[$name])) {
                     unset($data[$name]);
                 }

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Peta Situs — SMAN 1 Kota Mojokerto')
-@section('meta_description', 'Daftar seluruh halaman website SMAN 1 Kota Mojokerto: profil, akademik, kesiswaan, SPMB, layanan, dan berita.')
+@section('meta_description', 'Daftar seluruh halaman website SMAN 1 Kota Mojokerto: profil, akademik, prestasi, SPMB, layanan, dan berita.')
 
 @section('content')
 <div class="page-hero">

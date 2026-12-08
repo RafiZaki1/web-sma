@@ -23,7 +23,7 @@ class BuildDemoSnapshot extends Command
     protected $description = 'Ekspor isi web (tanpa akun & data pribadi) ke file database untuk Vercel';
 
     /** Content tables published to the static site. */
-    private const TABLES = ['news', 'achievements', 'agendas', 'galleries', 'extracurriculars', 'spmb_tracks', 'teachers', 'settings', 'documents', 'fact_checks'];
+    private const TABLES = ['news', 'achievements', 'agendas', 'galleries', 'extracurriculars', 'spmb_tracks', 'teachers', 'settings', 'documents', 'fact_checks', 'menu_items'];
 
     public function handle(): int
     {
@@ -62,6 +62,8 @@ class BuildDemoSnapshot extends Command
                 }
             }
             unset($row);
+            // Migrasi sudah mengisi sebagian tabel (menu header); ganti dengan isi sumber.
+            $target->table($table)->delete();
             foreach (array_chunk($rows, 100) as $chunk) {
                 $target->table($table)->insert($chunk);
             }

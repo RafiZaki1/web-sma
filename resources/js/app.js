@@ -107,7 +107,23 @@ const initMotion = () => {
     counters.forEach((el) => countObserver.observe(el));
 };
 
+/** Gambar yang gagal dimuat (tautan luar mati, file terhapus) diganti logo sekolah. */
+const useFallbackImage = (img) => {
+    if (img.dataset.fallback) return;
+    img.dataset.fallback = '1';
+    img.removeAttribute('srcset');
+    img.classList.add('is-placeholder');
+    img.src = '/images/logo-smansa.webp';
+};
+document.addEventListener('error', (event) => {
+    if (event.target instanceof HTMLImageElement) useFallbackImage(event.target);
+}, true);
+
 document.addEventListener('DOMContentLoaded', () => {
+    // Gambar yang sudah gagal sebelum skrip ini jalan tidak memicu event lagi.
+    document.querySelectorAll('img[src]').forEach((img) => {
+        if (img.complete && img.naturalWidth === 0) useFallbackImage(img);
+    });
     // Setelah island Vue terpasang, lompat ulang ke #jangkar yang baru ada di dalamnya (mis. /spmb#simulasi).
     Promise.all(Object.entries(islands).map(([selector, loader]) => mountIsland(selector, loader))).then(() => {
         const id = decodeURIComponent(window.location.hash.slice(1));

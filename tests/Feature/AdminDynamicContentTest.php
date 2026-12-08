@@ -37,7 +37,7 @@ class AdminDynamicContentTest extends TestCase
             'level' => 'Provinsi', 'category' => 'Akademik', 'year' => 2026, 'image_url' => 'https://example.com/a.jpg',
         ])->assertRedirect('/admin/prestasi');
 
-        $this->get('/kesiswaan')->assertSee('Lomba Robotik Jatim');
+        $this->get('/prestasi')->assertSee('Lomba Robotik Jatim');
 
         $id = Achievement::firstOrFail()->id;
         $this->put("/admin/prestasi/{$id}", [

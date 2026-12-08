@@ -31,26 +31,42 @@
 </section>
 
 <!-- Quick Access Bar -->
+@php
+    $services = \App\Models\Setting::services();
+    $showKalender = \App\Models\Setting::get('show_kalender') !== '0';
+    $showUnduhan = \App\Models\Setting::get('show_unduhan') !== '0';
+    $quickCount = count(array_filter([$services['elearning'], $services['cbt'], $showKalender, $showUnduhan]));
+@endphp
+@if($quickCount)
 <nav class="quick" aria-label="Akses cepat layanan digital">
-    <div class="wrap">
+    <div class="wrap" style="--quick-count: {{ $quickCount }}">
+        @if($services['elearning'])
         <a href="{{ route('akademik') }}#layanan">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>
             <div><b>E-Learning</b><span>Materi dan tugas kelas</span></div>
         </a>
+        @endif
+        @if($services['cbt'])
         <a href="{{ route('akademik') }}#cbt">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 2.5 2.5L16 9"/></svg>
             <div><b>Ujian CBT</b><span>Masuk ke ruang ujian</span></div>
         </a>
-        <a href="{{ route('akademik') }}#kalender">
+        @endif
+        @if($showKalender)
+        <a href="{{ route('pengumuman') }}#kalender">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
             <div><b>Kalender akademik</b><span>Jadwal semester ini</span></div>
         </a>
+        @endif
+        @if($showUnduhan)
         <a href="{{ route('akademik') }}#unduhan">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg>
             <div><b>Unduhan</b><span>SK, jadwal, brosur</span></div>
         </a>
+        @endif
     </div>
 </nav>
+@endif
 
 <!-- Smansa dalam angka: angka asli dirender di HTML; animasi hitung naik hanya tambahan dari JS -->
 @php
@@ -222,7 +238,7 @@
         <div>
             <div class="head" data-reveal>
                 <h2>Prestasi terbaru</h2>
-                <a href="{{ route('kesiswaan') }}#prestasi" class="more-link">Semua prestasi &rarr;</a>
+                <a href="{{ route('prestasi') }}" class="more-link">Semua prestasi &rarr;</a>
             </div>
             <!-- Vue 3 Interactive Achievement Filter Island -->
             <div
@@ -235,7 +251,7 @@
         <div id="agenda">
             <div class="head" data-reveal>
                 <h2>Agenda</h2>
-                <a href="{{ route('akademik') }}#kalender" class="more-link">Kalender &rarr;</a>
+                <a href="{{ route('pengumuman') }}#kalender" class="more-link">Kalender &rarr;</a>
             </div>
             <div data-reveal style="--d: 120ms">
                 @include('partials.agenda-list', ['agendas' => $agendas, 'compact' => true])
@@ -252,7 +268,7 @@
                 <h2>Galeri kegiatan</h2>
                 <p class="lead">Klik foto untuk memperbesar dan melihat cerita di balik setiap kegiatan Smansa.</p>
             </div>
-            <a href="{{ route('kesiswaan') }}#ekskul" class="more-link">Kegiatan siswa &rarr;</a>
+            <a href="{{ route('ekskul') }}" class="more-link">Kegiatan siswa &rarr;</a>
         </div>
 
         <div

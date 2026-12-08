@@ -37,6 +37,8 @@ Route::prefix('admin')->group(function () {
 
         Route::get('/pengaturan', [SettingsController::class, 'edit'])->name('settings.edit');
         Route::put('/pengaturan', [SettingsController::class, 'update'])->name('settings.update');
+        Route::get('/tampilan', [SettingsController::class, 'editVisibility'])->name('visibility.edit');
+        Route::put('/tampilan', [SettingsController::class, 'updateVisibility'])->name('visibility.update');
 
         $resources = implode('|', array_keys(AdminResources::all()));
         Route::controller(ResourceController::class)
@@ -59,7 +61,12 @@ Route::controller(SchoolPortalController::class)->group(function () {
     Route::get('/profil', 'profil')->name('profil');
     Route::get('/akademik', 'akademik')->name('akademik');
     Route::get('/kesiswaan', 'kesiswaan')->name('kesiswaan');
+    Route::get('/ekstrakurikuler', 'ekskul')->name('ekskul');
+    Route::get('/humas', 'humas')->name('humas');
+    Route::get('/administrasi', 'administrasi')->name('administrasi');
     Route::get('/guru', 'guru')->name('guru');
+    Route::get('/prestasi', 'prestasi')->name('prestasi');
+    Route::get('/pengumuman', 'pengumuman')->name('pengumuman');
     Route::get('/berita', 'beritaIndex')->name('berita.index');
     Route::get('/berita/{slug}', 'beritaShow')->name('berita.show');
     Route::get('/spmb', 'spmb')->name('spmb');

@@ -19,7 +19,7 @@
         ['Simulasi jalur SPMB', 'Rekomendasi jalur dan dokumen dari data calon siswa.', route('spmb').'#simulasi'],
         ['Pencarian menyeluruh', 'Satu kotak cari untuk berita, guru, unduhan, agenda, dan halaman (Ctrl + K).', route('home')],
         ['Pusat unduhan', 'Dokumen PDF dengan ukuran dan tanggal terbit otomatis.', route('akademik').'#unduhan'],
-        ['Agenda & kalender', 'Kegiatan sekolah terurut dari yang terdekat.', route('akademik').'#kalender'],
+        ['Agenda & kalender', 'Kegiatan sekolah terurut dari yang terdekat.', route('pengumuman').'#kalender'],
         ['Data pendidik', 'Kartu guru per mapel dan tenaga kependidikan, bisa disaring.', route('guru')],
         ['E-Learning & CBT', 'Pintu masuk ke LMS dan ujian sekolah (tampilan demo).', route('akademik').'#layanan'],
         ['PPID & pengaduan', 'Keterbukaan informasi publik dan aduan anonim bernomor tiket.', route('ppid')],

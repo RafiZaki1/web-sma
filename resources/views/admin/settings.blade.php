@@ -25,7 +25,7 @@
                             <div style="flex:1;min-width:240px">
                                 @if(\App\Support\Uploads::enabled())
                                     <input type="file" id="{{ $key }}" name="{{ $key }}_file" accept="image/*">
-                                    <div class="hint">Upload foto baru (JPG/PNG/WebP, maks. 3 MB), atau ganti alamatnya di bawah.</div>
+                                    <div class="hint">Upload foto baru (JPG/PNG/WebP, maks. 8 MB), atau ganti alamatnya di bawah.</div>
                                 @else
                                     <div class="hint">Upload belum aktif di server ini (UPLOAD_DISK belum diatur). Tempel URL gambar di kolom sebelah.</div>
                                 @endif

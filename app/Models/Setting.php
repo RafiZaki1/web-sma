@@ -22,6 +22,13 @@ class Setting extends Model
      * Default null = diambil dari config/sekolah.php (lihat configDefaults()).
      */
     public const FIELDS = [
+        'service_elearning' => ['E-Learning', '1', 'switch'],
+        'service_cbt' => ['Ujian CBT', '1', 'switch'],
+        'service_konseling' => ['Konseling BK', '1', 'switch'],
+        'show_kalender' => ['Kalender akademik', '1', 'switch'],
+        'show_unduhan' => ['Unduhan', '1', 'switch'],
+        'header_title' => ['Nama sekolah di header', 'SMAN 1 Kota Mojokerto', 'text'],
+        'header_subtitle' => ['Tulisan kecil di bawah nama (header)', 'Sekolah Adiwiyata Nasional', 'text'],
         'principal_name' => ['Nama kepala sekolah', null, 'text'],
         'principal_role' => ['Jabatan kepala sekolah', null, 'text'],
         'principal_photo' => ['Foto kepala sekolah', '/images/kepala-sekolah.webp', 'image'],
@@ -40,7 +47,20 @@ class Setting extends Model
         'tiktok_url' => ['URL TikTok sekolah', null, 'url'],
         'youtube_url' => ['URL YouTube sekolah', null, 'url'],
         'facebook_url' => ['URL Facebook sekolah', null, 'url'],
-        'news_default_image' => ['Gambar default berita impor (URL)', '/images/logo-smansa.png', 'url'],
+        'news_default_image' => ['Gambar default berita impor', '/images/logo-smansa.png', 'image'],
+    ];
+
+    /** Isi halaman admin "Tampil / Sembunyikan": kelompok => [kunci switch => apa yang ikut tersembunyi]. */
+    public const VISIBILITY = [
+        'Layanan digital' => [
+            'service_elearning' => 'Kotak di beranda, kartu di halaman Kurikulum, serta tautannya di footer dan pencarian.',
+            'service_cbt' => 'Kotak di beranda, kartu di halaman Kurikulum, serta tautannya di footer dan pencarian.',
+            'service_konseling' => 'Kartu di halaman Kurikulum.',
+        ],
+        'Kotak lain di beranda' => [
+            'show_kalender' => 'Hanya kotaknya di beranda. Kalender tetap ada di halaman Pengumuman.',
+            'show_unduhan' => 'Hanya kotaknya di beranda. Daftar unduhan tetap ada di halaman Kurikulum.',
+        ],
     ];
 
     /** Nilai bawaan dari config/sekolah.php. Placeholder [[ISI]] dikosongkan. */
@@ -84,6 +104,18 @@ class Setting extends Model
         }
 
         return array_merge($defaults, array_filter($stored, fn ($v) => $v !== null && $v !== ''));
+    }
+
+    /** Layanan di beranda & halaman Akademik yang dinyalakan admin. */
+    public static function services(): array
+    {
+        $values = self::values();
+
+        return [
+            'elearning' => $values['service_elearning'] !== '0',
+            'cbt' => $values['service_cbt'] !== '0',
+            'konseling' => $values['service_konseling'] !== '0',
+        ];
     }
 
     public static function get(string $key): ?string

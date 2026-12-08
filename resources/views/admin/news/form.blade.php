@@ -32,10 +32,11 @@
             <div class="field">
                 <label for="category">Kategori</label>
                 <select id="category" name="category" required>
-                    @foreach(\App\Http\Controllers\Admin\NewsController::CATEGORIES as $cat)
+                    @foreach(\App\Http\Controllers\Admin\NewsController::categories($news->category) as $cat)
                         <option value="{{ $cat }}" @selected(old('category', $news->category) === $cat)>{{ $cat }}</option>
                     @endforeach
                 </select>
+                <div class="hint">Menentukan halaman Program tempat berita ikut tampil: Akademik → Kurikulum; Kesiswaan; Humas, Sekolah, Adiwiyata → Humas; Administrasi.</div>
             </div>
             <div class="field">
                 <label for="source">Sumber</label>
@@ -76,7 +77,7 @@
                 <label for="image">Upload gambar</label>
                 @if(\App\Support\Uploads::enabled())
                     <input type="file" id="image" name="image" accept="image/*">
-                    <div class="hint">JPG/PNG/WebP, maks. 3 MB.{{ $editing ? ' Kosongkan jika tidak diganti.' : '' }}</div>
+                    <div class="hint">JPG/PNG/WebP, maks. 8 MB.{{ $editing ? ' Kosongkan jika tidak diganti.' : '' }}</div>
                 @else
                     <div class="hint">Upload belum aktif di server ini (UPLOAD_DISK belum diatur). Tempel URL gambar di kolom sebelah.</div>
                 @endif

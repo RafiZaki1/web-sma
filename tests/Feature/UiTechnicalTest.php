@@ -18,7 +18,7 @@ class UiTechnicalTest extends TestCase
         Agenda::create(['title' => 'Kegiatan Mei', 'event_date' => now()->addYear()->setDate(now()->year + 1, 5, 2), 'time_range' => '08.00', 'location' => 'Aula', 'category' => 'Akademik']);
         $year = now()->year + 1;
 
-        $this->get('/akademik')->assertOk()
+        $this->get('/pengumuman')->assertOk()
             ->assertSeeInOrder(["Mei {$year}", 'Kegiatan Mei', "Desember {$year}", 'Rapat Desember'])
             ->assertSee("Des {$year}")
             ->assertDontSee('Dec')->assertDontSee('May ');
@@ -56,7 +56,7 @@ class UiTechnicalTest extends TestCase
         $this->seed();
 
         $this->get('/berita')->assertSee('Torehkan Rentetan Prestasi');
-        $this->get('/kesiswaan')->assertSee('Volleyball Tournament');
+        $this->get('/prestasi')->assertSee('Volleyball Tournament');
         $this->get('/')->assertSee('<div class="gallery"><figure', false);
     }
 }

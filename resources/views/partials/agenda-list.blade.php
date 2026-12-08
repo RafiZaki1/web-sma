@@ -21,7 +21,7 @@
 @if($agendas->isEmpty())
     <div class="empty-state">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
-        <p><b>Belum ada agenda dalam waktu dekat.</b> Kalender lengkap semester ini ada di halaman Akademik.</p>
+        <p><b>Belum ada agenda dalam waktu dekat.</b> Kalender pendidikan lengkap bisa diunduh di Pusat Unduhan.</p>
     </div>
 @else
 <ul class="agenda-cards {{ !empty($compact) ? 'is-compact' : '' }}" role="list">
@@ -33,6 +33,7 @@
             <small>{{ $agenda->event_date->translatedFormat('M Y') }}</small>
         </time>
         <div class="agenda-body">
+            <img class="agenda-photo{{ $agenda->image_url ? '' : ' is-placeholder' }}" src="{{ $agenda->image_url ?: '/images/logo-smansa.webp' }}" alt="{{ $agenda->image_url ? 'Foto '.$agenda->title : '' }}" loading="lazy" width="640" height="360">
             <div class="agenda-tags">
                 <span class="level">{{ $agenda->category }}</span>
                 @if($agenda->is_sample)@include('partials.sample-tag')@endif

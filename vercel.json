@@ -44,8 +44,7 @@
     "CACHE_STORE": "database",
     "QUEUE_CONNECTION": "sync",
     "APP_LOCALE": "id",
-    "APP_FALLBACK_LOCALE": "id",
-    "SITE_MODE": "prototype"
+    "APP_FALLBACK_LOCALE": "id"
   },
   "headers": [
     {
@@ -78,7 +77,7 @@
       ]
     },
     {
-      "source": "/(build|fonts|images)/(.*)",
+      "source": "/(build|fonts|images|uploads)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

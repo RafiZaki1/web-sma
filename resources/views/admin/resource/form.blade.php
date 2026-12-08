@@ -41,7 +41,7 @@
                     @case('select')
                         <label for="{{ $name }}">{{ $field['label'] }}</label>
                         <select id="{{ $name }}" name="{{ $name }}">
-                            @foreach($field['options'] as $optVal => $optLabel)
+                            @foreach($field['options'] instanceof \Closure ? $field['options']() : $field['options'] as $optVal => $optLabel)
                                 <option value="{{ $optVal }}" @selected((string) $value === (string) $optVal)>{{ $optLabel }}</option>
                             @endforeach
                         </select>
@@ -53,7 +53,7 @@
                             <div>
                                 @if(\App\Support\Uploads::enabled())
                                     <input type="file" id="{{ $name }}_file" name="{{ $name }}_file" accept="image/*">
-                                    <div class="hint">Upload JPG/PNG/WebP, maks. 3 MB.</div>
+                                    <div class="hint">Upload JPG/PNG/WebP, maks. 8 MB.</div>
                                 @else
                                     <div class="hint">Upload belum aktif di server ini (UPLOAD_DISK belum diatur). Tempel URL gambar di kolom sebelah.</div>
                                 @endif

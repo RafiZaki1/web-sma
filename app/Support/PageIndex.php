@@ -2,6 +2,8 @@
 
 namespace App\Support;
 
+use App\Models\Setting;
+
 /**
  * Daftar halaman publik: satu sumber untuk Peta Situs, sitemap.xml, dan pencarian halaman.
  * Setiap entri: [route, anchor, judul, kelompok, deskripsi singkat, kata kunci tambahan, prioritas sitemap].
@@ -15,6 +17,9 @@ class PageIndex
         ['berita.index', null, 'Berita', 'Utama', 'Kabar sekolah dan liputan media.', 'kabar artikel liputan', '0.9'],
         ['kontak', null, 'Kontak & Lokasi', 'Utama', 'Alamat, telepon, WhatsApp, email, peta, dan formulir kontak.', 'alamat telepon whatsapp email peta lokasi jam layanan', '0.7'],
 
+        ['prestasi', null, 'Prestasi', 'Utama', 'Prestasi akademik dan non akademik siswa.', 'juara lomba medali', '0.8'],
+        ['pengumuman', null, 'Pengumuman & Kalender', 'Utama', 'Pengumuman sekolah, agenda, dan kalender akademik.', 'pengumuman agenda kalender jadwal', '0.8'],
+
         ['profil', null, 'Profil Sekolah', 'Profil', 'Sejarah, lambang, visi misi, dan kepala sekolah.', 'tentang sejarah', '0.8'],
         ['profil', 'sejarah', 'Sejarah Sekolah', 'Profil', 'Perjalanan Smansa sejak 1981.', 'sejarah berdiri 1981', null],
         ['profil', 'visi-misi', 'Visi & Misi', 'Profil', 'Visi dan sepuluh misi sekolah.', 'visi misi tujuan', null],
@@ -23,15 +28,16 @@ class PageIndex
         ['guru', null, 'Data Pendidik & Tenaga Kependidikan', 'Profil', 'Daftar guru per mata pelajaran dan staf tata usaha.', 'guru pengajar tendik staf tu', '0.6'],
         ['sarpras', null, 'Sarana & Prasarana', 'Profil', 'Fasilitas belajar: laboratorium, perpustakaan, lapangan.', 'fasilitas laboratorium perpustakaan lab', '0.6'],
 
-        ['akademik', null, 'Akademik & Layanan Digital', 'Akademik', 'E-Learning, ujian CBT, kalender, dan unduhan.', 'kurikulum merdeka', '0.8'],
+        ['akademik', null, 'Akademik & Layanan Digital', 'Akademik', 'Kurikulum, layanan siswa, dan unduhan.', 'kurikulum merdeka', '0.8'],
         ['akademik', 'layanan', 'E-Learning', 'Akademik', 'Materi, tugas, dan kelas daring siswa.', 'elearning lms tugas materi kelas daring', null],
         ['akademik', 'cbt', 'Ujian CBT', 'Akademik', 'Ruang ujian berbasis komputer.', 'cbt ujian online asesmen pas pts', null],
-        ['akademik', 'kalender', 'Agenda & Kalender Akademik', 'Akademik', 'Jadwal kegiatan sekolah terdekat.', 'agenda kalender jadwal libur rapor ujian', null],
+        ['pengumuman', 'kalender', 'Agenda & Kalender Akademik', 'Akademik', 'Jadwal kegiatan sekolah terdekat.', 'agenda kalender jadwal libur rapor ujian', null],
         ['akademik', 'unduhan', 'Pusat Unduhan', 'Akademik', 'Kalender pendidikan, brosur SPMB, tata tertib, dan formulir.', 'unduh download dokumen pdf brosur formulir', null],
 
-        ['kesiswaan', null, 'Kesiswaan & Prestasi', 'Kesiswaan', 'Papan prestasi siswa dan ekstrakurikuler.', 'siswa', '0.8'],
-        ['kesiswaan', 'prestasi', 'Prestasi Siswa', 'Kesiswaan', 'Capaian lomba siswa dari yang terbaru.', 'juara lomba medali prestasi', null],
-        ['kesiswaan', 'ekskul', 'Ekstrakurikuler', 'Kesiswaan', 'Pilihan ekstrakurikuler olahraga, seni, keagamaan, dan ilmiah.', 'ekskul basket voli pramuka pmr', null],
+        ['kesiswaan', null, 'Kesiswaan', 'Program', 'Berita, agenda, dan dokumen pembinaan siswa.', 'siswa osis tata tertib', '0.7'],
+        ['ekskul', null, 'Ekstrakurikuler', 'Program', 'Pilihan ekstrakurikuler olahraga, seni, keagamaan, dan ilmiah.', 'ekskul siswa basket voli pramuka pmr', '0.8'],
+        ['humas', null, 'Humas', 'Program', 'Kabar sekolah dan saluran informasi masyarakat.', 'hubungan masyarakat liputan', '0.6'],
+        ['administrasi', null, 'Administrasi', 'Program', 'Layanan dan dokumen tata usaha.', 'tata usaha tu surat legalisir', '0.6'],
 
         ['ppid', null, 'PPID & Informasi Publik', 'Layanan', 'Daftar informasi publik dan formulir permohonan informasi.', 'ppid keterbukaan informasi publik rkas bos', '0.7'],
         ['pengaduan', null, 'Pengaduan & Aspirasi', 'Layanan', 'Sampaikan keluhan atau saran, boleh anonim.', 'aduan lapor perundungan bullying saran aspirasi', '0.5'],
@@ -47,6 +53,13 @@ class PageIndex
     /** Semua entri sebagai array asosiatif dengan URL relatif. */
     public static function all(): array
     {
+        $services = Setting::services();
+        $hidden = array_keys(array_filter([
+            'layanan' => ! $services['elearning'],
+            'cbt' => ! $services['cbt'],
+        ]));
+        $pages = array_filter(self::PAGES, fn ($p) => $p[0] !== 'akademik' || ! in_array($p[1], $hidden, true));
+
         return array_map(fn ($p) => [
             'route' => $p[0],
             'url' => route($p[0], [], false).($p[1] ? '#'.$p[1] : ''),
@@ -56,7 +69,7 @@ class PageIndex
             'keywords' => $p[5],
             'priority' => $p[6],
             'is_section' => $p[1] !== null,
-        ], self::PAGES);
+        ], array_values($pages));
     }
 
     /** Halaman yang cocok dengan kata kunci (judul, deskripsi, kata kunci). */

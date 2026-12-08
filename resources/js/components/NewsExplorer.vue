@@ -89,15 +89,20 @@ const props = defineProps({
     type: String,
     default: '',
   },
+  initialCategory: {
+    type: String,
+    default: '',
+  },
 });
 
-const selectedCategory = ref('Semua');
+const selectedCategory = ref(String(props.initialCategory || 'Semua'));
 const selectedSource = ref('Semua');
 const search = ref(String(props.initialQuery || ''));
 
 const categories = computed(() => {
   const set = new Set(['Semua']);
   props.initialNews.forEach((n) => set.add(n.category));
+  if (props.initialCategory) set.add(String(props.initialCategory));
   return Array.from(set);
 });
 

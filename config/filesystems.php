@@ -44,7 +44,8 @@ return [
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
-            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
+            // Relatif agar foto tetap tampil lewat localhost, 127.0.0.1, domain .test, atau HP.
+            'url' => '/storage',
             'visibility' => 'public',
             'throw' => false,
             'report' => false,

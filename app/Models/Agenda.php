@@ -16,6 +16,7 @@ class Agenda extends Model
         'source_url',
         'is_published',
         'is_sample',
+        'image_url',
     ];
 
     protected $casts = [

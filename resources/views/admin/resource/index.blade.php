@@ -5,6 +5,7 @@
 @php
     $statusVariant = ['Baru' => 'red', 'Diproses' => 'blue', 'Selesai' => 'green'];
     $subtitles = [
+        'menu' => 'Nama dan susunan menu di header website. Menghapus menu utama ikut menghapus submenunya.',
         'prestasi' => 'Daftar juara lomba siswa yang tampil di papan prestasi.',
         'guru' => 'Kartu pendidik di halaman Guru & Tendik.',
         'agenda' => 'Kegiatan sekolah yang tampil di kalender beranda.',

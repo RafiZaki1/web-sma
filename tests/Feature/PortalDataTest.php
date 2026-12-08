@@ -57,7 +57,7 @@ class PortalDataTest extends TestCase
         $this->assertDatabaseMissing('achievements', ['student_name' => 'Nadia Aulia & Dinda Saraswati']);
         $this->assertSame('Tim Voli Putri', Achievement::latestFirst()->first()->student_name);
 
-        $this->get('/kesiswaan')->assertOk()
+        $this->get('/prestasi')->assertOk()
             ->assertSee('1–4 September 2026')
             ->assertSee('Oktober 2025')
             ->assertSeeInOrder(['Volleyball Tournament', 'Lomba Film Pendek', 'Soekarno Run']);

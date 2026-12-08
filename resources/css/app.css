@@ -639,7 +639,7 @@ header {
 }
 .quick .wrap {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(var(--quick-count, 4), 1fr);
 }
 .quick a {
   display: flex;
@@ -3026,21 +3026,32 @@ html[data-mode="dark"] .form-alert.is-error { background: #3A1518; color: #FFD5D
 }
 @media (prefers-reduced-motion: reduce) { .marquee-pause { display: none; } }
 
-/* 4.1 Header di 1024–1200px: menu tetap satu baris, tombol tidak terlipat */
+/* 4.1 Header desktop: tujuh menu harus satu baris; di bawah 1100px pindah ke tombol menu */
 .nav-actions .btn, .menu a, .brand strong { white-space: nowrap; }
 .brand { min-width: 0; flex: none; }
-@media (max-width: 1200px) and (min-width: 981px) {
+@media (min-width: 981px) {
   .nav { gap: 14px; }
-  .brand span { display: none; }
   .brand strong { font-size: 16px; }
   .brand img { width: 46px; height: 40px; }
   .menu { gap: 0; font-size: 14px; }
   .menu a { padding: 8px 9px; }
+  .menu a::after { left: 9px; }
+  .menu a:hover::after, .menu a.active::after { width: calc(100% - 18px); }
   .btn-search-trigger span { display: none; }
   .btn-search-trigger { width: 40px; padding: 0; justify-content: center; }
   .nav-actions { gap: 8px; }
   .nav-actions .btn-sun { padding: 0 14px; }
 }
+@media (max-width: 1200px) and (min-width: 981px) {
+  .brand span { display: none; }
+}
+@media (max-width: 1099px) and (min-width: 981px) {
+  .menu, .nav-actions .btn-sun { display: none; }
+  .burger { display: block; }
+  .brand span { display: block; }
+}
+/* Daftar menu HP bisa lebih tinggi dari layar */
+.mobile-nav.open { max-height: calc(100vh - 190px); max-height: calc(100dvh - 190px); overflow-y: auto; overscroll-behavior: contain; }
 
 /* HP kecil: cari, mode gelap, dan menu harus muat di samping nama sekolah */
 @media (max-width: 400px) {
@@ -3728,3 +3739,29 @@ html[data-mode="dark"] .adm-drop { background: var(--sky); }
 .env-facts b { display: block; font-family: var(--display); font-size: 20px; color: var(--heading); line-height: 1.2; }
 .env-facts span { font-size: 13px; color: var(--muted); }
 .env-actions { display: flex; gap: 10px; flex-wrap: wrap; padding-top: 20px; }
+
+/* ===== Foto pada daftar prestasi ===== */
+.ach-media { position: relative; display: block; width: 72px; height: 72px; }
+.ach-photo { width: 72px; height: 72px; object-fit: cover; border-radius: 14px; }
+.ach-media .medal { position: absolute; right: -8px; bottom: -8px; width: 28px; height: 28px; font-size: 12px; border: 2px solid var(--paper); }
+.agenda-photo { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; margin-bottom: 10px; }
+.agenda-cards.is-compact .agenda-photo { float: right; width: 72px; aspect-ratio: 1; margin: 0 0 6px 10px; }
+img.is-placeholder { object-fit: contain !important; padding: 8px; background: var(--sky); }
+.agenda-photo.is-placeholder { aspect-ratio: 16 / 6; }
+.agenda-cards.is-compact .agenda-photo.is-placeholder { aspect-ratio: 1; }
+
+/* ===== Halaman pengumuman ===== */
+.announce-list { display: grid; gap: 56px; margin-top: 32px; }
+.announce-list > * { min-width: 0; }
+
+/* ===== Layanan yang bisa dimatikan admin: kolom mengikuti jumlah kartu ===== */
+.service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.service-grid > * { min-width: 0; }
+.service-card > .src, .service-card > .pill-leaf { align-self: flex-start; }
+.service-grid > :only-child { align-items: flex-start; }
+.service-grid > :only-child .btn-block { width: auto; }
+@media (max-width: 980px) {
+  .service-grid { grid-template-columns: 1fr; }
+  .service-grid > :only-child .btn-block { width: 100%; }
+  .quick a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}

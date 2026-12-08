@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\MenuItem;
 use App\Models\News;
 use App\Support\HtmlSanitizer;
 use App\Support\Search;
@@ -15,8 +16,14 @@ use Illuminate\View\View;
 
 class NewsController extends Controller
 {
-    public const CATEGORIES = ['Sekolah', 'Akademik', 'Kesiswaan', 'Prestasi', 'Adiwiyata', 'Pengumuman'];
+    public const CATEGORIES = ['Sekolah', 'Akademik', 'Kesiswaan', 'Prestasi', 'Adiwiyata', 'Pengumuman', 'Humas', 'Administrasi'];
     public const SOURCES = ['manual' => 'Redaksi Humas', 'instagram' => 'Instagram', 'media' => 'Liputan Media'];
+
+    /** Kategori bawaan, ditambah kategori dari submenu header. */
+    public static function categories(?string $current = null): array
+    {
+        return array_values(array_unique(array_filter([...self::CATEGORIES, ...MenuItem::newsCategories(), $current])));
+    }
 
     public function index(Request $request): View
     {
@@ -73,14 +80,14 @@ class NewsController extends Controller
     {
         $data = $request->validate([
             'title' => 'required|string|max:255',
-            'category' => ['required', Rule::in(self::CATEGORIES)],
+            'category' => ['required', Rule::in(self::categories($news?->category))],
             'source' => ['required', Rule::in(array_keys(self::SOURCES))],
             'excerpt' => 'required|string|max:500',
             'content' => 'required|string',
             'author' => 'required|string|max:120',
             'published_at' => 'required|date',
-            'image' => [$news || ! Uploads::enabled() ? 'nullable' : 'required_without:image_url', 'nullable', 'image', 'max:3072'],
-            'image_url' => [$news || Uploads::enabled() ? 'nullable' : 'required', 'nullable', 'string', 'max:500'],
+            'image' => [$news || ! Uploads::enabled() ? 'nullable' : 'required_without:image_url', 'nullable', 'image', 'max:8192'],
+            'image_url' => [$news || Uploads::enabled() ? 'nullable' : 'required', 'nullable', 'string', 'max:500', 'starts_with:/,https://'],
             'source_url' => 'nullable|url|max:1000',
             'image_credit' => 'nullable|string|max:255',
         ]);
@@ -89,7 +96,7 @@ class NewsController extends Controller
             if ($news) {
                 Uploads::delete($news->image_url);
             }
-            $data['image_url'] = Uploads::store($request->file('image'), 'news');
+            $data['image_url'] = Uploads::storeImage($request->file('image'), 'news');
         } elseif (empty($data['image_url'])) {
             unset($data['image_url']);
         }

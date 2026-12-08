@@ -43,6 +43,8 @@
                 'badge' => ($n = rescue(fn () => \App\Models\FactCheck::pending()->count(), 0, false)) ? $n.' antre' : null],
         ],
         'Sistem' => [
+            $res('menu', 'menu'),
+            ['label' => 'Tampil / Sembunyikan', 'href' => route('admin.visibility.edit'), 'icon' => 'sliders', 'on' => request()->routeIs('admin.visibility.*')],
             ['label' => 'Pengaturan Sekolah', 'href' => route('admin.settings.edit'), 'icon' => 'sliders', 'on' => request()->routeIs('admin.settings.*')],
             ['label' => 'Akun & Kata Sandi', 'href' => route('admin.password.edit'), 'icon' => 'key', 'on' => request()->routeIs('admin.password.*')],
             ['label' => 'Lihat Website', 'href' => route('home'), 'icon' => 'external', 'on' => false, 'external' => true],

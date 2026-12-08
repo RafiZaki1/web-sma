@@ -97,46 +97,38 @@
 </div>
 @endif
 
+@php($headerMenu = \App\Models\MenuItem::tree())
 <header>
     <div class="wrap nav">
         <a href="{{ route('home') }}" class="brand">
             <img src="/images/logo-smansa-sm.webp" alt="Logo SMAN 1 Kota Mojokerto" width="54" height="47">
             <div>
-                <strong>SMAN 1 Kota Mojokerto</strong>
-                <span>Sekolah Adiwiyata Nasional</span>
+                <strong>{{ $site['header_title'] }}</strong>
+                <span>{{ $site['header_subtitle'] }}</span>
             </div>
         </a>
 
         <nav class="menu" aria-label="Menu utama">
-            <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Beranda</a>
-            <div class="menu-item has-sub">
-                <a href="{{ route('profil') }}" class="{{ request()->routeIs('profil', 'guru', 'sarpras') ? 'active' : '' }}" @if(request()->routeIs('profil')) aria-current="page" @endif>Profil</a>
-                <button type="button" class="sub-toggle" aria-expanded="false" aria-controls="sub-profil">
-                    <span class="sr-only">Buka submenu Profil</span>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-                </button>
-                <ul class="submenu" id="sub-profil">
-                    <li><a href="{{ route('profil') }}#sejarah">Sejarah</a></li>
-                    <li><a href="{{ route('profil') }}#visi-misi">Visi &amp; Misi</a></li>
-                    <li><a href="{{ route('profil') }}#struktur">Struktur Organisasi</a></li>
-                    <li><a href="{{ route('sarpras') }}">Sarana Prasarana</a></li>
-                    <li><a href="{{ route('guru') }}">Data Pendidik</a></li>
-                </ul>
-            </div>
-            <a href="{{ route('akademik') }}" class="{{ request()->routeIs('akademik') ? 'active' : '' }}">Akademik</a>
-            <a href="{{ route('kesiswaan') }}" class="{{ request()->routeIs('kesiswaan') ? 'active' : '' }}">Kesiswaan</a>
-            <div class="menu-item has-sub">
-                <a href="{{ route('berita.index') }}" class="{{ request()->routeIs('berita.*', 'cek-fakta') ? 'active' : '' }}" @if(request()->routeIs('berita.index')) aria-current="page" @endif>Berita</a>
-                <button type="button" class="sub-toggle" aria-expanded="false" aria-controls="sub-berita">
-                    <span class="sr-only">Buka submenu Berita</span>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-                </button>
-                <ul class="submenu" id="sub-berita">
-                    <li><a href="{{ route('berita.index') }}">Berita Sekolah</a></li>
-                    <li><a href="{{ route('cek-fakta') }}" @if(request()->routeIs('cek-fakta')) aria-current="page" @endif>Cek Fakta &amp; Lapor Hoaks</a></li>
-                </ul>
-            </div>
-            <a href="{{ route('kontak') }}" class="{{ request()->routeIs('kontak') ? 'active' : '' }}">Kontak</a>
+            @foreach($headerMenu as $menu)
+                @php($subs = $menu->children->where('visibility', 'semua'))
+                @continue($menu->visibility !== 'semua')
+                @if($subs->isEmpty())
+                    <a href="{{ $menu->href() }}" class="{{ $menu->is_active ? 'active' : '' }}" @if($menu->isCurrent()) aria-current="page" @endif>{{ $menu->label }}</a>
+                @else
+                    <div class="menu-item has-sub">
+                        <a href="{{ $menu->href() }}" class="{{ $menu->is_active ? 'active' : '' }}" @if($menu->isCurrent()) aria-current="page" @endif>{{ $menu->label }}</a>
+                        <button type="button" class="sub-toggle" aria-expanded="false" aria-controls="sub-{{ $menu->id }}">
+                            <span class="sr-only">Buka submenu {{ $menu->label }}</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        </button>
+                        <ul class="submenu" id="sub-{{ $menu->id }}">
+                            @foreach($subs as $sub)
+                                <li><a href="{{ $sub->href() }}" @if($sub->isCurrent()) aria-current="page" @endif>{{ $sub->label }}</a></li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+            @endforeach
         </nav>
 
         <div class="nav-actions">
@@ -157,27 +149,16 @@
     </div>
 
     <nav class="mobile-nav" id="mobileNav" aria-label="Menu seluler">
-        <a href="{{ route('home') }}">Beranda</a>
-        <a href="{{ route('profil') }}">Profil Sekolah</a>
-        <div class="mobile-sub">
-            <a href="{{ route('profil') }}#sejarah">Sejarah</a>
-            <a href="{{ route('profil') }}#visi-misi">Visi &amp; Misi</a>
-            <a href="{{ route('profil') }}#struktur">Struktur Organisasi</a>
-            <a href="{{ route('sarpras') }}">Sarana Prasarana</a>
-            <a href="{{ route('guru') }}">Data Pendidik</a>
-        </div>
-        <a href="{{ route('akademik') }}">Akademik &amp; Layanan</a>
-        <a href="{{ route('kesiswaan') }}">Kesiswaan &amp; Prestasi</a>
-        <a href="{{ route('berita.index') }}">Berita Terbaru</a>
-        <div class="mobile-sub">
-            <a href="{{ route('cek-fakta') }}">Cek Fakta &amp; Lapor Hoaks</a>
-        </div>
-        <a href="{{ route('kontak') }}">Kontak &amp; Lokasi</a>
-        <div class="mobile-sub">
-            <a href="{{ route('ppid') }}">PPID &amp; Informasi Publik</a>
-            <a href="{{ route('pengaduan') }}">Pengaduan &amp; Aspirasi</a>
-            <a href="{{ route('alumni') }}">Layanan Alumni</a>
-        </div>
+        @foreach($headerMenu as $menu)
+            <a href="{{ $menu->href() }}">{{ $menu->label }}</a>
+            @if($menu->children->isNotEmpty())
+                <div class="mobile-sub">
+                    @foreach($menu->children as $sub)
+                        <a href="{{ $sub->href() }}">{{ $sub->label }}</a>
+                    @endforeach
+                </div>
+            @endif
+        @endforeach
         <a href="{{ route('spmb') }}" class="btn btn-sun">Info SPMB 2027</a>
     </nav>
 </header>
@@ -209,16 +190,19 @@
                     <li><a href="{{ route('profil') }}#struktur">Struktur Organisasi</a></li>
                     <li><a href="{{ route('sarpras') }}">Sarana Prasarana</a></li>
                     <li><a href="{{ route('guru') }}">Data Pendidik</a></li>
-                    <li><a href="{{ route('kesiswaan') }}#ekskul">Ekstrakurikuler</a></li>
-                    <li><a href="{{ route('kesiswaan') }}#prestasi">Prestasi Siswa</a></li>
+                    <li><a href="{{ route('ekskul') }}">Ekstrakurikuler</a></li>
+                    <li><a href="{{ route('prestasi') }}">Prestasi Siswa</a></li>
                 </ul>
             </div>
             <div>
                 <h2 class="foot-title">Layanan</h2>
                 <ul>
                     <li><a href="{{ route('spmb') }}">Informasi SPMB {{ config('sekolah.spmb.tahun') }}</a></li>
-                    <li><a href="{{ route('akademik') }}#layanan">E-Learning &amp; CBT</a></li>
-                    <li><a href="{{ route('akademik') }}#kalender">Kalender Akademik</a></li>
+                    @php($services = \App\Models\Setting::services())
+                    @if($services['elearning'] || $services['cbt'])
+                        <li><a href="{{ route('akademik') }}#layanan">{{ collect(['E-Learning' => $services['elearning'], 'CBT' => $services['cbt']])->filter()->keys()->join(' & ') }}</a></li>
+                    @endif
+                    <li><a href="{{ route('pengumuman') }}#kalender">Kalender Akademik</a></li>
                     <li><a href="{{ route('ppid') }}">PPID &amp; Informasi Publik</a></li>
                     <li><a href="{{ route('pengaduan') }}">Pengaduan &amp; Aspirasi</a></li>
                     <li><a href="{{ route('cek-fakta') }}">Cek Fakta &amp; Lapor Hoaks</a></li>
@@ -256,7 +240,7 @@
         </span>
         <span>Daftar</span>
     </a>
-    <a href="{{ route('kesiswaan') }}#ekskul" class="{{ request()->routeIs('kesiswaan') ? 'is-active' : '' }}" @if(request()->routeIs('kesiswaan')) aria-current="page" @endif>
+    <a href="{{ route('ekskul') }}" class="{{ request()->routeIs('ekskul') ? 'is-active' : '' }}" @if(request()->routeIs('ekskul')) aria-current="page" @endif>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
         <span>Ekskul</span>
     </a>

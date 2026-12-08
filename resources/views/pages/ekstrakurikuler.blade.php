@@ -1,37 +1,20 @@
 @extends('layouts.app')
 
-@section('title', 'Kesiswaan, Prestasi & Ekstrakurikuler — SMAN 1 Kota Mojokerto')
-@section('meta_description', 'Papan prestasi siswa SMAN 1 Kota Mojokerto dan pilihan ekstrakurikuler olahraga, seni, keagamaan, media, dan ilmiah.')
+@section('title', 'Ekstrakurikuler — SMAN 1 Kota Mojokerto')
+@section('meta_description', 'Pilihan ekstrakurikuler olahraga, seni, keagamaan, media, dan ilmiah di SMAN 1 Kota Mojokerto.')
 
 @section('content')
 <div class="page-hero">
     <div class="wrap">
         <div class="breadcrumb">
-            <a href="{{ route('home') }}">Beranda</a> &rsaquo; <span>Kesiswaan &amp; Prestasi</span>
+            <a href="{{ route('home') }}">Beranda</a> &rsaquo; <span>Ekstrakurikuler</span>
         </div>
-        <h1>Prestasi &amp; Ekstrakurikuler</h1>
+        <h1>Ekstrakurikuler</h1>
         <p>Ruang aktualisasi minat, bakat, olahraga, riset ilmiah, dan kepemimpinan siswa SMAN 1 Kota Mojokerto.</p>
     </div>
 </div>
 
-<section id="prestasi">
-    <div class="wrap">
-        <div class="head">
-            <div>
-                <h2>Papan Prestasi Siswa Smansa</h2>
-                <p class="lead">Capaian siswa dari yang terbaru, lengkap dengan waktu dan tingkat kompetisi.</p>
-            </div>
-        </div>
-
-        <!-- Vue 3 Interactive Achievement Filter Component -->
-        <div
-            id="vue-achievement-board"
-            data-prop-initial-achievements='@json($achievements)'
-        >@include('partials.achievement-list', ['achievements' => $achievements])</div>
-    </div>
-</section>
-
-<section id="ekskul" style="background:var(--sky)">
+<section id="ekskul">
     <div class="wrap">
         <div class="head" data-reveal>
             <div>
