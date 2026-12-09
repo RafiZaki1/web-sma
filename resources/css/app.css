@@ -3026,7 +3026,7 @@ html[data-mode="dark"] .form-alert.is-error { background: #3A1518; color: #FFD5D
 }
 @media (prefers-reduced-motion: reduce) { .marquee-pause { display: none; } }
 
-/* 4.1 Header desktop: tujuh menu harus satu baris; di bawah 1100px pindah ke tombol menu */
+/* 4.1 Header desktop: delapan menu harus satu baris; di bawah 1100px pindah ke tombol menu */
 .nav-actions .btn, .menu a, .brand strong { white-space: nowrap; }
 .brand { min-width: 0; flex: none; }
 @media (min-width: 981px) {
@@ -3044,6 +3044,13 @@ html[data-mode="dark"] .form-alert.is-error { background: #3A1518; color: #FFD5D
 }
 @media (max-width: 1200px) and (min-width: 981px) {
   .brand span { display: none; }
+}
+@media (max-width: 1239px) and (min-width: 1100px) {
+  .nav { gap: 8px; }
+  .menu { font-size: 13px; }
+  .menu a { padding: 8px 5px; }
+  .menu a::after { left: 5px; }
+  .menu a:hover::after, .menu a.active::after { width: calc(100% - 10px); }
 }
 @media (max-width: 1099px) and (min-width: 981px) {
   .menu, .nav-actions .btn-sun { display: none; }
