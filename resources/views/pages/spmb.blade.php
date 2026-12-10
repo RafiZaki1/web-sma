@@ -25,6 +25,7 @@
             <a href="#simulasi">Simulasi jalur</a>
             <a href="#helpdesk">Tanya panitia</a>
             <a href="#jadwal">Jadwal</a>
+            <a href="#tautan-resmi">Tautan SPMB Jatim</a>
             <a href="#alur">Alur pendaftaran</a>
         </nav>
     </div>
@@ -83,6 +84,57 @@
     </div>
 </section>
 
+@php
+    $spmbLinks = collect([
+        [
+            'title' => 'Portal Resmi SPMB Jatim',
+            'desc' => 'Situs resmi pendaftaran online, pemantauan hasil seleksi, dan informasi pengumuman SPMB Jawa Timur.',
+            'url' => $stats['spmb_portal_url'] ?? config('sekolah.layanan_digital.spmb_portal_url'),
+            'cta' => 'Buka spmbjatim.net',
+        ],
+        [
+            'title' => 'Pendaftaran & Pengambilan PIN',
+            'desc' => 'Akses pengambilan PIN calon murid baru, verifikasi nilai rapor, dan pemilihan jalur sekolah tujuan.',
+            'url' => $stats['spmb_daftar_url'] ?? '',
+            'cta' => 'Buka pendaftaran',
+        ],
+        [
+            'title' => 'Juknis & Ketentuan Resmi',
+            'desc' => 'Pelajari petunjuk teknis, persyaratan dokumen, serta ketentuan tiap jalur SPMB Jawa Timur terbaru.',
+            'url' => $stats['spmb_juknis_url'] ?? '',
+            'cta' => 'Lihat ketentuan',
+        ],
+        [
+            'title' => 'Dinas Pendidikan Prov. Jawa Timur',
+            'desc' => 'Portal resmi Dinas Pendidikan Provinsi Jawa Timur selaku penyelenggara SPMB SMA/SMK Negeri.',
+            'url' => $stats['spmb_dindik_url'] ?? '',
+            'cta' => 'Kunjungi Dindik Jatim',
+        ],
+    ])->filter(fn ($item) => filled($item['url']))->values();
+@endphp
+
+@if($spmbLinks->isNotEmpty())
+<section id="tautan-resmi" style="padding-top:0">
+    <div class="wrap">
+        <div class="head">
+            <div>
+                <h2>Tautan Resmi SPMB Jawa Timur</h2>
+                <p class="lead">Akses langsung laman pendaftaran, juknis, dan informasi resmi dari penyelenggara SPMB Provinsi Jawa Timur.</p>
+            </div>
+        </div>
+        <div class="grid-2" style="gap:16px">
+            @foreach($spmbLinks as $link)
+                <a href="{{ $link['url'] }}" target="_blank" rel="noopener" class="surface-card" style="display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;background:var(--paper)">
+                    <strong style="font-size:1.02rem;color:var(--heading)">{{ $link['title'] }}</strong>
+                    <p style="font-size:14px;color:var(--muted);margin:0;line-height:1.55">{{ $link['desc'] }}</p>
+                    <span style="margin-top:auto;padding-top:8px;font-size:13.5px;font-weight:700;color:var(--ink-2)">{{ $link['cta'] }} &nearr;</span>
+                </a>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
 <section id="alur" style="background:var(--sky)">
     <div class="wrap">
         <div class="head">
@@ -90,7 +142,7 @@
                 <h2>Alur Pendaftaran SPMB Jawa Timur</h2>
                 <p class="lead">Urutan tahapan mengacu SPMB 2026 dan akan disesuaikan dengan juknis {{ $spmb['tahun'] }}.</p>
             </div>
-            <a href="{{ config('sekolah.layanan_digital.spmb_portal_url') }}" target="_blank" rel="noopener" class="more-link">Portal spmbjatim.net<span class="sr-only"> (membuka tab baru)</span> &nearr;</a>
+            <a href="{{ $stats['spmb_portal_url'] ?? config('sekolah.layanan_digital.spmb_portal_url') }}" target="_blank" rel="noopener" class="more-link">Portal spmbjatim.net<span class="sr-only"> (membuka tab baru)</span> &nearr;</a>
         </div>
 
         <ol class="grid-3 steps-grid">

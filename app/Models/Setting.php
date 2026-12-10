@@ -51,6 +51,10 @@ class Setting extends Model
         'tiktok_url' => ['URL TikTok sekolah', null, 'url'],
         'youtube_url' => ['URL YouTube sekolah', null, 'url'],
         'facebook_url' => ['URL Facebook sekolah', null, 'url'],
+        'spmb_portal_url' => ['SPMB: Portal Resmi SPMB Jatim', 'https://spmbjatim.net/', 'url'],
+        'spmb_daftar_url' => ['SPMB: Link Pendaftaran & Pengambilan PIN', 'https://spmbjatim.net/', 'url'],
+        'spmb_juknis_url' => ['SPMB: Link Juknis & Ketentuan Resmi', 'https://spmbjatim.net/', 'url'],
+        'spmb_dindik_url' => ['SPMB: Portal Dinas Pendidikan Prov. Jawa Timur', 'https://dindik.jatimprov.go.id/', 'url'],
         'news_default_image' => ['Gambar default berita impor', '/images/logo-smansa.png', 'image'],
     ];
 

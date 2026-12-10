@@ -31,10 +31,44 @@ class SettingsController extends Controller
         return back()->with('status', 'Tampilan situs disimpan.');
     }
 
-    /** Isian halaman Pengaturan Sekolah. Switch tampil/sembunyi punya halaman sendiri. */
+    public function editSpmbLinks(): View
+    {
+        return view('admin.spmb-links', [
+            'values' => Setting::values(),
+            'fields' => $this->spmbLinkFields(),
+        ]);
+    }
+
+    public function updateSpmbLinks(Request $request): RedirectResponse
+    {
+        $rules = [];
+        foreach ($this->spmbLinkFields() as $key => $_) {
+            $rules[$key] = 'nullable|url|max:500';
+        }
+
+        $data = $request->validate($rules);
+        Setting::saveMany(array_map(fn ($v) => trim((string) ($v ?? '')), $data));
+
+        return back()->with('status', 'Link SPMB Jatim berhasil disimpan.');
+    }
+
+    /** Isian halaman Pengaturan Sekolah. Switch tampil/sembunyi & link SPMB punya halaman sendiri. */
     private function formFields(): array
     {
-        return array_filter(Setting::FIELDS, fn ($field) => $field[2] !== 'switch');
+        return array_filter(
+            Setting::FIELDS,
+            fn ($field, $key) => $field[2] !== 'switch' && ! str_starts_with($key, 'spmb_'),
+            ARRAY_FILTER_USE_BOTH
+        );
+    }
+
+    private function spmbLinkFields(): array
+    {
+        return array_filter(
+            Setting::FIELDS,
+            fn ($field, $key) => str_starts_with($key, 'spmb_'),
+            ARRAY_FILTER_USE_BOTH
+        );
     }
 
     public function update(Request $request): RedirectResponse

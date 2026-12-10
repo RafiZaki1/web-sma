@@ -69,11 +69,25 @@ class AdminDynamicContentTest extends TestCase
     public function test_settings_drive_public_pages(): void
     {
         $this->actingAs(User::factory()->create());
-        $this->put('/admin/pengaturan', ['principal_name' => 'Kepala Uji Coba', 'instagram_url' => 'https://instagram.com/smansa_uji'])->assertRedirect();
+        $this->put('/admin/pengaturan', [
+            'principal_name' => 'Kepala Uji Coba',
+            'instagram_url' => 'https://instagram.com/smansa_uji',
+        ])->assertRedirect();
+
+        $this->get('/admin/link-spmb')->assertOk()->assertSee('Link SPMB Jatim');
+        $this->put('/admin/link-spmb', [
+            'spmb_portal_url' => 'https://spmbjatim.net/portal-2027',
+            'spmb_daftar_url' => 'https://spmbjatim.net/daftar-pin',
+        ])->assertRedirect();
 
         $this->assertSame('Kepala Uji Coba', Setting::get('principal_name'));
         $this->get('/profil')->assertSee('Kepala Uji Coba');
         $this->get('/')->assertSee('https://instagram.com/smansa_uji', false);
+        $this->get('/spmb')
+            ->assertOk()
+            ->assertSee('Tautan Resmi SPMB Jawa Timur')
+            ->assertSee('https://spmbjatim.net/portal-2027', false)
+            ->assertSee('https://spmbjatim.net/daftar-pin', false);
     }
 
     public function test_hidden_news_is_not_public(): void

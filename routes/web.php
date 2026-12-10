@@ -53,6 +53,8 @@ Route::prefix('admin')->group(function () {
 
         Route::get('/pengaturan', [SettingsController::class, 'edit'])->name('settings.edit');
         Route::put('/pengaturan', [SettingsController::class, 'update'])->name('settings.update');
+        Route::get('/link-spmb', [SettingsController::class, 'editSpmbLinks'])->name('spmb-links.edit');
+        Route::put('/link-spmb', [SettingsController::class, 'updateSpmbLinks'])->name('spmb-links.update');
         Route::get('/tampilan', [SettingsController::class, 'editVisibility'])->name('visibility.edit');
         Route::put('/tampilan', [SettingsController::class, 'updateVisibility'])->name('visibility.update');
 

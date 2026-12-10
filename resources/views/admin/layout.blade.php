@@ -37,6 +37,7 @@
         'SPMB' => [
             $res('jalur-spmb', 'route'),
             $res('inbox-spmb', 'inbox') + ['badge' => $inboxNew ? $inboxNew.' baru' : null],
+            ['label' => 'Link SPMB Jatim', 'href' => route('admin.spmb-links.edit'), 'icon' => 'sliders', 'on' => request()->routeIs('admin.spmb-links.*')],
         ],
         'Layanan Publik' => [
             $res('ppid-masuk', 'inbox') + ['badge' => ($n = \App\Models\InformationRequest::where('status', 'Baru')->count()) ? $n.' baru' : null],
@@ -85,6 +86,39 @@
                 </ul>
             @endforeach
         </nav>
+        <script>
+        (() => {
+            const nav = document.querySelector('.sidebar-nav-scroll');
+            if (!nav) return;
+            const key = 'admin_sidebar_scroll';
+            const saved = sessionStorage.getItem(key);
+            if (saved !== null) {
+                nav.scrollTop = parseInt(saved, 10) || 0;
+            } else {
+                nav.querySelector('.sidebar-menu-btn.active')?.scrollIntoView({ block: 'nearest' });
+            }
+            const save = () => sessionStorage.setItem(key, String(nav.scrollTop));
+            nav.addEventListener('scroll', save, { passive: true });
+            nav.addEventListener('click', (e) => { if (e.target.closest('a')) save(); });
+
+            // Juga pertahankan posisi scroll halaman admin saat menyimpan/memperbarui di halaman yang sama.
+            const pageKey = 'admin_scroll_' + location.pathname;
+            const lastPathKey = 'admin_last_path';
+            const samePath = sessionStorage.getItem(lastPathKey) === location.pathname;
+            const savedY = sessionStorage.getItem(pageKey);
+            if (!location.hash && samePath && savedY !== null) {
+                const y = parseInt(savedY, 10) || 0;
+                if (y > 0) requestAnimationFrame(() => window.scrollTo(0, y));
+            }
+            sessionStorage.setItem(lastPathKey, location.pathname);
+            const savePage = () => {
+                sessionStorage.setItem(pageKey, String(window.scrollY || 0));
+                sessionStorage.setItem(lastPathKey, location.pathname);
+            };
+            window.addEventListener('pagehide', savePage);
+            document.addEventListener('submit', savePage, true);
+        })();
+        </script>
 
         <div class="sidebar-footer">
             <span class="sidebar-user-avatar" aria-hidden="true">{{ $initials ?: 'A' }}</span>
