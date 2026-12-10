@@ -4,14 +4,18 @@ namespace App\Http\Controllers;
 
 use App\Models\Achievement;
 use App\Models\Agenda;
+use App\Models\Announcement;
 use App\Models\Document;
 use App\Models\Extracurricular;
 use App\Models\Gallery;
+use App\Models\HeroSlide;
 use App\Models\News;
 use App\Models\Setting;
 use App\Models\SpmbInquiry;
 use App\Models\SpmbTrack;
 use App\Models\Teacher;
+use App\Support\CampusMap\DenahData;
+use App\Support\CampusMap\MapRoutingService;
 use App\Support\PageIndex;
 use App\Support\Search;
 use App\Support\Sekolah;
@@ -36,7 +40,7 @@ class SchoolPortalController extends Controller
         return array_merge(Setting::values(), ['extracurricular_count' => (string) Extracurricular::count()]);
     }
 
-    public function home(): View
+    public function home(MapRoutingService $routing): View
     {
         $featuredNews = News::headline();
         $sideNews = News::published()->where('id', '!=', optional($featuredNews)->id)
@@ -50,13 +54,28 @@ class SchoolPortalController extends Controller
         $galleries = Gallery::orderByDesc('taken_at')->orderByDesc('id')->take(12)->get();
         $spmbTracks = SpmbTrack::all();
 
+        $initialRoute = $routing->calculateRoute('pos-penjagaan', 'ruang-guru');
+        $mapConfig = [
+            'imageUrl' => DenahData::IMAGE_URL,
+            'width' => DenahData::IMAGE_WIDTH,
+            'height' => DenahData::IMAGE_HEIGHT,
+            'categories' => DenahData::categories(),
+            'rooms' => DenahData::rooms(),
+            'routeEndpoint' => route('api.denah.route'),
+            'initialFrom' => $initialRoute['origin']['slug'],
+            'initialTo' => $initialRoute['destination']['slug'],
+            'initialRoute' => $initialRoute,
+        ];
+
         return view('pages.home', [
             'stats' => $this->schoolStats(),
+            'heroSlides' => HeroSlide::activeForHome(),
             'featuredNews' => $featuredNews,
             'sideNews' => $sideNews,
             'achievements' => $achievements,
             'agendas' => $agendas,
             'galleries' => $galleries,
+            'mapConfig' => $mapConfig,
             'spmbTracks' => $spmbTracks,
         ]);
     }
@@ -153,11 +172,22 @@ class SchoolPortalController extends Controller
 
     public function pengumuman(): View
     {
+        $graduationEnabled = Setting::get('show_kelulusan') === '1';
+        $announcements = \Illuminate\Support\Facades\Schema::hasTable('announcements')
+            ? Announcement::published()->take(60)->get()
+            : collect();
+
         return view('pages.pengumuman', [
             'stats' => $this->schoolStats(),
-            'announcements' => News::published()->where('category', 'Pengumuman')
-                ->orderByDesc('published_at')->orderByDesc('id')->take(12)->get(News::LIST_COLUMNS),
+            'announcements' => $announcements,
             'agendas' => $this->upcomingAgendas(),
+            'graduationConfig' => [
+                'enabled' => $graduationEnabled,
+                'title' => Setting::get('kelulusan_title') ?: 'Cek Kelulusan Siswa',
+                'year' => Setting::get('kelulusan_year') ?: '2025/2026',
+                'note' => Setting::get('kelulusan_note') ?: 'Masukkan nama lengkap dan NIS Anda untuk melihat status kelulusan resmi dari sekolah.',
+                'endpoint' => route('api.kelulusan.check'),
+            ],
         ]);
     }
 
@@ -242,6 +272,7 @@ class SchoolPortalController extends Controller
         return view('pages.berita.index', [
             'stats' => $this->schoolStats(),
             'allNews' => $news,
+            'galleries' => Gallery::orderByDesc('taken_at')->orderByDesc('id')->take(12)->get(),
             'category' => $category,
             'query' => mb_substr(trim((string) $request->query('q', '')), 0, 80),
         ]);

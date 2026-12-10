@@ -154,7 +154,7 @@ select{appearance:none;padding-right:40px;background-image:url("data:image/svg+x
 .hint{margin-top:6px;color:var(--app-muted);font-size:13px}
 .err{margin-top:6px;color:var(--app-danger-text);font-size:13px;font-weight:600}
 .readonly{padding:11px 14px;border-radius:var(--app-radius);background:var(--app-fill);white-space:pre-wrap}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
 .span-all{grid-column:1/-1}
 @media(max-width:700px){.grid2{grid-template-columns:1fr}}
 .form-card{max-width:980px}

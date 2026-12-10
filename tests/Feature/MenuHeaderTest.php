@@ -26,7 +26,7 @@ class MenuHeaderTest extends TestCase
 
     public function test_header_shows_default_menu_in_order(): void
     {
-        $this->get('/')->assertOk()->assertSeeInOrder(['aria-label="Menu utama"', '>Beranda<', '>Profil<', '>Prestasi<', '>Pengumuman<', '>Berita<', '>Program<', '>Kontak<'], false);
+        $this->get('/')->assertOk()->assertSeeInOrder(['aria-label="Menu utama"', '>Beranda<', '>Profil<', '>Prestasi<', '>Pengumuman<', '>Berita<', '>Program<', '>Ekstrakurikuler<', '>Kontak<'], false);
     }
 
     public function test_admin_can_open_menu_pages_and_rename_a_menu(): void
@@ -123,11 +123,24 @@ class MenuHeaderTest extends TestCase
         $program = MenuItem::where('label', 'Program')->firstOrFail();
         $children = MenuItem::where('parent_id', $program->id)->orderBy('sort_order')->get();
 
-        $this->assertSame(['Kurikulum', 'Kesiswaan', 'Humas', 'Administrasi', 'Ekstrakurikuler'], $children->pluck('label')->all());
+        $this->assertSame(['Kurikulum', 'Kesiswaan', 'Humas', 'Administrasi'], $children->pluck('label')->all());
         $this->assertSame($children->count(), $children->map->href()->unique()->count());
         foreach ($children as $child) {
             $this->get($child->href())->assertOk();
         }
+    }
+
+    public function test_migration_moves_ekskul_from_submenu_to_main_menu(): void
+    {
+        $program = MenuItem::where('label', 'Program')->firstOrFail();
+        $ekskul = MenuItem::where('page', 'ekskul')->firstOrFail();
+        $ekskul->update(['parent_id' => $program->id, 'sort_order' => 70]);
+
+        (require database_path('migrations/2026_12_09_000000_move_ekskul_to_main_menu.php'))->up();
+
+        $this->assertNull($ekskul->fresh()->parent_id);
+        $this->assertSame(1, MenuItem::where('page', 'ekskul')->count());
+        $this->get('/')->assertSeeInOrder(['aria-label="Menu utama"', '>Program<', '>Ekstrakurikuler<', '>Kontak<'], false);
     }
 
     public function test_news_appears_on_the_page_matching_its_category(): void

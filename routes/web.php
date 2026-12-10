@@ -3,10 +3,13 @@
 use App\Admin\AdminResources;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\GraduationController as AdminGraduationController;
 use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Admin\ResourceController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\CronController;
+use App\Http\Controllers\DenahController;
+use App\Http\Controllers\GraduationCheckController;
 use App\Http\Controllers\PublicServiceController;
 use App\Http\Controllers\SchoolPortalController;
 use App\Http\Controllers\SitemapController;
@@ -33,6 +36,15 @@ Route::prefix('admin')->group(function () {
 
         // Halaman moderasi; datanya diambil dari /api/admin/* (routes/api.php).
         Route::view('/cek-fakta', 'admin.factcheck')->name('factcheck');
+
+        Route::prefix('kelulusan')->name('kelulusan.')->group(function () {
+            Route::get('/', [AdminGraduationController::class, 'index'])->name('index');
+            Route::put('/pengaturan', [AdminGraduationController::class, 'updateSettings'])->name('settings');
+            Route::post('/impor', [AdminGraduationController::class, 'import'])->name('import');
+            Route::get('/template', [AdminGraduationController::class, 'template'])->name('template');
+            Route::delete('/kosongkan', [AdminGraduationController::class, 'clear'])->name('clear');
+            Route::delete('/{record}', [AdminGraduationController::class, 'destroy'])->whereNumber('record')->name('destroy');
+        });
 
         Route::get('/pengaduan-lampiran/{id}', [PublicServiceController::class, 'attachment'])->whereNumber('id')->name('complaint.attachment');
 
@@ -97,6 +109,10 @@ Route::controller(PublicServiceController::class)->group(function () {
 });
 
 Route::view('/cek-fakta', 'pages.cek-fakta')->name('cek-fakta');
+
+Route::get('/denah', [DenahController::class, 'index'])->name('denah');
+Route::get('/api/denah/rute', [DenahController::class, 'route'])->name('api.denah.route');
+Route::post('/api/kelulusan/cek', [GraduationCheckController::class, 'check'])->middleware('throttle:20,1')->name('api.kelulusan.check');
 
 Route::get('/sitemap.xml', [SitemapController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');

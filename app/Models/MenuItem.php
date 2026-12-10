@@ -69,8 +69,8 @@ class MenuItem extends Model
             ['Kesiswaan', 'kesiswaan'],
             ['Humas', 'humas'],
             ['Administrasi', 'administrasi'],
-            ['Ekstrakurikuler', 'ekskul'],
         ]],
+        ['Ekstrakurikuler', 'ekskul'],
         ['Kontak', 'kontak', [
             ['PPID & Informasi Publik', 'ppid', 'hp'],
             ['Pengaduan & Aspirasi', 'pengaduan', 'hp'],

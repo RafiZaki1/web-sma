@@ -23,9 +23,13 @@
         ],
         'Kelola Konten' => [
             ['label' => 'Berita', 'href' => route('admin.news.index'), 'icon' => 'news', 'on' => request()->routeIs('admin.news.*')],
+            $res('pengumuman', 'alert'),
             $res('prestasi', 'trophy'),
             $res('guru', 'users'),
             $res('agenda', 'calendar'),
+            ['label' => 'Cek Kelulusan', 'href' => route('admin.kelulusan.index'), 'icon' => 'check', 'on' => request()->routeIs('admin.kelulusan.*'),
+                'badge' => \App\Models\Setting::get('show_kelulusan') === '1' ? 'ON' : null],
+            $res('slider-hero', 'image'),
             $res('galeri', 'image'),
             $res('ekskul', 'run'),
             $res('dokumen', 'file'),

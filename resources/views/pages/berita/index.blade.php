@@ -25,4 +25,22 @@
         >@include('partials.news-grid', ['news' => $category === '' ? $allNews : $allNews->where('category', $category)])</div>
     </div>
 </section>
+
+<!-- Galeri Kegiatan (dipindahkan ke halaman Berita) -->
+<section id="galeri" style="padding-top:0">
+    <div class="wrap">
+        <div class="head" data-reveal>
+            <div>
+                <h2>Galeri kegiatan</h2>
+                <p class="lead">Klik foto untuk memperbesar dan melihat cerita di balik setiap kegiatan Smansa.</p>
+            </div>
+            <a href="{{ route('ekskul') }}" class="more-link">Kegiatan siswa &rarr;</a>
+        </div>
+
+        <div
+            id="vue-gallery-lightbox" data-reveal
+            data-prop-initial-galleries='@json($galleries)'
+        ><div class="gallery">@foreach($galleries as $g)<figure class="{{ $g->grid_class }}"><img src="{{ $g->image_url }}" alt="{{ $g->title }}" loading="lazy" width="800" height="600"><figcaption>{{ $g->title }}</figcaption></figure>@endforeach</div></div>
+    </div>
+</section>
 @endsection
