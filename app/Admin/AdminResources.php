@@ -101,6 +101,7 @@ class AdminResources
                     'published_at' => ['type' => 'date', 'label' => 'Tanggal pengumuman', 'rules' => 'required|date', 'default' => date('Y-m-d')],
                     'body' => ['type' => 'textarea', 'label' => 'Isi pengumuman', 'rules' => 'required|string|max:5000', 'hint' => 'Tulis informasi lengkap (waktu, tempat, ketentuan, dll.) agar langsung terbaca di papan pengumuman.'],
                     'attachment_url' => ['type' => 'file', 'label' => 'Lampiran surat edaran (opsional)', 'rules' => 'nullable', 'dir' => 'pengumuman', 'hint' => 'Bisa unggah PDF/gambar surat edaran resmi. Kosongkan bila tidak ada lampiran.'],
+                    'link_url' => ['type' => 'url', 'label' => 'Link tautan / redirect (opsional)', 'rules' => 'nullable|url|max:500', 'hint' => 'Tempel URL jika pengumuman ini mengarah ke halaman lain (misal formulir, portal kelulusan, atau info resmi).'],
                     'is_pinned' => ['type' => 'select', 'label' => 'Prioritas tampilan', 'options' => ['0' => 'Normal', '1' => 'Sematkan paling atas (Penting)'], 'rules' => 'required|boolean', 'default' => 0],
                     'is_published' => ['type' => 'select', 'label' => 'Status', 'options' => ['1' => 'Tampil di website', '0' => 'Disembunyikan'], 'rules' => 'required|boolean', 'default' => 1],
                 ],

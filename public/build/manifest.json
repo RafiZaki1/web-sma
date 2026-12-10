@@ -33,7 +33,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-DfD0y_8K.js",
+    "file": "assets/app-bpux37Qq.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -103,7 +103,7 @@
     ]
   },
   "resources/js/components/GraduationChecker.vue": {
-    "file": "assets/GraduationChecker-CBAx85TO.js",
+    "file": "assets/GraduationChecker-DuSvCAub.js",
     "name": "GraduationChecker",
     "src": "resources/js/components/GraduationChecker.vue",
     "isDynamicEntry": true,
@@ -112,7 +112,7 @@
       "__plugin-vue_export-helper-DlAUqK2U.js"
     ],
     "css": [
-      "assets/GraduationChecker-B8_DQNU9.css"
+      "assets/GraduationChecker-CuqGrIm8.css"
     ]
   },
   "resources/js/components/NewsExplorer.vue": {

@@ -6,6 +6,7 @@ use App\Models\GraduationRecord;
 use App\Models\Setting;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Schema;
 
 class GraduationCheckController extends Controller
@@ -16,6 +17,22 @@ class GraduationCheckController extends Controller
             return response()->json([
                 'message' => 'Layanan cek kelulusan saat ini belum dibuka.',
             ], 403);
+        }
+
+        $openAtRaw = (string) (Setting::get('kelulusan_open_at') ?? '');
+        if ($openAtRaw !== '') {
+            try {
+                $openAt = Carbon::parse($openAtRaw, 'Asia/Jakarta');
+                if (Carbon::now('Asia/Jakarta')->lt($openAt)) {
+                    $label = $openAt->locale('id')->translatedFormat('d F Y \p\u\k\u\l H:i').' WIB';
+
+                    return response()->json([
+                        'message' => "Pengumuman kelulusan baru dibuka pada {$label}.",
+                    ], 403);
+                }
+            } catch (\Throwable) {
+                // Abaikan format tanggal tidak valid.
+            }
         }
 
         $validated = $request->validate([

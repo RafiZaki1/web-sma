@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 
 const props = defineProps({
     config: {
@@ -13,6 +13,53 @@ const nis = ref('');
 const loading = ref(false);
 const errorMsg = ref('');
 const result = ref(null);
+
+// Hitung mundur disinkronkan dengan waktu server agar tidak terpengaruh jam perangkat yang meleset.
+const targetMs = props.config.openAtIso ? Date.parse(props.config.openAtIso) : null;
+const clockOffsetMs = props.config.serverNowMs ? props.config.serverNowMs - Date.now() : 0;
+const nowMs = ref(Date.now() + clockOffsetMs);
+let countdownTimer = null;
+
+const remainingMs = computed(() => {
+    if (!targetMs || Number.isNaN(targetMs)) return 0;
+    return Math.max(0, targetMs - nowMs.value);
+});
+
+const isLocked = computed(() => remainingMs.value > 0);
+
+const countdownParts = computed(() => {
+    const totalSeconds = Math.floor(remainingMs.value / 1000);
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+    const pad = (n) => String(n).padStart(2, '0');
+    return {
+        days: pad(days),
+        hours: pad(hours),
+        minutes: pad(minutes),
+        seconds: pad(seconds),
+    };
+});
+
+onMounted(() => {
+    if (isLocked.value) {
+        countdownTimer = setInterval(() => {
+            nowMs.value = Date.now() + clockOffsetMs;
+            if (!isLocked.value && countdownTimer) {
+                clearInterval(countdownTimer);
+                countdownTimer = null;
+            }
+        }, 1000);
+    }
+});
+
+onBeforeUnmount(() => {
+    if (countdownTimer) {
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+    }
+});
 
 function csrfToken() {
     return document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
@@ -73,7 +120,59 @@ function printCard() {
 
 <template>
     <div class="grad-wrap">
-        <div class="grad-panel">
+        <!-- Kotak Hitung Mundur sebelum jadwal buka tiba -->
+        <div v-if="isLocked" class="grad-countdown" role="timer" aria-live="polite">
+            <div class="grad-cd-head">
+                <span class="grad-cd-badge">Pengumuman Kelulusan Terjadwal</span>
+                <h3>Cek kelulusan akan dibuka dalam</h3>
+                <p v-if="config.openAtLabel">
+                    Dibuka otomatis pada <strong>{{ config.openAtLabel }}</strong>
+                </p>
+            </div>
+
+            <div class="grad-cd-grid">
+                <div class="grad-cd-box">
+                    <span class="grad-cd-num">{{ countdownParts.days }}</span>
+                    <span class="grad-cd-unit">Hari</span>
+                </div>
+                <div class="grad-cd-box">
+                    <span class="grad-cd-num">{{ countdownParts.hours }}</span>
+                    <span class="grad-cd-unit">Jam</span>
+                </div>
+                <div class="grad-cd-box">
+                    <span class="grad-cd-num">{{ countdownParts.minutes }}</span>
+                    <span class="grad-cd-unit">Menit</span>
+                </div>
+                <div class="grad-cd-box">
+                    <span class="grad-cd-num">{{ countdownParts.seconds }}</span>
+                    <span class="grad-cd-unit">Detik</span>
+                </div>
+            </div>
+
+            <p class="grad-cd-foot">
+                Siapkan <strong>Nama Lengkap</strong> dan <strong>NIS</strong> Anda. Form cek kelulusan akan muncul otomatis saat hitungan mundur berakhir.
+            </p>
+        </div>
+
+        <template v-else>
+            <!-- Jika admin menempelkan link portal cek kelulusan eksternal -->
+            <div v-if="config.externalUrl" class="grad-ext-card">
+                <div class="grad-ext-copy">
+                    <span class="grad-ext-badge">Pengumuman Dibuka</span>
+                    <h3>Portal Cek Kelulusan Resmi</h3>
+                    <p>Klik tombol di samping untuk membuka halaman cek kelulusan yang disediakan sekolah.</p>
+                </div>
+                <a
+                    :href="config.externalUrl"
+                    target="_blank"
+                    rel="noopener"
+                    class="btn btn-sun grad-ext-btn"
+                >
+                    Buka Halaman Cek Kelulusan ↗
+                </a>
+            </div>
+
+            <div v-if="config.hasRecords || !config.externalUrl" class="grad-panel">
             <form class="grad-form" @submit.prevent="submitCheck" novalidate>
                 <div class="grad-field">
                     <label for="grad-name">Nama Lengkap Siswa</label>
@@ -156,6 +255,7 @@ function printCard() {
                 <button type="button" class="btn btn-line" @click="resetSearch">Cek Siswa Lain</button>
             </div>
         </div>
+        </template>
     </div>
 </template>
 
@@ -163,6 +263,160 @@ function printCard() {
 .grad-wrap {
     display: grid;
     gap: 24px;
+}
+
+.grad-countdown {
+    background: linear-gradient(135deg, #0E1F45 0%, #1D4691 65%, #2453A8 100%);
+    color: #ffffff;
+    border-radius: 20px;
+    padding: 28px 24px;
+    box-shadow: 0 14px 36px rgba(14, 31, 69, 0.2);
+    display: grid;
+    gap: 20px;
+    text-align: center;
+}
+
+.grad-cd-head {
+    display: grid;
+    gap: 6px;
+    justify-items: center;
+}
+
+.grad-cd-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(255, 210, 26, 0.18);
+    border: 1px solid rgba(255, 210, 26, 0.45);
+    color: #FFD21A;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.grad-cd-head h3 {
+    margin: 4px 0 0;
+    color: #ffffff;
+    font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+    font-weight: 800;
+}
+
+.grad-cd-head p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.grad-cd-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 128px));
+    justify-content: center;
+    gap: 12px;
+}
+
+@media (max-width: 560px) {
+    .grad-countdown {
+        padding: 22px 16px;
+    }
+    .grad-cd-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+    }
+}
+
+.grad-cd-box {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(6px);
+    border-radius: 14px;
+    padding: 14px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.grad-cd-num {
+    font-size: clamp(1.6rem, 4vw, 2.35rem);
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: #FFD21A;
+}
+
+.grad-cd-unit {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.grad-cd-foot {
+    margin: 0;
+    font-size: 0.84rem;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.grad-ext-card {
+    background: linear-gradient(135deg, #0E1F45 0%, #1D4691 75%);
+    color: #ffffff;
+    border-radius: 18px;
+    padding: 22px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    box-shadow: 0 12px 30px rgba(14, 31, 69, 0.18);
+}
+
+.grad-ext-copy {
+    display: grid;
+    gap: 5px;
+    min-width: 0;
+}
+
+.grad-ext-badge {
+    justify-self: start;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(255, 210, 26, 0.18);
+    border: 1px solid rgba(255, 210, 26, 0.45);
+    color: #FFD21A;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.grad-ext-copy h3 {
+    margin: 2px 0 0;
+    color: #ffffff;
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.grad-ext-copy p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.86);
+}
+
+.grad-ext-btn {
+    white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+    .grad-ext-card {
+        padding: 18px 16px;
+    }
+    .grad-ext-btn {
+        width: 100%;
+        justify-content: center;
+    }
 }
 
 .grad-panel {

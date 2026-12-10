@@ -173,6 +173,15 @@ class SchoolPortalController extends Controller
     public function pengumuman(): View
     {
         $graduationEnabled = Setting::get('show_kelulusan') === '1';
+        $openAtRaw = (string) (Setting::get('kelulusan_open_at') ?? '');
+        $openAt = null;
+        if ($openAtRaw !== '') {
+            try {
+                $openAt = \Illuminate\Support\Carbon::parse($openAtRaw, 'Asia/Jakarta');
+            } catch (\Throwable) {
+                $openAt = null;
+            }
+        }
         $announcements = \Illuminate\Support\Facades\Schema::hasTable('announcements')
             ? Announcement::published()->take(60)->get()
             : collect();
@@ -187,6 +196,13 @@ class SchoolPortalController extends Controller
                 'year' => Setting::get('kelulusan_year') ?: '2025/2026',
                 'note' => Setting::get('kelulusan_note') ?: 'Masukkan nama lengkap dan NIS Anda untuk melihat status kelulusan resmi dari sekolah.',
                 'endpoint' => route('api.kelulusan.check'),
+                'openAtIso' => $openAt?->toIso8601String(),
+                'openAtLabel' => $openAt ? $openAt->locale('id')->translatedFormat('d F Y \p\u\k\u\l H:i').' WIB' : null,
+                'serverNowMs' => \Illuminate\Support\Carbon::now('Asia/Jakarta')->getTimestampMs(),
+                'externalUrl' => trim((string) (Setting::get('kelulusan_external_url') ?? '')),
+                'hasRecords' => \Illuminate\Support\Facades\Schema::hasTable('graduation_records')
+                    ? \App\Models\GraduationRecord::query()->exists()
+                    : false,
             ],
         ]);
     }

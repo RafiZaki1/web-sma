@@ -24,6 +24,7 @@ class Announcement extends Model
         'published_at',
         'body',
         'attachment_url',
+        'link_url',
         'is_pinned',
         'is_published',
     ];

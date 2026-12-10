@@ -257,6 +257,47 @@ class HeroCarouselAndGraduationTest extends TestCase
             ->assertOk()
             ->assertSee('NIS,Nama,Kelas,Alamat,Status');
 
+        // 6) Jadwal hitung mundur di masa depan mengunci API cek kelulusan sampai waktunya tiba.
+        $future = now('Asia/Jakarta')->addDays(10)->setTime(0, 0);
+        $this->actingAs($admin)
+            ->put('/admin/kelulusan/pengaturan', [
+                'show_kelulusan' => '1',
+                'kelulusan_title' => 'Cek Kelulusan Siswa',
+                'kelulusan_year' => '2025/2026',
+                'kelulusan_open_at' => $future->format('Y-m-d\TH:i'),
+                'kelulusan_note' => 'Tunggu jadwal buka.',
+            ])
+            ->assertRedirect();
+
+        $this->get('/pengumuman')
+            ->assertOk()
+            ->assertSee('openAtIso')
+            ->assertSee($future->format('Y-m-d'));
+
+        $this->postJson('/api/kelulusan/cek', ['name' => 'Dimas Prakoso', 'nis' => '2026777'])
+            ->assertStatus(403)
+            ->assertSee('baru dibuka pada');
+
+        // Begitu jadwal buka sudah lewat (atau dikosongkan), cek kelulusan & link eksternal terbuka.
+        $this->actingAs($admin)
+            ->put('/admin/kelulusan/pengaturan', [
+                'show_kelulusan' => '1',
+                'kelulusan_title' => 'Cek Kelulusan Siswa',
+                'kelulusan_year' => '2025/2026',
+                'kelulusan_open_at' => '',
+                'kelulusan_external_url' => 'https://kelulusan.sman1mojokerto.sch.id/2026',
+                'kelulusan_note' => 'Sudah dibuka.',
+            ])
+            ->assertRedirect();
+
+        $this->get('/pengumuman')
+            ->assertOk()
+            ->assertSee('kelulusan.sman1mojokerto.sch.id\/2026', false);
+
+        $this->postJson('/api/kelulusan/cek', ['name' => 'Dimas Prakoso', 'nis' => '2026777'])
+            ->assertOk()
+            ->assertJsonPath('data.status_tone', 'lulus');
+
         $this->actingAs($admin)
             ->delete('/admin/kelulusan/kosongkan')
             ->assertRedirect()

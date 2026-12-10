@@ -99,10 +99,15 @@
                                         <p class="notice-audience">Untuk: {{ $item->audience }}</p>
                                     @endif
                                     <div class="notice-body{{ $isLong ? ' is-clamped' : '' }}" data-notice-body>{!! nl2br(e($item->body)) !!}</div>
-                                    @if($isLong || $item->attachment_url)
+                                    @if($isLong || $item->attachment_url || $item->link_url)
                                         <div class="notice-foot">
                                             @if($isLong)
                                                 <button type="button" class="notice-more-btn" data-notice-toggle aria-expanded="false">Baca selengkapnya</button>
+                                            @endif
+                                            @if($item->link_url)
+                                                <a href="{{ $item->link_url }}" target="_blank" rel="noopener" class="notice-attach">
+                                                    Buka Tautan &nearr;
+                                                </a>
                                             @endif
                                             @if($item->attachment_url)
                                                 <a href="{{ $item->attachment_url }}" target="_blank" rel="noopener" class="notice-attach">

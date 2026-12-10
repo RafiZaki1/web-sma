@@ -30,6 +30,8 @@ class Setting extends Model
         'show_kelulusan' => ['Cek kelulusan sekolah', '0', 'switch'],
         'kelulusan_title' => ['Judul cek kelulusan', 'Cek Kelulusan Siswa', 'text'],
         'kelulusan_year' => ['Tahun ajaran kelulusan', '2025/2026', 'text'],
+        'kelulusan_open_at' => ['Jadwal buka cek kelulusan', '', 'text'],
+        'kelulusan_external_url' => ['Link halaman cek kelulusan eksternal', '', 'url'],
         'kelulusan_note' => ['Catatan cek kelulusan', 'Masukkan nama lengkap dan NIS Anda untuk melihat status kelulusan resmi dari sekolah.', 'textarea'],
         'header_title' => ['Nama sekolah di header', 'SMAN 1 Kota Mojokerto', 'text'],
         'header_subtitle' => ['Tulisan kecil di bawah nama (header)', 'Sekolah Adiwiyata Nasional', 'text'],

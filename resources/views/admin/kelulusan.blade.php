@@ -24,9 +24,9 @@
     <!-- Ringkasan Cepat -->
     <ul class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">
         <li class="app-card kpi">
-            <span class="kpi__icon {{ $enabled ? 'tone-leaf' : 'tone-red' }}"><x-admin.icon name="check" :size="20" /></span>
-            <span class="kpi__value">{{ $enabled ? 'AKTIF' : 'NONAKTIF' }}</span>
-            <span class="kpi__label">Status di Pengumuman</span>
+            <span class="kpi__icon {{ $isScheduled ? 'tone-sun' : ($enabled ? 'tone-leaf' : 'tone-red') }}"><x-admin.icon name="check" :size="20" /></span>
+            <span class="kpi__value">{{ $isScheduled ? 'TERJADWAL' : ($enabled ? 'AKTIF' : 'NONAKTIF') }}</span>
+            <span class="kpi__label">{{ $isScheduled ? 'Buka '.$openAtLabel : 'Status di Pengumuman' }}</span>
         </li>
         <li class="app-card kpi">
             <span class="kpi__icon tone-blue"><x-admin.icon name="users" :size="20" /></span>
@@ -56,7 +56,7 @@
                         <h2 class="card-title">Status &amp; Tampilan</h2>
                         <p class="card-sub">Nyalakan saat pengumuman dibuka; matikan kapan saja untuk menyembunyikan dari publik.</p>
                     </div>
-                    <span class="badge {{ $enabled ? 'badge--green' : 'badge--gray' }}">{{ $enabled ? 'ON' : 'OFF' }}</span>
+                    <span class="badge {{ $isScheduled ? 'badge--amber' : ($enabled ? 'badge--green' : 'badge--gray') }}">{{ $isScheduled ? 'HITUNG MUNDUR' : ($enabled ? 'ON' : 'OFF') }}</span>
                 </div>
 
                 <div class="field">
@@ -65,7 +65,7 @@
                         <input type="checkbox" name="show_kelulusan" value="1" @checked($enabled)>
                         <span>
                             <strong>Tampilkan Cek Kelulusan di Pengumuman</strong>
-                            <span class="hint" style="display:block;margin-top:2px">Jika nonaktif, kolom pencarian hilang dari halaman Pengumuman dan akses API ditutup.</span>
+                            <span class="hint" style="display:block;margin-top:2px">Jika nonaktif, kotak cek kelulusan disembunyikan dari halaman Pengumuman.</span>
                         </span>
                     </label>
                 </div>
@@ -79,6 +79,19 @@
                         <label for="kelulusan_year">Tahun ajaran <span style="color:#dc2626" aria-hidden="true">*</span></label>
                         <input id="kelulusan_year" type="text" name="kelulusan_year" value="{{ old('kelulusan_year', $year) }}" required maxlength="40" placeholder="2025/2026">
                     </div>
+                </div>
+
+                <div class="field">
+                    <label for="kelulusan_open_at">Jadwal buka otomatis (opsional, WIB)</label>
+                    <input id="kelulusan_open_at" type="datetime-local" name="kelulusan_open_at" value="{{ old('kelulusan_open_at', $openAtInput) }}">
+                    <div class="hint">Kosongkan agar langsung dibuka sekarang. Jika diisi (misal 20 Desember 00:00), halaman Pengumuman menampilkan <strong>kotak hitung mundur</strong> dan otomatis membuka cek kelulusan tepat saat waktunya tiba.</div>
+                </div>
+
+                <div class="field">
+                    <label for="kelulusan_external_url">Link halaman cek kelulusan (opsional)</label>
+                    <input id="kelulusan_external_url" type="url" name="kelulusan_external_url" value="{{ old('kelulusan_external_url', $externalUrl) }}" placeholder="https://kelulusan.sman1mojokerto.sch.id/...">
+                    <div class="hint">Tempel link situs/portal cek kelulusan jika ingin siswa diarahkan ke halaman tersebut saat waktu hitung mundur selesai.</div>
+                    @error('kelulusan_external_url')<div class="err">{{ $message }}</div>@enderror
                 </div>
 
                 <div class="field" style="margin-bottom:0">
@@ -96,17 +109,29 @@
             <div class="card-pad" style="flex:1">
                 <div class="card-head">
                     <div>
-                        <h2 class="card-title">Unggah Data Kelulusan Siswa</h2>
-                        <p class="card-sub">Mendukung Excel (.xlsx, .xls), CSV, TXT, dan PDF berbasis teks.</p>
+                        <h2 class="card-title">Unggah Data Kelulusan Siswa <span class="badge badge--gray" style="margin-left:6px">Opsional</span></h2>
+                        <p class="card-sub">Boleh dilewati jika memakai Link eksternal. Mendukung Excel (.xlsx, .xls), CSV, TXT, dan PDF berbasis teks (maks. 10 MB).</p>
                     </div>
-                    <span class="badge badge--blue">Maks. 10 MB</span>
                 </div>
 
                 <div class="field">
-                    <label for="graduation_file">Pilih berkas data kelulusan <span style="color:#dc2626" aria-hidden="true">*</span></label>
+                    <label for="graduation_file">Pilih berkas data kelulusan (opsional)</label>
                     <input id="graduation_file" type="file" name="file" accept=".xlsx,.xls,.csv,.tsv,.txt,.pdf" required>
-                    <div class="hint">Wajib memiliki kolom <strong>Nama</strong> dan <strong>NIS</strong> (atau NISN). Kolom lain seperti <em>Kelas, Alamat, Nilai, Status</em> otomatis ditampilkan pada kartu siswa.</div>
+                    <div class="hint">Hanya perlu diunggah bila ingin form pencarian <strong>Nama &amp; NIS</strong> langsung di halaman Pengumuman. Kolom tambahan seperti <em>Kelas, Alamat, Nilai, Status</em> otomatis tampil di kartu siswa.</div>
                     @error('file')<div class="err">{{ $message }}</div>@enderror
+                </div>
+
+                <div class="field">
+                    <label for="kelulusan_open_at">Jadwal buka otomatis (opsional, WIB)</label>
+                    <input id="kelulusan_open_at" type="datetime-local" name="kelulusan_open_at" value="{{ old('kelulusan_open_at', $openAtInput) }}">
+                    <div class="hint">Kosongkan agar langsung dibuka sekarang. Jika diisi (misal 20 Desember 00:00), halaman Pengumuman menampilkan <strong>kotak hitung mundur</strong> dan otomatis membuka cek kelulusan tepat saat waktunya tiba.</div>
+                </div>
+
+                <div class="field">
+                    <label for="kelulusan_external_url">Link halaman cek kelulusan (opsional)</label>
+                    <input id="kelulusan_external_url" type="url" name="kelulusan_external_url" value="{{ old('kelulusan_external_url', $externalUrl) }}" placeholder="https://kelulusan.sman1mojokerto.sch.id/...">
+                    <div class="hint">Tempel link situs/portal cek kelulusan jika ingin siswa diarahkan ke halaman tersebut saat waktu hitung mundur selesai.</div>
+                    @error('kelulusan_external_url')<div class="err">{{ $message }}</div>@enderror
                 </div>
 
                 <div class="field" style="margin-bottom:0">
@@ -133,14 +158,36 @@
                     <x-admin.icon name="search" :size="18" />
                     <input type="search" name="q" value="{{ $q }}" placeholder="Cari nama, NIS, atau status…" aria-label="Cari data kelulusan">
                 </div>
+                @if(!empty($statusOptions))
+                    <select name="status" aria-label="Filter status kelulusan" onchange="this.form.submit()">
+                        <option value="">Semua status</option>
+                        @foreach($statusOptions as $stOpt)
+                            <option value="{{ $stOpt }}" @selected($statusFilter === $stOpt)>{{ $stOpt }}</option>
+                        @endforeach
+                    </select>
+                @endif
+                @if(!empty($classOptions))
+                    <select name="kelas" aria-label="Filter kelas" onchange="this.form.submit()">
+                        <option value="">Semua kelas</option>
+                        @foreach($classOptions as $clsOpt)
+                            <option value="{{ $clsOpt }}" @selected($classFilter === $clsOpt)>Kelas {{ $clsOpt }}</option>
+                        @endforeach
+                    </select>
+                @endif
                 <button type="submit" class="adm-btn adm-btn--ghost">Cari</button>
-                @if($q !== '')
+                @if($q !== '' || $statusFilter !== '' || $classFilter !== '')
                     <a href="{{ route('admin.kelulusan.index') }}" class="adm-btn adm-btn--ghost">Reset</a>
                 @endif
             </form>
 
             <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-                <span class="tablelist__count">{{ number_format($totalCount) }} siswa</span>
+                <span class="tablelist__count">
+                    @if($records && $records->total() !== $totalCount)
+                        {{ number_format($records->total()) }} dari {{ number_format($totalCount) }} siswa
+                    @else
+                        {{ number_format($totalCount) }} siswa
+                    @endif
+                </span>
                 @if($totalCount > 0)
                     <form method="POST" action="{{ route('admin.kelulusan.clear') }}" onsubmit="return confirm('Kosongkan seluruh data kelulusan siswa? Tindakan ini tidak bisa dibatalkan.')" style="margin:0">
                         @csrf
