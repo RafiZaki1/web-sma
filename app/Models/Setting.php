@@ -27,6 +27,10 @@ class Setting extends Model
         'service_konseling' => ['Konseling BK', '1', 'switch'],
         'show_kalender' => ['Kalender akademik', '1', 'switch'],
         'show_unduhan' => ['Unduhan', '1', 'switch'],
+        'show_kelulusan' => ['Cek kelulusan sekolah', '0', 'switch'],
+        'kelulusan_title' => ['Judul cek kelulusan', 'Cek Kelulusan Siswa', 'text'],
+        'kelulusan_year' => ['Tahun ajaran kelulusan', '2025/2026', 'text'],
+        'kelulusan_note' => ['Catatan cek kelulusan', 'Masukkan nama lengkap dan NIS Anda untuk melihat status kelulusan resmi dari sekolah.', 'textarea'],
         'header_title' => ['Nama sekolah di header', 'SMAN 1 Kota Mojokerto', 'text'],
         'header_subtitle' => ['Tulisan kecil di bawah nama (header)', 'Sekolah Adiwiyata Nasional', 'text'],
         'principal_name' => ['Nama kepala sekolah', null, 'text'],
@@ -60,6 +64,9 @@ class Setting extends Model
         'Kotak lain di beranda' => [
             'show_kalender' => 'Hanya kotaknya di beranda. Kalender tetap ada di halaman Pengumuman.',
             'show_unduhan' => 'Hanya kotaknya di beranda. Daftar unduhan tetap ada di halaman Kurikulum.',
+        ],
+        'Halaman Pengumuman' => [
+            'show_kelulusan' => 'Menampilkan atau menyembunyikan fitur Cek Kelulusan Siswa di halaman Pengumuman.',
         ],
     ];
 

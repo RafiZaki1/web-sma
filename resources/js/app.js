@@ -10,6 +10,8 @@ const islands = {
     '#vue-spmb-simulator': () => import('./components/SpmbSimulator.vue'),
     '#vue-admin-demo': () => import('./components/AdminDemo.vue'),
     '#vue-cek-fakta': () => import('./components/factcheck/PublicPortal.vue'),
+    '#vue-campus-map': () => import('./components/CampusMap2D.vue'),
+    '#vue-graduation-checker': () => import('./components/GraduationChecker.vue'),
 };
 
 const mountIsland = async (selector, loader) => {

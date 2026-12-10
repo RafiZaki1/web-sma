@@ -7,12 +7,18 @@
     $subtitles = [
         'menu' => 'Nama dan susunan menu di header website. Menghapus menu utama ikut menghapus submenunya.',
         'prestasi' => 'Daftar juara lomba siswa yang tampil di papan prestasi.',
+        'pengumuman' => 'Papan pengumuman resmi sekolah (misalnya parenting, jadwal libur, surat edaran) — terpisah dari Berita.',
         'guru' => 'Kartu pendidik di halaman Guru & Tendik.',
         'agenda' => 'Kegiatan sekolah yang tampil di kalender beranda.',
-        'galeri' => 'Foto kegiatan untuk galeri beranda.',
+        'slider-hero' => 'Foto latar belakang beranda. Jika lebih dari satu aktif, otomatis tampil sebagai carousel geser.',
+        'galeri' => 'Foto kegiatan untuk galeri di beranda dan halaman Berita.',
+        'dokumen' => 'Berkas resmi sekolah untuk pusat unduhan dan program terkait.',
         'ekskul' => 'Ekstrakurikuler resmi beserta jadwal dan pembina.',
         'jalur-spmb' => 'Jalur penerimaan, kuota, dan persyaratan SPMB.',
         'inbox-spmb' => 'Pertanyaan calon siswa dan orang tua dari formulir SPMB.',
+        'ppid-masuk' => 'Permohonan informasi publik yang diajukan lewat formulir PPID.',
+        'pengaduan' => 'Laporan dan aspirasi yang masuk dari masyarakat atau siswa.',
+        'tracer-study' => 'Data penelusuran alumni SMAN 1 Kota Mojokerto.',
     ];
 @endphp
 
@@ -62,6 +68,8 @@
                                     <span class="num" style="white-space:nowrap">{{ $val->translatedFormat('d M Y') }}</span>
                                 @elseif($col === 'status')
                                     <span class="badge badge--{{ $statusVariant[$val] ?? 'gray' }}">{{ $val }}</span>
+                                @elseif(in_array($col, ['is_active', 'is_published'], true))
+                                    <span class="badge badge--{{ $val ? 'green' : 'gray' }}">{{ $val ? 'Tampil' : 'Disembunyikan' }}</span>
                                 @elseif(in_array($col, ['category', 'level']))
                                     <span class="badge badge--blue">{{ $val }}</span>
                                 @elseif($loop->first)

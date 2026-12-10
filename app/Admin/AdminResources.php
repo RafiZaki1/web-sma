@@ -4,10 +4,12 @@ namespace App\Admin;
 
 use App\Models\Achievement;
 use App\Models\Agenda;
+use App\Models\Announcement;
 use App\Models\Complaint;
 use App\Models\Document;
 use App\Models\Extracurricular;
 use App\Models\Gallery;
+use App\Models\HeroSlide;
 use App\Models\InformationRequest;
 use App\Models\MenuItem;
 use App\Models\SpmbInquiry;
@@ -87,6 +89,24 @@ class AdminResources
                     'is_sample' => ['type' => 'select', 'label' => 'Sumber data', 'options' => ['0' => 'Data resmi sekolah', '1' => 'Data contoh (tampil label "Data contoh")'], 'rules' => 'required|boolean', 'default' => 0],
                 ],
             ],
+            'pengumuman' => [
+                'model' => Announcement::class,
+                'label' => 'Pengumuman Sekolah',
+                'singular' => 'pengumuman',
+                'order' => [['is_pinned', 'desc'], ['published_at', 'desc'], ['id', 'desc']],
+                'search' => ['title', 'body', 'category', 'audience'],
+                'columns' => ['title' => 'Judul Pengumuman', 'category' => 'Kategori', 'audience' => 'Sasaran', 'published_at' => 'Tanggal', 'is_published' => 'Status'],
+                'fields' => [
+                    'title' => ['type' => 'text', 'label' => 'Judul pengumuman', 'rules' => 'required|string|max:255', 'hint' => 'Contoh: Undangan Parenting Orang Tua Kelas XII, Pengambilan Rapor Semester Ganjil.'],
+                    'category' => ['type' => 'select', 'label' => 'Kategori', 'options' => self::opts(Announcement::CATEGORIES), 'rules' => 'required|string|max:60', 'default' => 'Umum'],
+                    'audience' => ['type' => 'text', 'label' => 'Ditujukan kepada', 'rules' => 'required|string|max:120', 'hint' => 'Contoh: Orang Tua / Wali Murid, Seluruh Siswa, Kelas XII.'],
+                    'published_at' => ['type' => 'date', 'label' => 'Tanggal pengumuman', 'rules' => 'required|date', 'default' => date('Y-m-d')],
+                    'body' => ['type' => 'textarea', 'label' => 'Isi pengumuman', 'rules' => 'required|string|max:5000', 'hint' => 'Tulis informasi lengkap (waktu, tempat, ketentuan, dll.) agar langsung terbaca di papan pengumuman.'],
+                    'attachment_url' => ['type' => 'file', 'label' => 'Lampiran surat edaran (opsional)', 'rules' => 'nullable', 'dir' => 'pengumuman', 'hint' => 'Bisa unggah PDF/gambar surat edaran resmi. Kosongkan bila tidak ada lampiran.'],
+                    'is_pinned' => ['type' => 'select', 'label' => 'Prioritas tampilan', 'options' => ['0' => 'Normal', '1' => 'Sematkan paling atas (Penting)'], 'rules' => 'required|boolean', 'default' => 0],
+                    'is_published' => ['type' => 'select', 'label' => 'Status', 'options' => ['1' => 'Tampil di website', '0' => 'Disembunyikan'], 'rules' => 'required|boolean', 'default' => 1],
+                ],
+            ],
             'agenda' => [
                 'model' => Agenda::class,
                 'label' => 'Agenda',
@@ -123,6 +143,20 @@ class AdminResources
                     'published_at' => ['type' => 'date', 'label' => 'Tanggal terbit', 'rules' => 'nullable|date'],
                     'sort_order' => ['type' => 'number', 'label' => 'Urutan tampil', 'rules' => 'required|integer|min:0|max:9999', 'default' => 500],
                     'is_sample' => ['type' => 'select', 'label' => 'Sumber data', 'options' => ['0' => 'Data resmi sekolah', '1' => 'Data contoh (tampil label "Data contoh")'], 'rules' => 'required|boolean', 'default' => 0],
+                ],
+            ],
+            'slider-hero' => [
+                'model' => HeroSlide::class,
+                'label' => 'Foto Latar Beranda',
+                'singular' => 'foto latar',
+                'order' => [['id', 'asc']],
+                'search' => ['title', 'caption'],
+                'columns' => ['image_url' => 'Foto', 'title' => 'Judul', 'is_active' => 'Aktif'],
+                'fields' => [
+                    'title' => ['type' => 'text', 'label' => 'Judul / deskripsi foto', 'rules' => 'required|string|max:255', 'hint' => 'Dipakai sebagai teks alternatif (alt) gambar latar beranda.'],
+                    'image_url' => ['type' => 'image', 'label' => 'Foto latar hero (landscape)', 'rules' => 'required', 'dir' => 'hero', 'hint' => 'Gunakan foto horizontal (rasio 16:9 disarankan). Semua foto aktif akan tampil bergantian sebagai carousel di beranda.'],
+                    'caption' => ['type' => 'text', 'label' => 'Keterangan singkat', 'rules' => 'required|string|max:160'],
+                    'is_active' => ['type' => 'select', 'label' => 'Status', 'options' => ['1' => 'Tampil di beranda', '0' => 'Disembunyikan'], 'rules' => 'required|boolean', 'default' => 1],
                 ],
             ],
             'galeri' => [

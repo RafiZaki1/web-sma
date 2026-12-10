@@ -1,6 +1,8 @@
 @extends('admin.layout')
 
-@php($editing = $item->exists)
+@php
+    $editing = $item->exists;
+@endphp
 @section('title', ($editing ? 'Ubah ' : 'Tambah ').$def['singular'])
 
 @section('content')
@@ -20,7 +22,13 @@
         <div class="card-pad">
 
         @foreach($def['fields'] as $name => $field)
-            @php($value = old($name, $item->{$name}))
+            @php
+                $value = old($name, $item->{$name});
+                $rules = $field['rules'] ?? '';
+                $ruleList = is_array($rules) ? $rules : explode('|', (string) $rules);
+                $isRequired = in_array('required', $ruleList, true);
+                $needsFileOrUrl = $isRequired && in_array($field['type'], ['image', 'file'], true) && ! ($editing && $item->{$name});
+            @endphp
             <div class="field">
                 @switch($field['type'])
                     @case('readonly')
@@ -29,18 +37,18 @@
                         @break
 
                     @case('textarea')
-                        <label for="{{ $name }}">{{ $field['label'] }}</label>
-                        <textarea id="{{ $name }}" name="{{ $name }}">{{ $value }}</textarea>
+                        <label for="{{ $name }}">{{ $field['label'] }}@if($isRequired) <span style="color:#dc2626" aria-hidden="true">*</span>@endif</label>
+                        <textarea id="{{ $name }}" name="{{ $name }}" @required($isRequired)>{{ $value }}</textarea>
                         @break
 
                     @case('lines')
-                        <label for="{{ $name }}">{{ $field['label'] }}</label>
-                        <textarea id="{{ $name }}" name="{{ $name }}" style="min-height:140px">{{ is_array($value) ? implode("\n", $value) : $value }}</textarea>
+                        <label for="{{ $name }}">{{ $field['label'] }}@if($isRequired) <span style="color:#dc2626" aria-hidden="true">*</span>@endif</label>
+                        <textarea id="{{ $name }}" name="{{ $name }}" style="min-height:140px" @required($isRequired)>{{ is_array($value) ? implode("\n", $value) : $value }}</textarea>
                         @break
 
                     @case('select')
-                        <label for="{{ $name }}">{{ $field['label'] }}</label>
-                        <select id="{{ $name }}" name="{{ $name }}">
+                        <label for="{{ $name }}">{{ $field['label'] }}@if($isRequired) <span style="color:#dc2626" aria-hidden="true">*</span>@endif</label>
+                        <select id="{{ $name }}" name="{{ $name }}" @required($isRequired)>
                             @foreach($field['options'] instanceof \Closure ? $field['options']() : $field['options'] as $optVal => $optLabel)
                                 <option value="{{ $optVal }}" @selected((string) $value === (string) $optVal)>{{ $optLabel }}</option>
                             @endforeach
@@ -48,11 +56,11 @@
                         @break
 
                     @case('image')
-                        <label for="{{ $name }}_file">{{ $field['label'] }}</label>
-                        <div class="grid2">
+                        <label for="{{ $name }}_file">{{ $field['label'] }}@if($isRequired) <span style="color:#dc2626" aria-hidden="true">*</span>@endif</label>
+                        <div class="grid2" @if($needsFileOrUrl) data-require-either="{{ $name }}" @endif>
                             <div>
                                 @if(\App\Support\Uploads::enabled())
-                                    <input type="file" id="{{ $name }}_file" name="{{ $name }}_file" accept="image/*">
+                                    <input type="file" id="{{ $name }}_file" name="{{ $name }}_file" accept="image/*" data-upload-file @required($needsFileOrUrl && blank($value))>
                                     <div class="hint">Upload JPG/PNG/WebP, maks. 8 MB.</div>
                                 @else
                                     <div class="hint">Upload belum aktif. Bila ada tombol "Perbarui database" di atas, klik dulu. Tempel URL gambar di kolom sebelah.</div>
@@ -60,7 +68,7 @@
                             </div>
                             <div>
                                 <input type="text" name="{{ $name }}" aria-label="URL {{ $field['label'] }}" placeholder="…atau tempel URL gambar"
-                                       value="{{ $value }}">
+                                       value="{{ $value }}" data-upload-url @required($needsFileOrUrl && ! \App\Support\Uploads::enabled())>
                             </div>
                         </div>
                         @if($item->{$name})<img src="{{ $item->{$name} }}" alt="" class="preview-img">@endif
@@ -68,11 +76,11 @@
                         @break
 
                     @case('file')
-                        <label for="{{ $name }}_file">{{ $field['label'] }}</label>
-                        <div class="grid2">
+                        <label for="{{ $name }}_file">{{ $field['label'] }}@if($isRequired) <span style="color:#dc2626" aria-hidden="true">*</span>@endif</label>
+                        <div class="grid2" @if($needsFileOrUrl) data-require-either="{{ $name }}" @endif>
                             <div>
                                 @if(\App\Support\Uploads::enabled())
-                                    <input type="file" id="{{ $name }}_file" name="{{ $name }}_file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png">
+                                    <input type="file" id="{{ $name }}_file" name="{{ $name }}_file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png" data-upload-file @required($needsFileOrUrl && blank($value))>
                                     <div class="hint">PDF/Office/gambar, maks. 10 MB.</div>
                                 @else
                                     <div class="hint">Upload belum aktif di server ini. Isi path file di kolom sebelah.</div>
@@ -80,16 +88,17 @@
                             </div>
                             <div>
                                 <input type="text" name="{{ $name }}" aria-label="Path atau URL {{ $field['label'] }}" placeholder="/dokumen/nama-file.pdf atau URL"
-                                       value="{{ $value }}">
+                                       value="{{ $value }}" data-upload-url @required($needsFileOrUrl && ! \App\Support\Uploads::enabled())>
                             </div>
                         </div>
                         @error($name.'_file')<div class="err">{{ $message }}</div>@enderror
                         @break
 
                     @default
-                        <label for="{{ $name }}">{{ $field['label'] }}</label>
+                        <label for="{{ $name }}">{{ $field['label'] }}@if($isRequired) <span style="color:#dc2626" aria-hidden="true">*</span>@endif</label>
                         <input type="{{ $field['type'] }}" id="{{ $name }}" name="{{ $name }}"
-                               value="{{ $value instanceof \DateTimeInterface ? $value->format('Y-m-d') : $value }}">
+                               value="{{ $value instanceof \DateTimeInterface ? $value->format('Y-m-d') : $value }}"
+                               @required($isRequired)>
                 @endswitch
                 @if(!empty($field['hint']))<div class="hint">{{ $field['hint'] }}</div>@endif
                 @error($name)<div class="err">{{ $message }}</div>@enderror
@@ -104,4 +113,20 @@
     </form>
 </div>
 </div>
+@push('scripts')
+<script>
+document.querySelectorAll('[data-require-either]').forEach((group) => {
+    const fileInput = group.querySelector('[data-upload-file]');
+    const textInput = group.querySelector('[data-upload-url]');
+    if (!fileInput || !textInput) return;
+    const sync = () => {
+        const hasUrl = textInput.value.trim() !== '';
+        fileInput.required = !hasUrl;
+    };
+    textInput.addEventListener('input', sync);
+    fileInput.addEventListener('change', sync);
+    sync();
+});
+</script>
+@endpush
 @endsection
