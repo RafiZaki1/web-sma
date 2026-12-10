@@ -33,7 +33,7 @@ class AdminResources
                 'singular' => 'menu',
                 'order' => [['parent_id', 'asc'], ['sort_order', 'asc'], ['id', 'asc']],
                 'search' => ['label'],
-                'columns' => ['label' => 'Nama menu', 'parent_label' => 'Letak', 'target_label' => 'Tujuan', 'visibility_label' => 'Tampil', 'sort_order' => 'Urutan'],
+                'columns' => ['label' => 'Nama menu', 'parent_label' => 'Letak', 'target_label' => 'Tujuan', 'visibility_label' => 'Tampil'],
                 'fields' => [
                     'label' => ['type' => 'text', 'label' => 'Nama menu', 'rules' => 'required|string|max:40'],
                     // Opsi dibuat saat formulir dibuka: all() juga dipanggil saat route didaftarkan.
@@ -43,7 +43,6 @@ class AdminResources
                     'page' => ['type' => 'select', 'label' => 'Halaman tujuan', 'options' => ['' => '— isi salah satu kolom di bawah —'] + MenuItem::PAGES, 'rules' => ['nullable', Rule::in(array_keys(MenuItem::PAGES))]],
                     'news_category' => ['type' => 'text', 'label' => 'Atau: kategori berita', 'rules' => 'nullable|string|max:40', 'hint' => 'Contoh: Non Akademik. Menu membuka daftar berita kategori itu, dan kategorinya bisa dipilih saat menulis berita. Mengalahkan pilihan halaman di atas.'],
                     'url' => ['type' => 'text', 'label' => 'Atau: alamat lain', 'rules' => 'nullable|required_without_all:page,news_category|string|max:500|starts_with:/,http://,https://', 'hint' => 'Contoh: https://spmbjatim.net'],
-                    'sort_order' => ['type' => 'number', 'label' => 'Urutan tampil', 'rules' => 'required|integer|min:0|max:9999', 'default' => 500, 'hint' => 'Angka kecil tampil lebih dulu.'],
                     'visibility' => ['type' => 'select', 'label' => 'Tampil', 'options' => MenuItem::VISIBILITY, 'rules' => 'required|in:'.implode(',', array_keys(MenuItem::VISIBILITY)), 'default' => 'semua'],
                 ],
             ],
@@ -83,7 +82,6 @@ class AdminResources
                     'nip' => ['type' => 'text', 'label' => 'NIP (opsional)', 'rules' => 'nullable|string|max:30', 'hint' => 'Tampil di kartu bila diisi.'],
                     'photo_url' => ['type' => 'image', 'label' => 'Foto (potret)', 'rules' => 'nullable', 'dir' => 'teachers'],
                     'motto' => ['type' => 'textarea', 'label' => 'Catatan pendidik (internal, tidak ditampilkan di kartu publik)', 'rules' => 'nullable|string|max:300', 'hint' => 'Disimpan internal untuk arsip; kartu publik tidak menampilkan motto seragam.'],
-                    'sort_order' => ['type' => 'number', 'label' => 'Urutan tampil', 'rules' => 'required|integer|min:0|max:9999', 'default' => 500, 'hint' => 'Angka kecil tampil lebih dulu.'],
                     'staff_type' => ['type' => 'select', 'label' => 'Kelompok', 'options' => Teacher::STAFF_TYPES, 'rules' => 'required|in:pendidik,tendik', 'default' => 'pendidik'],
                     'is_active' => ['type' => 'select', 'label' => 'Status', 'options' => ['1' => 'Tampil', '0' => 'Disembunyikan'], 'rules' => 'required|boolean', 'default' => 1],
                     'is_sample' => ['type' => 'select', 'label' => 'Sumber data', 'options' => ['0' => 'Data resmi sekolah', '1' => 'Data contoh (tampil label "Data contoh")'], 'rules' => 'required|boolean', 'default' => 0],
@@ -141,7 +139,6 @@ class AdminResources
                     'year' => ['type' => 'text', 'label' => 'Tahun', 'rules' => 'nullable|string|max:20', 'hint' => 'Contoh: 2026 atau 2026/2027'],
                     'file_path' => ['type' => 'file', 'label' => 'File dokumen', 'rules' => 'nullable', 'dir' => 'dokumen', 'hint' => 'Kosong = dokumen disembunyikan dari pusat unduhan. Bisa juga taruh PDF di public/dokumen/ lalu isi /dokumen/nama-file.pdf. Ukuran file dihitung otomatis.'],
                     'published_at' => ['type' => 'date', 'label' => 'Tanggal terbit', 'rules' => 'nullable|date'],
-                    'sort_order' => ['type' => 'number', 'label' => 'Urutan tampil', 'rules' => 'required|integer|min:0|max:9999', 'default' => 500],
                     'is_sample' => ['type' => 'select', 'label' => 'Sumber data', 'options' => ['0' => 'Data resmi sekolah', '1' => 'Data contoh (tampil label "Data contoh")'], 'rules' => 'required|boolean', 'default' => 0],
                 ],
             ],
@@ -190,7 +187,6 @@ class AdminResources
                     'coach' => ['type' => 'text', 'label' => 'Pembina / pelatih', 'rules' => 'nullable|string|max:120'],
                     'description' => ['type' => 'textarea', 'label' => 'Deskripsi', 'rules' => 'required|string|max:2000'],
                     'achievement_highlight' => ['type' => 'text', 'label' => 'Prestasi unggulan', 'rules' => 'nullable|string|max:255'],
-                    'sort_order' => ['type' => 'number', 'label' => 'Urutan tampil', 'rules' => 'required|integer|min:0|max:9999', 'default' => 500, 'hint' => 'Angka kecil tampil lebih dulu.'],
                 ],
             ],
             'jalur-spmb' => [
