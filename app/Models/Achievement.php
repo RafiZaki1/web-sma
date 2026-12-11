@@ -16,6 +16,8 @@ class Achievement extends Model
         'level',
         'category',
         'organizer',
+        'summary',
+        'details',
         'year',
         'achieved_on',
         'date_label',

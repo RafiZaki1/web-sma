@@ -23,12 +23,65 @@
         <div>
           <b>{{ item.medal_label }} · {{ item.title }}</b>
           <span>{{ [item.student_name, item.student_class, item.category].filter(Boolean).join(' • ') }}</span>
-          <span class="ach-when"><time>{{ item.when }}</time><template v-if="item.source_url"> · <a :href="item.source_url" target="_blank" rel="noopener">sumber</a></template></span>
+          <p v-if="item.summary || item.details" class="ach-summary">{{ item.summary || item.details }}</p>
+          <span class="ach-when">
+            <time>{{ item.when }}</time>
+            · <button type="button" class="ach-detail-btn" @click="selected = item">Lihat detail</button>
+            <template v-if="item.source_url"> · <a :href="item.source_url" target="_blank" rel="noopener">sumber ↗</a></template>
+          </span>
         </div>
         <span v-if="item.level" class="level" :class="item.level">{{ item.level }}</span>
       </li>
     </ul>
     <p v-if="!displayedAchievements.length" class="empty-note">Belum ada prestasi di tingkat ini.</p>
+
+    <!-- Modal Detail Prestasi (untuk Beranda) -->
+    <div v-if="selected" class="ach-vue-overlay" role="dialog" aria-modal="true" :aria-label="selected.title" @click.self="selected = null">
+      <div class="ach-dialog-card">
+        <div class="ach-dialog-head">
+          <div class="ach-dialog-badges">
+            <span v-if="selected.category" class="ach-dlg-badge">{{ selected.category }}</span>
+            <span v-if="selected.level" class="ach-dlg-badge is-accent">Tingkat {{ selected.level }}</span>
+          </div>
+          <button type="button" class="ach-dialog-close" aria-label="Tutup detail prestasi" @click="selected = null">&times;</button>
+        </div>
+
+        <div class="ach-dialog-hero">
+          <img
+            :src="selected.image_url || '/images/logo-smansa.webp'"
+            :alt="selected.image_url ? 'Dokumentasi ' + selected.title : ''"
+            class="ach-dialog-img"
+            :class="{ 'is-placeholder': !selected.image_url }"
+          />
+          <div class="ach-dialog-heading">
+            <p class="ach-dialog-medal">{{ selected.medal_label }}</p>
+            <h2 class="ach-dialog-title">{{ selected.title }}</h2>
+          </div>
+        </div>
+
+        <dl class="ach-dialog-meta">
+          <div v-if="selected.student_name"><dt>Peraih</dt><dd>{{ selected.student_name }}</dd></div>
+          <div v-if="selected.student_class"><dt>Kelas / Tim</dt><dd>{{ selected.student_class }}</dd></div>
+          <div v-if="selected.organizer"><dt>Penyelenggara</dt><dd>{{ selected.organizer }}</dd></div>
+          <div v-if="selected.when"><dt>Waktu</dt><dd>{{ selected.when }}</dd></div>
+        </dl>
+
+        <div v-if="selected.summary" class="ach-dialog-section">
+          <h3>Ringkasan Singkat</h3>
+          <p>{{ selected.summary }}</p>
+        </div>
+
+        <div v-if="selected.details" class="ach-dialog-section">
+          <h3>Detail Lengkap</h3>
+          <div class="ach-dialog-details">{{ selected.details }}</div>
+        </div>
+
+        <div class="ach-dialog-foot">
+          <a v-if="selected.source_url" :href="selected.source_url" target="_blank" rel="noopener" class="btn btn-ink">Baca selengkapnya di sumber ↗</a>
+          <button type="button" class="btn btn-line" @click="selected = null">Tutup</button>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -47,6 +100,7 @@ const props = defineProps({
 });
 
 const activeLevel = ref('Semua');
+const selected = ref(null);
 const order = ['Internasional', 'Nasional', 'Provinsi', 'Kota/Kab', 'Kota', 'Kabupaten', 'Terbuka'];
 const levels = computed(() => {
   const present = new Set(props.initialAchievements.map((a) => a.level).filter(Boolean));

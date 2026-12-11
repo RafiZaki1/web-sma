@@ -145,6 +145,12 @@ class MenuItem extends Model
             return $this->url;
         }
         if (isset(self::PAGES[$this->page])) {
+            if ($this->page === 'prestasi#akademik') {
+                return route('prestasi', ['bidang' => 'akademik']);
+            }
+            if ($this->page === 'prestasi#non-akademik') {
+                return route('prestasi', ['bidang' => 'non-akademik']);
+            }
             [$route, $anchor] = array_pad(explode('#', $this->page, 2), 2, null);
 
             return route($route).($anchor ? "#{$anchor}" : '');

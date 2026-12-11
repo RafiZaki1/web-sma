@@ -5627,6 +5627,208 @@ html[data-mode="dark"] .mock-exam {
 }
 
 /* Hero halaman */
+.ach-summary {
+  margin: 4px 0 2px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted, #5a6684);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ach-detail-btn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: var(--ink-2, #1D4691);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.ach-detail-btn:hover {
+  color: var(--ink, #132F66);
+}
+.ach-dialog {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: min(640px, calc(100vw - 24px));
+  width: 100%;
+  margin: auto;
+  overflow: visible;
+}
+.ach-dialog::backdrop {
+  background: rgba(10, 20, 42, 0.62);
+  backdrop-filter: blur(4px);
+}
+.ach-vue-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(10, 20, 42, 0.62);
+  backdrop-filter: blur(4px);
+}
+.ach-dialog-card {
+  width: 100%;
+  max-width: 640px;
+  max-height: min(88vh, 760px);
+  overflow-y: auto;
+  background: var(--paper, #ffffff);
+  color: var(--text, #172340);
+  border: 1px solid var(--line, #dde5f2);
+  border-radius: 20px;
+  padding: 22px 24px;
+  box-shadow: 0 24px 64px rgba(10, 20, 42, 0.28);
+  display: grid;
+  gap: 16px;
+}
+.ach-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ach-dialog-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ach-dlg-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(29, 70, 145, 0.1);
+  color: var(--heading, #1D4691);
+}
+.ach-dlg-badge.is-accent {
+  background: var(--sun, #FFD21A);
+  color: var(--sun-ink, #3A2C00);
+}
+.ach-dialog-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--line, #dde5f2);
+  background: transparent;
+  color: inherit;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ach-dialog-hero {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 16px;
+  align-items: center;
+}
+.ach-dialog-img {
+  width: 92px;
+  height: 92px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 1px solid var(--line, #dde5f2);
+  background: var(--sky, #f3f6fc);
+}
+.ach-dialog-img.is-placeholder {
+  object-fit: contain;
+  padding: 12px;
+}
+.ach-dialog-medal {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2, #1D4691);
+}
+.ach-dialog-title {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.2vw, 1.38rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--heading, #0f1b36);
+}
+.ach-dialog-meta {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--sky, #f3f6fc);
+  border: 1px solid var(--line, #dde5f2);
+}
+.ach-dialog-meta dt {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted, #5a6684);
+  margin-bottom: 2px;
+}
+.ach-dialog-meta dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--heading, #0f1b36);
+}
+.ach-dialog-section {
+  display: grid;
+  gap: 6px;
+}
+.ach-dialog-section h3 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted, #5a6684);
+}
+.ach-dialog-section p,
+.ach-dialog-details {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+.ach-dialog-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line, #dde5f2);
+}
+@media (max-width: 520px) {
+  .ach-dialog-card {
+    padding: 18px 16px;
+  }
+  .ach-dialog-hero {
+    grid-template-columns: 72px 1fr;
+    gap: 12px;
+  }
+  .ach-dialog-img {
+    width: 72px;
+    height: 72px;
+  }
+  .ach-dialog-foot .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 /* Papan Pengumuman Sekolah (responsif HP & desktop, terpisah dari kartu Berita) */
 .notice-board {
   display: flex;

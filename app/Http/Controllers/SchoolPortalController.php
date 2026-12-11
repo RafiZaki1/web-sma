@@ -159,14 +159,19 @@ class SchoolPortalController extends Controller
         ]);
     }
 
-    public function prestasi(): View
+    public function prestasi(Request $request): View
     {
         [$academic, $nonAcademic] = Achievement::latestFirst()->get()->partition(fn ($a) => $a->category === 'Akademik');
+        $bidang = (string) $request->query('bidang', '');
+        if (! in_array($bidang, ['akademik', 'non-akademik'], true)) {
+            $bidang = '';
+        }
 
         return view('pages.prestasi', [
             'stats' => $this->schoolStats(),
             'academic' => $academic->values(),
             'nonAcademic' => $nonAcademic->values(),
+            'activeBidang' => $bidang,
         ]);
     }
 

@@ -19,7 +19,7 @@
           action="{{ $editing ? route('admin.resource.update', [$def['key'], $item->id]) : route('admin.resource.store', $def['key']) }}">
         @csrf
         @if($editing) @method('PUT') @endif
-        <div class="card-pad">
+        <div class="card-pad grid2">
 
         @foreach($def['fields'] as $name => $field)
             @php
@@ -28,8 +28,12 @@
                 $ruleList = is_array($rules) ? $rules : explode('|', (string) $rules);
                 $isRequired = in_array('required', $ruleList, true);
                 $needsFileOrUrl = $isRequired && in_array($field['type'], ['image', 'file'], true) && ! ($editing && $item->{$name});
+                $isHalf = ! empty($field['half']);
             @endphp
-            <div class="field">
+            @if(! empty($field['section']))
+                <h2 class="form-section span-all">{{ $field['section'] }}</h2>
+            @endif
+            <div class="field{{ $isHalf ? '' : ' span-all' }}">
                 @switch($field['type'])
                     @case('readonly')
                         <label>{{ $field['label'] }}</label>
@@ -38,7 +42,7 @@
 
                     @case('textarea')
                         <label for="{{ $name }}">{{ $field['label'] }}@if($isRequired) <span style="color:#dc2626" aria-hidden="true">*</span>@endif</label>
-                        <textarea id="{{ $name }}" name="{{ $name }}" @required($isRequired)>{{ $value }}</textarea>
+                        <textarea id="{{ $name }}" name="{{ $name }}" @if(!empty($field['tall'])) style="min-height:175px" @endif @required($isRequired)>{{ $value }}</textarea>
                         @break
 
                     @case('lines')

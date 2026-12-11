@@ -207,19 +207,37 @@ document.addEventListener('DOMContentLoaded', () => {
         dialog.addEventListener('close', () => btn.focus());
     });
 
-    // Submenu header (hover/fokus sudah lewat CSS; tombol untuk layar sentuh & keyboard)
-    document.querySelectorAll('.has-sub').forEach((item) => {
+    // Submenu header: klik menu induk yang punya submenu selalu membuka/tutup dropdown (tidak langsung redirect)
+    const subItems = [...document.querySelectorAll('.has-sub')];
+    const closeAllSubs = (except = null) => {
+        subItems.forEach((other) => {
+            if (other === except) return;
+            other.classList.remove('is-open');
+            other.querySelector('.sub-toggle')?.setAttribute('aria-expanded', 'false');
+        });
+    };
+
+    subItems.forEach((item) => {
+        const trigger = item.querySelector(':scope > a');
         const btn = item.querySelector('.sub-toggle');
         if (!btn) return;
-        btn.addEventListener('click', () => {
-            const open = item.classList.toggle('is-open');
-            btn.setAttribute('aria-expanded', String(open));
-        });
+
+        const toggle = (e) => {
+            if (e) e.preventDefault();
+            const willOpen = !item.classList.contains('is-open');
+            closeAllSubs(item);
+            item.classList.toggle('is-open', willOpen);
+            btn.setAttribute('aria-expanded', String(willOpen));
+        };
+
+        trigger?.addEventListener('click', toggle);
+        btn.addEventListener('click', toggle);
+
         item.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 item.classList.remove('is-open');
                 btn.setAttribute('aria-expanded', 'false');
-                btn.focus();
+                (trigger || btn).focus();
             }
         });
         document.addEventListener('click', (e) => {
