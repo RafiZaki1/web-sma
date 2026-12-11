@@ -86,6 +86,7 @@ Route::controller(SchoolPortalController::class)->group(function () {
     Route::get('/prestasi', 'prestasi')->name('prestasi');
     Route::get('/pengumuman', 'pengumuman')->name('pengumuman');
     Route::get('/berita', 'beritaIndex')->name('berita.index');
+    Route::get('/berita/{slug}/selengkapnya', 'beritaFull')->name('berita.full');
     Route::get('/berita/{slug}', 'beritaShow')->name('berita.show');
     Route::get('/spmb', 'spmb')->name('spmb');
     Route::get('/kontak', 'kontak')->name('kontak');

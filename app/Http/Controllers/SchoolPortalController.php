@@ -320,6 +320,22 @@ class SchoolPortalController extends Controller
         ]);
     }
 
+    public function beritaFull(string $slug): View
+    {
+        $news = News::published()->where('slug', $slug)->firstOrFail();
+
+        $relatedNews = News::published()->where('id', '!=', $news->id)
+            ->orderByDesc('published_at')
+            ->take(3)
+            ->get(News::LIST_COLUMNS);
+
+        return view('pages.berita.full', [
+            'stats' => $this->schoolStats(),
+            'news' => $news,
+            'relatedNews' => $relatedNews,
+        ]);
+    }
+
     public function spmb(): View
     {
         return view('pages.spmb', [

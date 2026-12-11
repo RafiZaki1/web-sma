@@ -60,10 +60,20 @@
                     <figcaption style="padding:10px 32px 0;font-size:13px;color:var(--muted)">{{ $news->image_credit }}</figcaption>
                 @endif
             </figure>
-            {{-- Hanya ringkasan; isi lengkap dibaca di media aslinya (tidak menyalin artikel). --}}
+            {{-- Berita impor hanya tampil ringkasan + link ke media asli; berita lokal tampil cuplikan + tombol Baca selengkapnya. --}}
+            @php
+                $plainBody = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags((string) $news->content), ENT_QUOTES | ENT_HTML5, 'UTF-8')) ?? '');
+                $isLocalArticle = blank($news->source_url) && $plainBody !== '';
+                $bodyPreview = $isLocalArticle ? \Illuminate\Support\Str::limit($plainBody, 260) : '';
+                $bodyIsLong = $isLocalArticle && mb_strlen($plainBody) > 260;
+            @endphp
             <div class="news-summary">
                 <h2 class="news-summary-title">Ringkasan</h2>
                 <p class="news-summary-lead">{{ $news->excerpt }}</p>
+
+                @if($isLocalArticle && mb_strtolower($plainBody) !== mb_strtolower(trim((string) $news->excerpt)))
+                    <p style="margin-top:14px;color:var(--text);font-size:15.5px;line-height:1.75">{{ $bodyPreview }}</p>
+                @endif
 
                 @if($news->source_url)
                 <div class="news-source-cta">
@@ -72,6 +82,14 @@
                         <b>{{ $news->sourceName() }}</b>
                     </div>
                     <a href="{{ $news->source_url }}" target="_blank" rel="noopener" class="btn btn-ink">Baca di sumber<span class="sr-only">: {{ $news->sourceName() }} (membuka tab baru)</span> <span aria-hidden="true">&nearr;</span></a>
+                </div>
+                @elseif($isLocalArticle)
+                <div class="news-source-cta">
+                    <div>
+                        <small>{{ $bodyIsLong ? 'Artikel lengkap' : 'Baca berita' }}</small>
+                        <b>{{ $news->sourceName() }}</b>
+                    </div>
+                    <a href="{{ route('berita.full', $news->slug) }}" class="btn btn-ink">Baca selengkapnya &rarr;</a>
                 </div>
                 @endif
 
