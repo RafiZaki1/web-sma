@@ -60,7 +60,7 @@ class UiTechnicalTest extends TestCase
             ->assertSee('<div class="gallery"><figure', false);
         $this->get('/prestasi')->assertSee('Volleyball Tournament');
         $this->get('/')
-            ->assertSee('denah-sman1-mojokerto.jpg', false)
             ->assertSee('<div class="gallery"><figure', false);
+        $this->get('/kontak')->assertSee('denah-sman1-mojokerto.jpg', false);
     }
 }

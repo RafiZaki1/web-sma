@@ -17,14 +17,20 @@
             <a href="{{ route('home') }}">Beranda</a> &rsaquo; <span aria-current="page">Kontak &amp; Lokasi</span>
         </nav>
         <h1>Hubungi SMAN 1 Kota Mojokerto</h1>
-        <p>Layanan tata usaha, informasi publik, dan peta lokasi Smansa.</p>
+        <p>Layanan tata usaha, informasi publik, peta lokasi, dan denah interaktif 2D Smansa.</p>
+        <nav class="profile-jump" aria-label="Isi halaman Kontak">
+            <a href="#info-kontak">Informasi kontak</a>
+            <a href="#peta-lokasi">Google Maps</a>
+            <a href="#denah">Denah 2D sekolah</a>
+            <a href="#form-kontak">Kirim pesan</a>
+        </nav>
     </div>
 </div>
 
 <section>
     <div class="wrap two">
         <div style="display:grid;gap:20px;align-content:start">
-            <div class="surface-card">
+            <div id="info-kontak" class="surface-card">
                 <span class="src">Kantor Tata Usaha &amp; Humas</span>
                 <h2 style="margin-top:10px;font-size:24px">Informasi kontak</h2>
                 <ul class="list contact-list" style="margin-top:14px">
@@ -43,7 +49,7 @@
                 @include('partials.social-links', ['class' => 'social-inline'])
             </div>
 
-            <div class="surface-card" style="height:320px;padding:0;overflow:hidden">
+            <div id="peta-lokasi" class="surface-card" style="height:320px;padding:0;overflow:hidden">
                 <iframe
                     title="Peta lokasi SMAN 1 Kota Mojokerto"
                     src="https://www.google.com/maps?q={{ $lat }},{{ $lng }}&z=17&output=embed"
@@ -74,13 +80,35 @@
 
             @include('partials.contact-services')
 
-            <div class="surface-card">
+            <div id="info-kontak" class="surface-card">
                 <span class="pill-leaf">Maklumat layanan</span>
                 <h3 style="margin-top:10px">Tanpa pungutan biaya</h3>
                 <p style="color:var(--muted);margin-top:6px;font-size:15px">
                     Seluruh layanan informasi, pendaftaran SPMB, verifikasi berkas, dan daftar ulang di SMAN 1 Kota Mojokerto tidak dipungut biaya.
                 </p>
             </div>
+        </div>
+    </div>
+</section>
+
+<!-- Denah Interaktif 2D SMAN 1 Mojokerto (di bawah Google Maps) -->
+<section id="denah" style="background:var(--sky)">
+    <div class="wrap">
+        <div class="head" data-reveal>
+            <div>
+                <h2>Denah interaktif sekolah</h2>
+                <p class="lead">Cari jalur terpendek dan petunjuk arah dari Pos Penjagaan ke Ruang Guru, Tata Usaha, kelas, atau fasilitas sekolah.</p>
+            </div>
+            <a href="{{ route('denah') }}" class="more-link">Buka halaman denah &rarr;</a>
+        </div>
+
+        <div
+            id="vue-campus-map" data-reveal
+            data-prop-config='@json($mapConfig)'
+        >
+            <noscript>
+                <img src="/images/denah-sman1-mojokerto.jpg" alt="Denah SMA Negeri 1 Mojokerto" style="width:100%;height:auto;border-radius:16px;">
+            </noscript>
         </div>
     </div>
 </section>

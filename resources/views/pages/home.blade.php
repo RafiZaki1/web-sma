@@ -249,34 +249,15 @@
                 <span class="eyebrow">Sejak 1981 di Jl. Irian Jaya</span>
                 <h2>Dari 4 ruang kelas menjadi sekolah Adiwiyata Nasional</h2>
                 <p>Kenali sejarah Smansa, makna lambangnya, visi misi, dan enam alasan memilih belajar di sini.</p>
-                <a href="{{ route('profil') }}#kenapa" class="btn btn-sun">Kenapa memilih Smansa? &rarr;</a>
+                <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+                    <a href="{{ route('profil') }}#kenapa" class="btn btn-sun">Kenapa memilih Smansa? &rarr;</a>
+                    <a href="{{ route('kontak') }}#denah" class="btn btn-ghost">Kontak &amp; Denah 2D &rarr;</a>
+                </div>
             </div>
             <ul class="intro-points">
                 <li><b>88 siswa</b><span>lolos PTN 2025 lewat SNBP &amp; SNBT</span></li>
                 <li><b>Juara 1 Jatim</b><span>Wirausaha Lingkungan Hidup Pramuka 2025</span></li>
             </ul>
-        </div>
-    </div>
-</section>
-
-<!-- Denah Interaktif 2D SMAN 1 Mojokerto (Vue 3 Wayfinding Component) -->
-<section id="denah">
-    <div class="wrap">
-        <div class="head" data-reveal>
-            <div>
-                <h2>Denah interaktif sekolah</h2>
-                <p class="lead">Cari jalur terpendek dan petunjuk arah dari Pos Penjagaan ke Ruang Guru, Tata Usaha, kelas, atau fasilitas sekolah.</p>
-            </div>
-            <a href="{{ route('denah') }}" class="more-link">Buka halaman denah &rarr;</a>
-        </div>
-
-        <div
-            id="vue-campus-map" data-reveal
-            data-prop-config='@json($mapConfig)'
-        >
-            <noscript>
-                <img src="/images/denah-sman1-mojokerto.jpg" alt="Denah SMA Negeri 1 Mojokerto" style="width:100%;height:auto;border-radius:16px;">
-            </noscript>
         </div>
     </div>
 </section>

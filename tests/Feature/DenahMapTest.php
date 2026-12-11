@@ -62,12 +62,16 @@ class DenahMapTest extends TestCase
             ->assertStatus(422);
     }
 
-    public function test_landing_page_shows_interactive_denah_and_gallery_and_berita_also_shows_gallery(): void
+    public function test_kontak_page_shows_interactive_denah_and_home_and_berita_show_gallery(): void
     {
-        $this->get('/')
+        $this->get('/kontak')
             ->assertOk()
             ->assertSee('vue-campus-map')
-            ->assertSee('Denah interaktif sekolah')
+            ->assertSee('Denah interaktif sekolah');
+
+        $this->get('/')
+            ->assertOk()
+            ->assertDontSee('vue-campus-map')
             ->assertSee('vue-gallery-lightbox')
             ->assertSee('Galeri kegiatan');
 

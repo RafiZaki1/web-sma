@@ -40,7 +40,7 @@ class SchoolPortalController extends Controller
         return array_merge(Setting::values(), ['extracurricular_count' => (string) Extracurricular::count()]);
     }
 
-    public function home(MapRoutingService $routing): View
+    public function home(): View
     {
         $featuredNews = News::headline();
         $sideNews = News::published()->where('id', '!=', optional($featuredNews)->id)
@@ -54,19 +54,6 @@ class SchoolPortalController extends Controller
         $galleries = Gallery::orderByDesc('taken_at')->orderByDesc('id')->take(12)->get();
         $spmbTracks = SpmbTrack::all();
 
-        $initialRoute = $routing->calculateRoute('pos-penjagaan', 'ruang-guru');
-        $mapConfig = [
-            'imageUrl' => DenahData::IMAGE_URL,
-            'width' => DenahData::IMAGE_WIDTH,
-            'height' => DenahData::IMAGE_HEIGHT,
-            'categories' => DenahData::categories(),
-            'rooms' => DenahData::rooms(),
-            'routeEndpoint' => route('api.denah.route'),
-            'initialFrom' => $initialRoute['origin']['slug'],
-            'initialTo' => $initialRoute['destination']['slug'],
-            'initialRoute' => $initialRoute,
-        ];
-
         return view('pages.home', [
             'stats' => $this->schoolStats(),
             'heroSlides' => HeroSlide::activeForHome(),
@@ -75,7 +62,6 @@ class SchoolPortalController extends Controller
             'achievements' => $achievements,
             'agendas' => $agendas,
             'galleries' => $galleries,
-            'mapConfig' => $mapConfig,
             'spmbTracks' => $spmbTracks,
         ]);
     }
@@ -344,10 +330,24 @@ class SchoolPortalController extends Controller
         ]);
     }
 
-    public function kontak(): View
+    public function kontak(MapRoutingService $routing): View
     {
+        $initialRoute = $routing->calculateRoute('pos-penjagaan', 'ruang-guru');
+        $mapConfig = [
+            'imageUrl' => DenahData::IMAGE_URL,
+            'width' => DenahData::IMAGE_WIDTH,
+            'height' => DenahData::IMAGE_HEIGHT,
+            'categories' => DenahData::categories(),
+            'rooms' => DenahData::rooms(),
+            'routeEndpoint' => route('api.denah.route'),
+            'initialFrom' => $initialRoute['origin']['slug'],
+            'initialTo' => $initialRoute['destination']['slug'],
+            'initialRoute' => $initialRoute,
+        ];
+
         return view('pages.kontak', [
             'stats' => $this->schoolStats(),
+            'mapConfig' => $mapConfig,
         ]);
     }
 
