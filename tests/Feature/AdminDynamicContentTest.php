@@ -74,8 +74,14 @@ class AdminDynamicContentTest extends TestCase
             'instagram_url' => 'https://instagram.com/smansa_uji',
         ])->assertRedirect();
 
-        $this->get('/admin/link-spmb')->assertOk()->assertSee('Link SPMB Jatim');
+        $this->get('/admin/link-spmb')->assertOk()->assertSee('Info, Jadwal');
         $this->put('/admin/link-spmb', [
+            'spmb_tahun' => '2027',
+            'spmb_tahun_ajaran' => '2027/2028',
+            'spmb_daya_tampung' => '320',
+            'spmb_rombel' => '10',
+            'spmb_daya_tampung_tahun' => 'TA 2026/2027',
+            'spmb_status_jadwal' => 'Berdasarkan juknis 2026',
             'spmb_portal_url' => 'https://spmbjatim.net/portal-2027',
             'spmb_daftar_url' => 'https://spmbjatim.net/daftar-pin',
         ])->assertRedirect();

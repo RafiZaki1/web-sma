@@ -30,7 +30,10 @@
          'src' => $bab2, 'icon' => '<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/>'],
     ];
 
-    $timeline = collect(config('sekolah.sejarah'))->map(fn ($t) => ['year' => $t['tahun'], 'title' => $t['judul'], 'text' => $t['isi'], 'src' => $t['sumber']])->all();
+    $dbHistory = \App\Models\HistoryMilestone::listForProfile();
+    $timeline = $dbHistory
+        ? $dbHistory->map(fn ($t) => ['year' => $t->year_label, 'title' => $t->title, 'text' => $t->description, 'src' => $t->source_url])->all()
+        : collect(config('sekolah.sejarah'))->map(fn ($t) => ['year' => $t['tahun'], 'title' => $t['judul'], 'text' => $t['isi'], 'src' => $t['sumber']])->all();
 
     $emblem = [
         ['part' => 'Segi lima biru', 'meaning' => 'Ketaatan kepada Pancasila, dasar negara Indonesia.'],
@@ -41,18 +44,11 @@
         ['part' => 'Buku', 'meaning' => 'Sumber ilmu bagi siswa.'],
     ];
 
-    $misi = [
-        'Menciptakan suasana kondusif untuk pembelajaran yang menghasilkan peserta didik cerdas, terampil, sehat jasmani dan rohani, kreatif, inovatif, produktif, dan berdaya saing.',
-        'Menumbuhkan kesadaran warga sekolah akan manfaat positif teknologi dalam aktivitas di sekolah maupun di masyarakat.',
-        'Meningkatkan kompetensi peserta didik dalam ilmu pengetahuan yang berwawasan regional, nasional, dan global.',
-        'Mengembangkan kompetensi peserta didik dalam ilmu pengetahuan dan teknologi yang peduli serta berbudaya lingkungan.',
-        'Mengembangkan bakat, potensi, dan kemampuan peserta didik melalui kegiatan intrakurikuler, ekstrakurikuler, dan pengembangan diri sebagai bekal hidup mandiri.',
-        'Mencetak generasi yang terbuka pada pembaruan namun tetap memegang teguh nilai luhur jati diri bangsa.',
-        'Mencetak generasi yang melestarikan nilai luhur, kultur, dan budaya daerah setempat.',
-        'Meningkatkan kesadaran dan kepedulian warga sekolah dalam melestarikan lingkungan yang sehat, di sekolah maupun di masyarakat.',
-        'Mengembangkan pembelajaran berbasis iman dan takwa serta menjunjung nilai luhur budaya masyarakat setempat.',
-        'Mengamalkan nilai keagamaan dalam kehidupan sehari-hari di sekolah, keluarga, dan masyarakat.',
-    ];
+    $visi = trim((string) ($stats['profil_visi'] ?? '')) ?: \App\Http\Controllers\Admin\SiteContentController::DEFAULT_VISI;
+    $rawMisi = trim((string) ($stats['profil_misi'] ?? ''));
+    $misi = $rawMisi !== ''
+        ? array_values(array_filter(array_map('trim', preg_split('/\R/', $rawMisi) ?: [])))
+        : \App\Http\Controllers\Admin\SiteContentController::DEFAULT_MISI;
 
     $principals = [
         ['Soejito, BA', 'Masa SMA Filial'],
@@ -178,7 +174,7 @@
 
 <section id="pimpinan" style="background:var(--sky)">
     <div class="wrap">
-        @php($hasVerifiedMessage = (bool) config('sekolah.kepala_sekolah.sambutan_terverifikasi') && filled($stats['principal_message'] ?? ''))
+        @php($hasVerifiedMessage = \App\Support\Sekolah::sambutanTerverifikasi() && filled($stats['principal_message'] ?? ''))
         <div class="welcome welcome-principal" style="background:transparent;padding:0">
             <div class="wrap {{ $hasVerifiedMessage ? '' : 'is-draft' }}" style="padding:0">
                 @if($hasVerifiedMessage)
@@ -242,10 +238,10 @@
     <div class="wrap">
         <div class="vision" data-reveal>
             <span class="eyebrow">Visi sekolah</span>
-            <blockquote>Meningkatnya kecerdasan, penguasaan IPTEK, keterampilan, budi pekerti luhur, wawasan lingkungan dan global dengan berlandaskan iman dan takwa.</blockquote>
+            <blockquote>{{ $visi }}</blockquote>
         </div>
         <div class="head" data-reveal style="margin-top:48px">
-            <h2>Sepuluh misi Smansa</h2>
+            <h2>Misi Smansa</h2>
         </div>
         <ol class="misi-list">
             @foreach($misi as $m)

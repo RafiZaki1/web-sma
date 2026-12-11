@@ -15,19 +15,19 @@
     </div>
 
     <ul class="list achievement-list">
-      <li v-for="item in displayedAchievements" :key="item.id">
+      <li v-for="item in displayedAchievements" :key="item.id" class="is-clickable" @click="selected = item">
         <span class="ach-media">
           <img class="ach-photo" :class="{ 'is-placeholder': !item.image_url }" :src="item.image_url || '/images/logo-smansa.webp'" :alt="item.image_url ? 'Dokumentasi ' + item.title : ''" loading="lazy" width="72" height="72" />
           <span class="medal" :class="'m' + Math.min(item.rank, 4)" aria-hidden="true">{{ item.rank <= 3 ? item.rank : '★' }}</span>
         </span>
         <div>
-          <b>{{ item.medal_label }} · {{ item.title }}</b>
+          <b class="ach-title-link">{{ item.medal_label }} · {{ item.title }}</b>
           <span>{{ [item.student_name, item.student_class, item.category].filter(Boolean).join(' • ') }}</span>
           <p v-if="item.summary || item.details" class="ach-summary">{{ item.summary || item.details }}</p>
           <span class="ach-when">
             <time>{{ item.when }}</time>
-            · <button type="button" class="ach-detail-btn" @click="selected = item">Lihat detail</button>
-            <template v-if="item.source_url"> · <a :href="item.source_url" target="_blank" rel="noopener">sumber ↗</a></template>
+            · <button type="button" class="ach-detail-btn" @click.stop="selected = item">Lihat detail</button>
+            <template v-if="item.source_url"> · <a :href="item.source_url" target="_blank" rel="noopener" @click.stop>sumber ↗</a></template>
           </span>
         </div>
         <span v-if="item.level" class="level" :class="item.level">{{ item.level }}</span>

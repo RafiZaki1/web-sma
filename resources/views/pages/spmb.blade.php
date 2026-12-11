@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @php
-    $spmb = config('sekolah.spmb');
+    $spmb = \App\Support\Sekolah::spmbConfig();
     $demoForms = \App\Support\Sekolah::demoForms();
 @endphp
 

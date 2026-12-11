@@ -82,12 +82,119 @@ class Sekolah
         return $value !== '' && ! str_starts_with($value, '[[');
     }
 
-    /** Nilai config bila terisi, selain itu $fallback. */
+    /** Nilai config bila terisi, selain itu $fallback. Untuk URL layanan digital, menimpa dari Admin Setting bila diisi. */
     public static function value(string $key, mixed $fallback = null): mixed
     {
+        $settingOverrideMap = [
+            'layanan_digital.elearning_url' => 'elearning_url',
+            'layanan_digital.cbt_url' => 'cbt_url',
+            'layanan_digital.ppid_dindik_url' => 'ppid_dindik_url',
+            'layanan_digital.spmb_portal_url' => 'spmb_portal_url',
+        ];
+        if (isset($settingOverrideMap[$key])) {
+            $override = trim((string) (Setting::get($settingOverrideMap[$key]) ?? ''));
+            if (self::filled($override)) {
+                return $override;
+            }
+        }
+
         $value = self::get($key);
 
         return self::filled($value) ? $value : $fallback;
+    }
+
+    /** Konfigurasi SPMB (menggabungkan pengaturan dinamis admin di atas bawaan config/sekolah.php). */
+    public static function spmbConfig(): array
+    {
+        $base = config('sekolah.spmb', []);
+        $vals = Setting::values();
+
+        foreach ([
+            'tahun' => 'spmb_tahun',
+            'tahun_ajaran' => 'spmb_tahun_ajaran',
+            'daya_tampung' => 'spmb_daya_tampung',
+            'rombel' => 'spmb_rombel',
+            'daya_tampung_tahun' => 'spmb_daya_tampung_tahun',
+            'status_jadwal' => 'spmb_status_jadwal',
+            'catatan_kuota' => 'spmb_catatan_kuota',
+        ] as $cfgKey => $setKey) {
+            if (trim((string) ($vals[$setKey] ?? '')) !== '') {
+                $base[$cfgKey] = trim((string) $vals[$setKey]);
+            }
+        }
+
+        $jadwalLines = trim((string) ($vals['spmb_jadwal_lines'] ?? ''));
+        if ($jadwalLines !== '') {
+            $parsed = [];
+            foreach (preg_split('/\R/', $jadwalLines) ?: [] as $line) {
+                $line = trim($line);
+                if ($line === '' || ! str_contains($line, '|')) {
+                    continue;
+                }
+                [$tanggal, $tahap] = array_map('trim', explode('|', $line, 2));
+                if ($tanggal !== '' && $tahap !== '') {
+                    $parsed[] = ['tanggal' => $tanggal, 'tahap' => $tahap];
+                }
+            }
+            if ($parsed !== []) {
+                $base['jadwal_tahun_lalu'] = $parsed;
+            }
+        }
+
+        $alurLines = trim((string) ($vals['spmb_alur_lines'] ?? ''));
+        if ($alurLines !== '') {
+            $parsed = [];
+            foreach (preg_split('/\R/', $alurLines) ?: [] as $line) {
+                $line = trim($line);
+                if ($line === '' || ! str_contains($line, '|')) {
+                    continue;
+                }
+                [$judul, $isi] = array_map('trim', explode('|', $line, 2));
+                if ($judul !== '' && $isi !== '') {
+                    $parsed[] = ['judul' => $judul, 'isi' => $isi];
+                }
+            }
+            if ($parsed !== []) {
+                $base['alur'] = $parsed;
+            }
+        }
+
+        return $base;
+    }
+
+    /** Statistik "Smansa dalam Angka" (menimpa config/sekolah.php jika sudah diisi di admin). */
+    public static function homeStats(): array
+    {
+        $base = config('sekolah.statistik', []);
+        $raw = trim((string) (Setting::get('home_stats_json') ?? ''));
+        if ($raw === '') {
+            return $base;
+        }
+
+        $decoded = json_decode($raw, true);
+        if (! is_array($decoded)) {
+            return $base;
+        }
+
+        foreach ($base as $key => $item) {
+            if (! isset($decoded[$key]) || ! is_array($decoded[$key])) {
+                continue;
+            }
+            $base[$key] = array_merge($item, [
+                'nilai' => trim((string) ($decoded[$key]['nilai'] ?? '')),
+                'label' => trim((string) ($decoded[$key]['label'] ?? $item['label'])),
+                'sumber' => trim((string) ($decoded[$key]['sumber'] ?? $item['sumber'])),
+                'tahun' => trim((string) ($decoded[$key]['tahun'] ?? ($item['tahun'] ?? ''))),
+            ]);
+        }
+
+        return $base;
+    }
+
+    public static function sambutanTerverifikasi(): bool
+    {
+        return (bool) config('sekolah.kepala_sekolah.sambutan_terverifikasi')
+            || Setting::get('principal_verified') === '1';
     }
 
     public static function alamatLengkap(): string

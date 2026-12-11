@@ -35,11 +35,18 @@
         <img src="/images/hero/smansa-hero-1920.webp" srcset="/images/hero/smansa-hero-960.webp 960w, /images/hero/smansa-hero-1280.webp 1280w, /images/hero/smansa-hero-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Kepala sekolah dan wakil kepala sekolah SMAN 1 Kota Mojokerto di depan gedung sekolah" fetchpriority="high" decoding="async">
     @endif
 
-    <a href="{{ route('spmb') }}" class="stamp" aria-label="Pendaftaran SPMB 2027 segera dibuka">
-        <small>Pendaftaran</small>
-        <strong>SPMB<br>2027</strong>
-        <em>segera dibuka</em>
+    @if(($stats['hero_stamp_show'] ?? '1') !== '0')
+    @php
+        $stampTop = trim((string) ($stats['hero_stamp_top'] ?? '')) ?: 'Pendaftaran';
+        $stampMain = trim((string) ($stats['hero_stamp_main'] ?? '')) ?: ('SPMB '.\App\Support\Sekolah::spmbConfig()['tahun']);
+        $stampBottom = trim((string) ($stats['hero_stamp_bottom'] ?? '')) ?: 'segera dibuka';
+    @endphp
+    <a href="{{ route('spmb') }}" class="stamp" aria-label="{{ trim($stampTop.' '.$stampMain.' '.$stampBottom) }}">
+        <small>{{ $stampTop }}</small>
+        <strong>{!! nl2br(e(preg_replace('/\s+/', "\n", $stampMain, 1))) !!}</strong>
+        <em>{{ $stampBottom }}</em>
     </a>
+    @endif
 
     <div class="wrap">
         <div class="hero-badges">
@@ -47,8 +54,8 @@
             <span class="badge">NPSN {{ $stats['npsn'] }}</span>
             <span class="badge">Berdiri Sejak {{ $stats['founded_year'] }}</span>
         </div>
-        <h1>Smansa pasti bisa.</h1>
-        <p>Sekolah menengah atas negeri di tengah Kota Mojokerto yang menyiapkan siswanya menembus perguruan tinggi, unggul berprestasi, dan peduli lingkungan.</p>
+        <h1>{{ $stats['hero_title'] ?: 'Smansa pasti bisa.' }}</h1>
+        <p>{{ $stats['hero_subtitle'] ?: 'Sekolah menengah atas negeri di tengah Kota Mojokerto yang menyiapkan siswanya menembus perguruan tinggi, unggul berprestasi, dan peduli lingkungan.' }}</p>
         <div class="cta">
             <a href="{{ route('spmb') }}" class="btn btn-sun">Lihat jalur pendaftaran</a>
             <a href="{{ route('profil') }}" class="btn btn-ghost">Kenali sekolah kami</a>
@@ -209,7 +216,7 @@
         'lulusan' => '<circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/>',
         'tahun_berdiri' => '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
     ];
-    $figures = collect(config('sekolah.statistik'))
+    $figures = collect(\App\Support\Sekolah::homeStats())
         ->filter(fn ($f) => \App\Support\Sekolah::filled($f['nilai']))
         ->map(fn ($f, $key) => $f + ['icon' => $icons[$key] ?? $icons['lulusan']]);
 @endphp
@@ -330,7 +337,7 @@
 </section>
 
 <!-- Sambutan Kepala Sekolah -->
-@php($hasVerifiedWelcome = (bool) config('sekolah.kepala_sekolah.sambutan_terverifikasi') && filled($stats['principal_quote'] ?? ''))
+@php($hasVerifiedWelcome = \App\Support\Sekolah::sambutanTerverifikasi() && filled($stats['principal_quote'] ?? ''))
 <section class="welcome welcome-principal {{ $hasVerifiedWelcome ? '' : 'is-draft' }}">
     <div class="wrap">
         @if($hasVerifiedWelcome)

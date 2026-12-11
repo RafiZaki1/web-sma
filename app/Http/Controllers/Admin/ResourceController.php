@@ -9,13 +9,20 @@ use App\Support\Uploads;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
 class ResourceController extends Controller
 {
-    public function index(Request $request, string $resource): View
+    public function index(Request $request, string $resource): View|RedirectResponse
     {
         $def = AdminResources::get($resource);
+        $table = (new $def['model'])->getTable();
+        if (! Schema::hasTable($table)) {
+            return redirect()->route('admin.dashboard')
+                ->with('error', 'Tabel "'.$def['label'].'" belum dibuat. Klik tombol "Perbarui database" di bawah untuk mengaktifkannya.');
+        }
+
         $query = $def['model']::query();
 
         if ($term = $request->query('q')) {

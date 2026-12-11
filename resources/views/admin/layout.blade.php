@@ -34,10 +34,18 @@
             $res('ekskul', 'run'),
             $res('dokumen', 'file'),
         ],
+        'Profil & Fasilitas' => [
+            ['label' => 'Beranda & Statistik', 'href' => route('admin.home-content.edit'), 'icon' => 'sliders', 'on' => request()->routeIs('admin.home-content.*')],
+            ['label' => 'Visi, Misi & Profil', 'href' => route('admin.profile-content.edit'), 'icon' => 'file', 'on' => request()->routeIs('admin.profile-content.*')],
+            $res('sarpras', 'image'),
+            $res('struktur', 'users'),
+            $res('sejarah', 'calendar'),
+            $res('layanan-alumni', 'check'),
+        ],
         'SPMB' => [
             $res('jalur-spmb', 'route'),
             $res('inbox-spmb', 'inbox') + ['badge' => $inboxNew ? $inboxNew.' baru' : null],
-            ['label' => 'Link SPMB Jatim', 'href' => route('admin.spmb-links.edit'), 'icon' => 'sliders', 'on' => request()->routeIs('admin.spmb-links.*')],
+            ['label' => 'Info & Link SPMB', 'href' => route('admin.spmb-links.edit'), 'icon' => 'sliders', 'on' => request()->routeIs('admin.spmb-links.*')],
         ],
         'Layanan Publik' => [
             $res('ppid-masuk', 'inbox') + ['badge' => ($n = \App\Models\InformationRequest::where('status', 'Baru')->count()) ? $n.' baru' : null],

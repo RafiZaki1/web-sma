@@ -261,7 +261,7 @@
                         <li>
                             <span class="feed__icon {{ $act['tone'] }}"><x-admin.icon :name="$act['icon']" :size="18" /></span>
                             <span class="feed__t">
-                                <a href="{{ $act['href'] }}">{{ $act['verb'] }}: {{ \Illuminate\Support\Str::limit($act['title'], 60) }}</a>
+                                <a href="{{ $act['href'] }}" title="{{ $act['verb'] }}: {{ $act['title'] }}">{{ $act['verb'] }}: {{ $act['title'] }}</a>
                                 <small>{{ $act['at']->diffForHumans() }} · {{ $act['module'] }}</small>
                             </span>
                         </li>

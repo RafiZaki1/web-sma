@@ -5627,6 +5627,19 @@ html[data-mode="dark"] .mock-exam {
 }
 
 /* Hero halaman */
+.achievement-list li.is-clickable {
+  cursor: pointer;
+  border-radius: 14px;
+  transition: background-color 0.16s ease;
+}
+.achievement-list li.is-clickable:hover {
+  background: rgba(29, 70, 145, 0.04);
+}
+.achievement-list li.is-clickable:hover .ach-title-link {
+  color: var(--ink-2, #1D4691);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .ach-summary {
   margin: 4px 0 2px;
   font-size: 13.5px;

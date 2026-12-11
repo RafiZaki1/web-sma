@@ -4,11 +4,25 @@
 @section('meta_description', 'Fasilitas belajar SMAN 1 Kota Mojokerto: ruang kelas, laboratorium, perpustakaan, masjid, aula, lapangan, dan area Adiwiyata.')
 
 @php
+    use App\Models\Facility;
     use App\Support\Sekolah;
-    $items = collect(config('sekolah.sarpras'))->map(fn ($f) => $f + [
-        'has_count' => Sekolah::filled($f['jumlah']),
-        'has_photo' => Sekolah::filled($f['foto']) && is_file(public_path(ltrim($f['foto'], '/'))),
-    ]);
+
+    $dbFacilities = Facility::activeList();
+    if ($dbFacilities) {
+        $items = $dbFacilities->map(fn ($f) => [
+            'nama' => $f->name,
+            'jumlah' => (string) ($f->quantity ?? ''),
+            'foto' => (string) ($f->photo_url ?? ''),
+            'deskripsi' => (string) ($f->description ?? ''),
+            'has_count' => Sekolah::filled($f->quantity ?? ''),
+            'has_photo' => Sekolah::filled($f->photo_url ?? ''),
+        ]);
+    } else {
+        $items = collect(config('sekolah.sarpras'))->map(fn ($f) => $f + [
+            'has_count' => Sekolah::filled($f['jumlah']),
+            'has_photo' => Sekolah::filled($f['foto']) && is_file(public_path(ltrim($f['foto'], '/'))),
+        ]);
+    }
 @endphp
 
 @section('content')

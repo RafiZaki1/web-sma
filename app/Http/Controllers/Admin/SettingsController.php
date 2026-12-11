@@ -33,15 +33,39 @@ class SettingsController extends Controller
 
     public function editSpmbLinks(): View
     {
+        $spmb = \App\Support\Sekolah::spmbConfig();
+        $vals = Setting::values();
+
+        $jadwalDefault = collect($spmb['jadwal_tahun_lalu'] ?? [])
+            ->map(fn ($r) => ($r['tanggal'] ?? '').' | '.($r['tahap'] ?? ''))
+            ->implode("\n");
+
+        $alurDefault = collect($spmb['alur'] ?? [])
+            ->map(fn ($s) => ($s['judul'] ?? '').' | '.($s['isi'] ?? ''))
+            ->implode("\n");
+
         return view('admin.spmb-links', [
-            'values' => Setting::values(),
-            'fields' => $this->spmbLinkFields(),
+            'values' => $vals,
+            'spmb' => $spmb,
+            'jadwalText' => trim((string) ($vals['spmb_jadwal_lines'] ?? '')) ?: $jadwalDefault,
+            'alurText' => trim((string) ($vals['spmb_alur_lines'] ?? '')) ?: $alurDefault,
+            'linkFields' => $this->spmbLinkFields(),
         ]);
     }
 
     public function updateSpmbLinks(Request $request): RedirectResponse
     {
-        $rules = [];
+        $rules = [
+            'spmb_tahun' => 'required|string|max:20',
+            'spmb_tahun_ajaran' => 'required|string|max:30',
+            'spmb_daya_tampung' => 'required|string|max:20',
+            'spmb_rombel' => 'required|string|max:20',
+            'spmb_daya_tampung_tahun' => 'required|string|max:40',
+            'spmb_status_jadwal' => 'required|string|max:120',
+            'spmb_catatan_kuota' => 'nullable|string|max:500',
+            'spmb_jadwal_lines' => 'nullable|string|max:4000',
+            'spmb_alur_lines' => 'nullable|string|max:5000',
+        ];
         foreach ($this->spmbLinkFields() as $key => $_) {
             $rules[$key] = 'nullable|url|max:500';
         }
@@ -49,15 +73,28 @@ class SettingsController extends Controller
         $data = $request->validate($rules);
         Setting::saveMany(array_map(fn ($v) => trim((string) ($v ?? '')), $data));
 
-        return back()->with('status', 'Link SPMB Jatim berhasil disimpan.');
+        return back()->with('status', 'Info, Jadwal, Alur, dan Link SPMB berhasil disimpan.');
     }
 
-    /** Isian halaman Pengaturan Sekolah. Switch tampil/sembunyi & link SPMB punya halaman sendiri. */
+    /** Isian halaman Pengaturan Sekolah. Switch, beranda, profil, kelulusan & SPMB punya halaman sendiri. */
     private function formFields(): array
     {
+        $dedicatedPrefixes = ['spmb_', 'hero_', 'home_', 'profil_', 'kelulusan_', 'alumni_', 'elearning_', 'cbt_', 'ppid_'];
+
         return array_filter(
             Setting::FIELDS,
-            fn ($field, $key) => $field[2] !== 'switch' && ! str_starts_with($key, 'spmb_'),
+            function ($field, $key) use ($dedicatedPrefixes) {
+                if ($field[2] === 'switch' || $key === 'principal_verified') {
+                    return false;
+                }
+                foreach ($dedicatedPrefixes as $prefix) {
+                    if (str_starts_with($key, $prefix)) {
+                        return false;
+                    }
+                }
+
+                return true;
+            },
             ARRAY_FILTER_USE_BOTH
         );
     }
@@ -66,7 +103,7 @@ class SettingsController extends Controller
     {
         return array_filter(
             Setting::FIELDS,
-            fn ($field, $key) => str_starts_with($key, 'spmb_'),
+            fn ($field, $key) => str_starts_with($key, 'spmb_') && $field[2] === 'url',
             ARRAY_FILTER_USE_BOTH
         );
     }

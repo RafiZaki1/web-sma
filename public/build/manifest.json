@@ -15,7 +15,7 @@
     "name": "runtime-dom.esm-bundler"
   },
   "resources/css/app.css": {
-    "file": "assets/app-6wRhHJ6P.css",
+    "file": "assets/app-DzfybiXD.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -33,7 +33,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-C_svPwBL.js",
+    "file": "assets/app-BfUgWn8w.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -63,7 +63,7 @@
     ]
   },
   "resources/js/components/AchievementBoard.vue": {
-    "file": "assets/AchievementBoard-BpGNVHxs.js",
+    "file": "assets/AchievementBoard-B2iW_nFs.js",
     "name": "AchievementBoard",
     "src": "resources/js/components/AchievementBoard.vue",
     "isDynamicEntry": true,

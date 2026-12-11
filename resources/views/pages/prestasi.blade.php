@@ -196,10 +196,11 @@
     };
 
     document.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-ach-detail]');
-        if (!btn) return;
+        if (e.target.closest('a[href]')) return;
+        const trigger = e.target.closest('[data-ach-detail]');
+        if (!trigger) return;
         try {
-            openDetail(JSON.parse(btn.dataset.achDetail));
+            openDetail(JSON.parse(trigger.dataset.achDetail));
         } catch {}
     });
 

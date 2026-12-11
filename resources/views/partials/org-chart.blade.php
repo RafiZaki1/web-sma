@@ -1,6 +1,6 @@
 {{-- Bagan organisasi berbasis CSS (bukan gambar). Nama yang belum diisi tidak ditampilkan; kotak cukup memuat jabatan. --}}
 @php
-    $s = config('sekolah.struktur');
+    $s = \App\Models\OrgMember::groupedForChart() ?? config('sekolah.struktur');
     $box = function (array $p, string $variant = '') {
         $filled = \App\Support\Sekolah::filled($p['nama'] ?? '');
         return '<div class="org-box '.$variant.'"><span class="org-role">'.e($p['jabatan']).'</span>'

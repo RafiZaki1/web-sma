@@ -4,8 +4,20 @@
 @section('meta_description', 'Legalisir ijazah, surat keterangan, pengambilan ijazah, dan tracer study untuk alumni SMAN 1 Kota Mojokerto.')
 
 @php
+    use App\Models\AlumniService;
     use App\Support\Sekolah;
+
     $alumni = config('sekolah.alumni');
+    $alumniHighlight = trim((string) ($stats['alumni_highlight'] ?? '')) ?: $alumni['highlight'];
+    $dbServices = AlumniService::activeList();
+    $alumniServices = $dbServices
+        ? $dbServices->map(fn ($s) => [
+            'judul' => $s->title,
+            'persyaratan' => is_array($s->requirements) ? $s->requirements : [],
+            'alur' => is_array($s->steps) ? $s->steps : [],
+            'is_sample' => (bool) $s->is_sample,
+        ])->all()
+        : collect($alumni['layanan'])->map(fn ($s) => $s + ['is_sample' => ! empty($alumni['layanan_contoh'])])->all();
     $berkesan = collect($alumni['berkesan'])->filter(fn ($a) => Sekolah::filled($a['nama'] ?? '') && Sekolah::filled($a['kutipan'] ?? ''));
 @endphp
 
@@ -24,16 +36,16 @@
     <div class="wrap">
         <p class="highlight-note">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>
-            <span>{{ $alumni['highlight'] }} <a href="https://radarmojokerto.jawapos.com/berita-terbaru/826176583/sma-negeri-1-mojokerto-gercep-memberi-manfaat-pengambilan-ijazah-tanpa-syarat" target="_blank" rel="noopener">Baca beritanya &nearr;</a></span>
+            <span>{{ $alumniHighlight }} <a href="https://radarmojokerto.jawapos.com/berita-terbaru/826176583/sma-negeri-1-mojokerto-gercep-memberi-manfaat-pengambilan-ijazah-tanpa-syarat" target="_blank" rel="noopener">Baca beritanya &nearr;</a></span>
         </p>
 
         <div class="grid-3" style="margin-top:24px">
-            @foreach($alumni['layanan'] as $svc)
+            @foreach($alumniServices as $svc)
             @php($req = collect($svc['persyaratan'])->filter(fn ($v) => Sekolah::filled($v)))
             @php($flow = collect($svc['alur'])->filter(fn ($v) => Sekolah::filled($v)))
             <div class="surface-card">
                 <h2 style="font-size:20px">{{ $svc['judul'] }}</h2>
-                @if(!empty($alumni['layanan_contoh']))@include('partials.sample-tag', ['label' => 'Contoh prosedur', 'title' => 'Prosedur umum, akan disesuaikan SOP resmi TU'])@endif
+                @if(!empty($svc['is_sample']))@include('partials.sample-tag', ['label' => 'Contoh prosedur', 'title' => 'Prosedur umum, akan disesuaikan SOP resmi TU'])@endif
                 @if($req->isNotEmpty())
                     <h3 class="mini-title">Persyaratan</h3>
                     <ul class="plain-list">@foreach($req as $r)<li>{{ $r }}</li>@endforeach</ul>

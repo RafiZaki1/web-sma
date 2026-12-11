@@ -19,13 +19,13 @@
             'source_url' => $item->source_url,
         ];
     @endphp
-    <li data-category="{{ $item->level }}">
+    <li data-category="{{ $item->level }}" class="is-clickable" data-ach-detail='@json($detailPayload)'>
         <span class="ach-media">
             <img class="ach-photo{{ $item->image_url ? '' : ' is-placeholder' }}" src="{{ $item->image_url ?: '/images/logo-smansa.webp' }}" alt="{{ $item->image_url ? 'Dokumentasi '.$item->title : '' }}" loading="lazy" width="72" height="72">
             <span class="medal m{{ min($item->rank, 4) }}" aria-hidden="true">{{ $item->rank <= 3 ? $item->rank : '★' }}</span>
         </span>
         <div>
-            <b>{{ $item->medal_label }} · {{ $item->title }}</b>
+            <b class="ach-title-link">{{ $item->medal_label }} · {{ $item->title }}</b>
             <span>{{ collect([$item->student_name, $item->student_class, $item->category])->filter()->join(' • ') }}</span>
             @php($previewText = trim((string) ($item->summary ?: $item->details)))
             @if($previewText !== '')

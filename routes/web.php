@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\GraduationController as AdminGraduationController
 use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Admin\ResourceController;
 use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\Admin\SiteContentController;
 use App\Http\Controllers\CronController;
 use App\Http\Controllers\DenahController;
 use App\Http\Controllers\GraduationCheckController;
@@ -53,6 +54,10 @@ Route::prefix('admin')->group(function () {
 
         Route::get('/pengaturan', [SettingsController::class, 'edit'])->name('settings.edit');
         Route::put('/pengaturan', [SettingsController::class, 'update'])->name('settings.update');
+        Route::get('/beranda', [SiteContentController::class, 'editHome'])->name('home-content.edit');
+        Route::put('/beranda', [SiteContentController::class, 'updateHome'])->name('home-content.update');
+        Route::get('/profil-sekolah', [SiteContentController::class, 'editProfile'])->name('profile-content.edit');
+        Route::put('/profil-sekolah', [SiteContentController::class, 'updateProfile'])->name('profile-content.update');
         Route::get('/link-spmb', [SettingsController::class, 'editSpmbLinks'])->name('spmb-links.edit');
         Route::put('/link-spmb', [SettingsController::class, 'updateSpmbLinks'])->name('spmb-links.update');
         Route::get('/tampilan', [SettingsController::class, 'editVisibility'])->name('visibility.edit');

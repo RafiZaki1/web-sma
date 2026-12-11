@@ -163,8 +163,17 @@ select{appearance:none;padding-right:40px;background-image:url("data:image/svg+x
 .form-footer{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;padding:18px 24px;border-top:1px solid var(--app-border);background:#FAFCFF;border-radius:0 0 var(--app-card-radius) var(--app-card-radius)}
 @media(max-width:639px){.form-footer>*{flex:1}}
 .preview-img{max-width:240px;margin-top:12px;border-radius:10px;border:1px solid var(--app-border)}
-.form-section{margin:6px 0 16px;padding-top:18px;border-top:1px solid var(--app-border);color:var(--app-text);font-size:15px;font-weight:700}
+.form-section{margin:10px 0 14px;padding:18px 0 6px;border-top:1px solid var(--app-border);color:var(--app-primary);font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .form-section:first-child{margin-top:0;padding-top:0;border-top:0}
+@media(max-width:639px){
+  .card-pad{padding:16px}
+  .form-card .card-pad{padding:18px 16px}
+  .form-footer{padding:14px 16px}
+  .tablelist__toolbar{padding:12px 14px}
+  .tablelist__filters{width:100%}
+  .search-wrap{max-width:none;width:100%}
+  .tablelist__filters select,.tablelist__filters .adm-btn{flex:1}
+}
 
 /* --- Login -------------------------------------------------------------------------- */
 .auth-page{display:grid;min-height:100vh;min-height:100dvh;place-items:center;padding:24px 16px;background:radial-gradient(1200px 500px at 10% -10%,#2D57A6 0,transparent 60%),linear-gradient(160deg,#0E1F45 0%,#132F66 55%,#1D4691 100%)}
@@ -262,13 +271,13 @@ select{appearance:none;padding-right:40px;background-image:url("data:image/svg+x
 .rank__v{color:var(--app-text);font-size:14px;font-weight:800;white-space:nowrap}
 
 .feed{list-style:none;margin:0;padding:0}
-.feed li{display:flex;align-items:flex-start;gap:14px;padding:13px 0;border-top:1px solid var(--app-border)}
+.feed li{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid var(--app-border)}
 .feed li:first-child{border-top:0;padding-top:0}
 .feed__icon{display:flex;width:40px;height:40px;flex-shrink:0;align-items:center;justify-content:center;border-radius:11px}
 .feed__t{flex:1;min-width:0}
-.feed__t a,.feed__t span.t{display:block;color:var(--app-text);font-size:14px;font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.feed__t a,.feed__t span.t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--app-text);font-size:14px;font-weight:600;line-height:1.4;text-decoration:none;overflow-wrap:anywhere}
 .feed__t a:hover{color:var(--app-primary)}
-.feed__t small{display:block;margin-top:2px;color:var(--app-muted);font-size:12px}
+.feed__t small{display:block;margin-top:3px;color:var(--app-muted);font-size:12px;line-height:1.4}
 
 .todo{display:flex;flex-direction:column;gap:10px}
 .todo a{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid #F4D543;border-radius:12px;background:#FFF8DC;color:#5F4900;font-size:14px;font-weight:600;text-decoration:none}
@@ -281,7 +290,7 @@ select{appearance:none;padding-right:40px;background-image:url("data:image/svg+x
 .quick a{display:flex;min-height:88px;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;border:1px solid var(--app-border);border-radius:12px;color:var(--app-body);font-size:14px;font-weight:600;text-align:center;text-decoration:none;transition:border-color .15s,color .15s,background-color .15s}
 .quick a:hover{border-color:var(--app-primary);background:var(--app-primary-soft);color:var(--app-primary)}
 
-.agenda-date{display:flex;width:46px;flex-shrink:0;flex-direction:column;align-items:center;padding:6px 0;border-radius:11px;background:var(--app-primary-soft);color:var(--app-primary);line-height:1.1}
-.agenda-date b{font-size:18px;font-weight:800}
-.agenda-date small{font-size:11px;font-weight:700;text-transform:uppercase}
+.agenda-date{display:flex;min-width:62px;width:62px;flex-shrink:0;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 6px;border-radius:11px;background:var(--app-primary-soft);color:var(--app-primary);line-height:1.1;text-align:center}
+.agenda-date b{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.agenda-date small{font-size:10px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;text-align:center}
 </style>

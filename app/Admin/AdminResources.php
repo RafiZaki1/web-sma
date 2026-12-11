@@ -4,14 +4,18 @@ namespace App\Admin;
 
 use App\Models\Achievement;
 use App\Models\Agenda;
+use App\Models\AlumniService;
 use App\Models\Announcement;
 use App\Models\Complaint;
 use App\Models\Document;
 use App\Models\Extracurricular;
+use App\Models\Facility;
 use App\Models\Gallery;
 use App\Models\HeroSlide;
+use App\Models\HistoryMilestone;
 use App\Models\InformationRequest;
 use App\Models\MenuItem;
+use App\Models\OrgMember;
 use App\Models\SpmbInquiry;
 use App\Models\SpmbTrack;
 use App\Models\Teacher;
@@ -173,6 +177,64 @@ class AdminResources
                     'image_url' => ['type' => 'image', 'label' => 'Foto', 'rules' => 'required', 'dir' => 'gallery'],
                     'grid_class' => ['type' => 'select', 'label' => 'Ukuran di beranda', 'options' => ['' => 'Normal', 'g1' => 'Besar (kiri)', 'g2' => 'Tinggi', 'g3' => 'Lebar', 'g5' => 'Lebar bawah'], 'rules' => 'nullable|in:g1,g2,g3,g5'],
                     'taken_at' => ['type' => 'date', 'label' => 'Tanggal foto', 'rules' => 'nullable|date'],
+                ],
+            ],
+            'sarpras' => [
+                'model' => Facility::class,
+                'label' => 'Sarana & Prasarana',
+                'singular' => 'fasilitas',
+                'order' => [['id', 'asc']],
+                'search' => ['name', 'description'],
+                'columns' => ['photo_url' => 'Foto', 'name' => 'Fasilitas', 'quantity' => 'Jumlah', 'is_active' => 'Status'],
+                'fields' => [
+                    'name' => ['type' => 'text', 'label' => 'Nama fasilitas', 'rules' => 'required|string|max:255', 'section' => 'Detail Fasilitas', 'half' => true],
+                    'quantity' => ['type' => 'text', 'label' => 'Jumlah / kapasitas (opsional)', 'rules' => 'nullable|string|max:80', 'half' => true, 'hint' => 'Contoh: 30 ruang, 2 lapangan. Kosong = tidak ditampilkan.'],
+                    'description' => ['type' => 'textarea', 'label' => 'Deskripsi singkat', 'rules' => 'required|string|max:1000'],
+                    'photo_url' => ['type' => 'image', 'label' => 'Foto fasilitas (opsional)', 'rules' => 'nullable', 'dir' => 'sarpras', 'section' => 'Dokumentasi & Status'],
+                    'is_active' => ['type' => 'select', 'label' => 'Status', 'options' => ['1' => 'Tampil di website', '0' => 'Disembunyikan'], 'rules' => 'required|boolean', 'default' => 1],
+                ],
+            ],
+            'struktur' => [
+                'model' => OrgMember::class,
+                'label' => 'Struktur Organisasi',
+                'singular' => 'jabatan',
+                'order' => [['id', 'asc']],
+                'search' => ['position', 'name'],
+                'columns' => ['position' => 'Jabatan', 'name' => 'Nama Pejabat', 'group_label' => 'Tingkat', 'is_active' => 'Status'],
+                'fields' => [
+                    'group_key' => ['type' => 'select', 'label' => 'Kelompok di bagan', 'options' => OrgMember::GROUPS, 'rules' => 'required|in:'.implode(',', array_keys(OrgMember::GROUPS)), 'default' => 'wakil', 'half' => true],
+                    'is_active' => ['type' => 'select', 'label' => 'Status', 'options' => ['1' => 'Tampil di bagan', '0' => 'Disembunyikan'], 'rules' => 'required|boolean', 'default' => 1, 'half' => true],
+                    'position' => ['type' => 'text', 'label' => 'Nama jabatan', 'rules' => 'required|string|max:160', 'hint' => 'Contoh: Waka Kurikulum, Kepala Tata Usaha.'],
+                    'name' => ['type' => 'text', 'label' => 'Nama pejabat (opsional)', 'rules' => 'nullable|string|max:255', 'hint' => 'Kosongkan jika belum diisi; kotak bagan cukup menampilkan jabatan.'],
+                ],
+            ],
+            'sejarah' => [
+                'model' => HistoryMilestone::class,
+                'label' => 'Timeline Sejarah',
+                'singular' => 'tonggak sejarah',
+                'order' => [['id', 'asc']],
+                'search' => ['year_label', 'title', 'description'],
+                'columns' => ['year_label' => 'Tahun', 'title' => 'Tonggak Sejarah', 'description' => 'Ringkasan'],
+                'fields' => [
+                    'year_label' => ['type' => 'text', 'label' => 'Tahun / periode', 'rules' => 'required|string|max:60', 'half' => true, 'hint' => 'Contoh: 1981, 7 Maret 1997, Kini'],
+                    'title' => ['type' => 'text', 'label' => 'Judul peristiwa', 'rules' => 'required|string|max:255', 'half' => true],
+                    'description' => ['type' => 'textarea', 'label' => 'Uraian peristiwa', 'rules' => 'required|string|max:2000'],
+                    'source_url' => ['type' => 'url', 'label' => 'Sumber rujukan (URL, opsional)', 'rules' => 'nullable|url|max:500'],
+                ],
+            ],
+            'layanan-alumni' => [
+                'model' => AlumniService::class,
+                'label' => 'Layanan Alumni',
+                'singular' => 'layanan alumni',
+                'order' => [['id', 'asc']],
+                'search' => ['title'],
+                'columns' => ['title' => 'Nama Layanan', 'is_active' => 'Status'],
+                'fields' => [
+                    'title' => ['type' => 'text', 'label' => 'Nama layanan', 'rules' => 'required|string|max:255', 'hint' => 'Contoh: Legalisir ijazah, Pengambilan ijazah.'],
+                    'requirements' => ['type' => 'lines', 'label' => 'Persyaratan', 'rules' => 'required|string', 'hint' => 'Satu persyaratan per baris.'],
+                    'steps' => ['type' => 'lines', 'label' => 'Alur layanan', 'rules' => 'required|string', 'hint' => 'Satu langkah per baris.'],
+                    'is_sample' => ['type' => 'select', 'label' => 'Label prosedur', 'options' => ['0' => 'SOP resmi sekolah', '1' => 'Contoh prosedur (tampil label)'], 'rules' => 'required|boolean', 'default' => 0, 'half' => true],
+                    'is_active' => ['type' => 'select', 'label' => 'Status', 'options' => ['1' => 'Tampil di website', '0' => 'Disembunyikan'], 'rules' => 'required|boolean', 'default' => 1, 'half' => true],
                 ],
             ],
             'ekskul' => [
