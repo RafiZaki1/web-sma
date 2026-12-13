@@ -16,11 +16,14 @@ class MediaController extends Controller
 
         $response = response(base64_decode($media->data), 200, [
             'Content-Type' => $media->mime,
+            'X-Content-Type-Options' => 'nosniff',
             // Nama berkas acak: isi baru selalu mendapat alamat baru, jadi browser boleh menyimpannya lama.
             // CDN hanya 1 jam, supaya foto yang dihapus admin tidak terus bisa dibuka.
             'Cache-Control' => 'public, max-age=31536000, s-maxage=3600, immutable',
         ]);
-        if (! str_starts_with($media->mime, 'image/') && $media->mime !== 'application/pdf') {
+        $isSafeInline = (str_starts_with($media->mime, 'image/') && ! str_contains(strtolower($media->mime), 'svg'))
+            || $media->mime === 'application/pdf';
+        if (! $isSafeInline) {
             $response->headers->set('Content-Disposition', 'attachment; filename="'.basename($media->path).'"');
         }
         $response->setEtag(md5($media->path));

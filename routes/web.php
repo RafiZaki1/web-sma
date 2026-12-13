@@ -122,7 +122,7 @@ Route::view('/cek-fakta', 'pages.cek-fakta')->name('cek-fakta');
 
 Route::get('/denah', [DenahController::class, 'index'])->name('denah');
 Route::get('/api/denah/rute', [DenahController::class, 'route'])->name('api.denah.route');
-Route::post('/api/kelulusan/cek', [GraduationCheckController::class, 'check'])->middleware('throttle:20,1')->name('api.kelulusan.check');
+Route::post('/api/kelulusan/cek', [GraduationCheckController::class, 'check'])->middleware('throttle:10,1')->name('api.kelulusan.check');
 
 Route::get('/sitemap.xml', [SitemapController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');

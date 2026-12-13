@@ -106,8 +106,7 @@ class ResourceController extends Controller
                 $rules["{$name}_file"] = $field['type'] === 'image'
                     ? ['nullable', 'image', 'max:8192']
                     : ['nullable', 'file', 'mimes:pdf,doc,docx,xls,xlsx,ppt,pptx,jpg,jpeg,png', 'max:10240'];
-                $rules[$name] = [$required ? "required_without:{$name}_file" : 'nullable', 'nullable', 'string', 'max:500',
-                    ...($field['type'] === 'image' ? ['starts_with:/,https://'] : [])];
+                $rules[$name] = [$required ? "required_without:{$name}_file" : 'nullable', 'nullable', 'string', 'max:500', 'starts_with:/,https://'];
                 continue;
             }
             $rules[$name] = is_string($field['rules'])
