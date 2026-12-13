@@ -215,6 +215,29 @@ class Sekolah
             ->all();
     }
 
+    /** Ekstrak ID video YouTube (11 karakter) dari URL watch/youtu.be/embed/shorts. */
+    public static function youtubeId(?string $url): ?string
+    {
+        $url = trim((string) $url);
+        if ($url === '') {
+            return null;
+        }
+
+        if (preg_match('~(?:youtube(?:-nocookie)?\.com/(?:watch\?(?:[^#]*&)?v=|embed/|shorts/|live/)|youtu\.be/)([A-Za-z0-9_-]{11})~i', $url, $m)) {
+            return $m[1];
+        }
+
+        return null;
+    }
+
+    /** URL embed aman (youtube-nocookie) untuk iframe profil sekolah di beranda. */
+    public static function youtubeEmbedUrl(?string $url): ?string
+    {
+        $id = self::youtubeId($url);
+
+        return $id ? "https://www.youtube-nocookie.com/embed/{$id}?rel=0" : null;
+    }
+
     /** Semua placeholder yang belum diisi, sebagai [kunci.bertitik => teks]. */
     public static function placeholders(): array
     {

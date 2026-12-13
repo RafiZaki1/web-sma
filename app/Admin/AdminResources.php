@@ -10,12 +10,14 @@ use App\Models\Complaint;
 use App\Models\Document;
 use App\Models\Extracurricular;
 use App\Models\Facility;
+use App\Models\Faq;
 use App\Models\Gallery;
 use App\Models\HeroSlide;
 use App\Models\HistoryMilestone;
 use App\Models\InformationRequest;
 use App\Models\MenuItem;
 use App\Models\OrgMember;
+use App\Models\QuestionBoxMessage;
 use App\Models\SpmbInquiry;
 use App\Models\SpmbTrack;
 use App\Models\Teacher;
@@ -344,6 +346,40 @@ class AdminResources
                     'track_interest' => ['type' => 'readonly', 'label' => 'Jalur diminati'],
                     'question' => ['type' => 'readonly', 'label' => 'Pertanyaan'],
                     'status' => ['type' => 'select', 'label' => 'Status', 'options' => self::opts(['Baru', 'Diproses', 'Selesai']), 'rules' => 'required|in:Baru,Diproses,Selesai'],
+                ],
+            ],
+            'faq' => [
+                'model' => Faq::class,
+                'label' => 'Tanya Jawab (FAQ)',
+                'singular' => 'pertanyaan FAQ',
+                'order' => [['id', 'asc']],
+                'search' => ['category', 'question', 'answer'],
+                'columns' => ['category' => 'Kategori', 'question' => 'Pertanyaan', 'is_published' => 'Status'],
+                'fields' => [
+                    'category' => ['type' => 'select', 'label' => 'Kategori', 'options' => self::opts(Faq::CATEGORIES), 'rules' => 'required|string|max:60', 'default' => 'Pendaftaran SPMB'],
+                    'question' => ['type' => 'text', 'label' => 'Pertanyaan', 'rules' => 'required|string|max:255', 'hint' => 'Tulis pertanyaan singkat yang sering diajukan calon siswa, orang tua, atau masyarakat.'],
+                    'answer' => ['type' => 'textarea', 'label' => 'Jawaban', 'rules' => 'required|string|max:3000', 'hint' => 'Tulis jawaban yang jelas, informatif, dan mudah dipahami.'],
+                    'is_published' => ['type' => 'select', 'label' => 'Status', 'options' => ['1' => 'Tampil di halaman FAQ', '0' => 'Disembunyikan'], 'rules' => 'required|boolean', 'default' => 1],
+                ],
+            ],
+            'kotak-pertanyaan' => [
+                'model' => QuestionBoxMessage::class,
+                'label' => 'Kotak Pertanyaan',
+                'singular' => 'pesan',
+                'creatable' => false,
+                'order' => [['created_at', 'desc']],
+                'search' => ['ticket', 'name', 'email', 'category', 'message'],
+                'columns' => ['ticket' => 'Tiket', 'type' => 'Jenis', 'name' => 'Pengirim', 'category' => 'Kategori', 'status' => 'Status', 'created_at' => 'Masuk'],
+                'fields' => [
+                    'ticket' => ['type' => 'readonly', 'label' => 'Nomor tiket'],
+                    'type' => ['type' => 'readonly', 'label' => 'Jenis pesan'],
+                    'name' => ['type' => 'readonly', 'label' => 'Nama lengkap'],
+                    'whatsapp' => ['type' => 'readonly', 'label' => 'WhatsApp', 'whatsapp' => true],
+                    'email' => ['type' => 'readonly', 'label' => 'Email'],
+                    'category' => ['type' => 'readonly', 'label' => 'Kategori'],
+                    'message' => ['type' => 'readonly', 'label' => 'Pesan / pertanyaan'],
+                    'status' => ['type' => 'select', 'label' => 'Status', 'options' => self::opts(QuestionBoxMessage::STATUSES), 'rules' => 'required|in:'.implode(',', QuestionBoxMessage::STATUSES)],
+                    'admin_note' => ['type' => 'textarea', 'label' => 'Catatan tindak lanjut (internal)', 'rules' => 'nullable|string|max:2000'],
                 ],
             ],
         ];

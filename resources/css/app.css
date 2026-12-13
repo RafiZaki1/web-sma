@@ -8011,3 +8011,1231 @@ img.is-placeholder {
     grid-column: 1 / -1;
   }
 }
+
+/* ===== Video Profil Sekolah (Beranda — Full-width band sejajar konten utama) ===== */
+.video-profile {
+  padding: 68px 0;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.vp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.vp-grid > * {
+  min-width: 0;
+}
+
+.vp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--sky);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.vp-badge svg {
+  width: 13px;
+  height: 13px;
+  color: var(--ink-2);
+}
+
+.vp-copy h2 {
+  margin: 0;
+  color: var(--heading);
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.vp-desc {
+  margin: 14px 0 24px;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.7;
+  max-width: 52ch;
+}
+
+.vp-channel {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px 10px 10px;
+  border-radius: 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vp-channel:hover {
+  transform: translateY(-2px);
+  border-color: var(--ink-2);
+  box-shadow: 0 10px 24px rgba(var(--ink-rgb), 0.08);
+}
+
+.vp-channel-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--sky);
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.vp-channel-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.vp-channel-meta strong {
+  display: block;
+  color: var(--heading);
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.vp-channel-meta small {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+  margin-top: 2px;
+}
+
+.vp-frame,
+.vp-placeholder {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #0f1b36;
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 42px rgba(var(--ink-rgb), 0.14);
+}
+
+.vp-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.vp-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.vp-placeholder:hover img {
+  transform: scale(1.03);
+}
+
+.vp-placeholder-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: linear-gradient(180deg, rgba(11, 25, 56, 0.22), rgba(11, 25, 56, 0.56));
+}
+
+.vp-play-btn {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--sun);
+  color: var(--ink-dark);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.vp-play-btn svg {
+  width: 26px;
+  height: 26px;
+  margin-left: 3px;
+}
+
+.vp-placeholder:hover .vp-play-btn {
+  transform: scale(1.08);
+  background: var(--sun-hover);
+}
+
+.vp-placeholder-chip {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(11, 25, 56, 0.78);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  backdrop-filter: blur(6px);
+}
+
+/* ===== FAQ: Pertanyaan yang Sering Diajukan (Beranda) ===== */
+.faq-section {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-head {
+  max-width: 720px;
+}
+
+.faq-kicker {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin-bottom: 8px;
+}
+
+.faq-head h2 {
+  margin: 0;
+  color: var(--heading);
+  font-size: clamp(26px, 3.2vw, 38px);
+  line-height: 1.15;
+}
+
+.faq-accent {
+  color: var(--ink-2);
+}
+
+html[data-mode="dark"] .faq-accent {
+  color: var(--sun);
+}
+
+.faq-rule {
+  display: block;
+  width: 54px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ink-2), var(--sun));
+  margin: 14px 0 12px;
+}
+
+.faq-sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+
+.faq-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0 22px;
+}
+
+.faq-filter-btn {
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--muted);
+  font-family: var(--body);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.faq-filter-btn:hover {
+  border-color: var(--ink-2);
+  color: var(--heading);
+}
+
+.faq-filter-btn.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
+}
+
+.faq-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.faq-item {
+  position: relative;
+  border-radius: 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.faq-item::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--ink-2);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.faq-item.is-open {
+  border-color: var(--sky-2);
+  box-shadow: 0 14px 32px rgba(var(--ink-rgb), 0.08);
+}
+
+.faq-item.is-open::before {
+  opacity: 1;
+}
+
+.faq-q-wrap {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.faq-trigger {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 34px 1fr 36px;
+  gap: 14px;
+  align-items: center;
+  padding: 20px 22px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--body);
+  color: var(--text);
+}
+
+.faq-num {
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.faq-item.is-open .faq-num {
+  color: var(--ink-2);
+}
+
+html[data-mode="dark"] .faq-item.is-open .faq-num,
+html[data-mode="dark"] .faq-item.is-open .faq-q {
+  color: var(--sun);
+}
+
+.faq-q-body {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.faq-cat {
+  justify-self: start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.faq-item.is-open .faq-cat {
+  background: var(--sky);
+  color: var(--ink);
+}
+
+.faq-q {
+  font-family: var(--display);
+  font-size: 17.5px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--heading);
+  transition: color 0.2s ease;
+}
+
+.faq-item.is-open .faq-q {
+  color: var(--ink);
+}
+
+.faq-toggle-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.faq-toggle-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.faq-ico-minus {
+  display: none;
+}
+
+.faq-item.is-open .faq-ico-plus {
+  display: none;
+}
+
+.faq-item.is-open .faq-ico-minus {
+  display: block;
+}
+
+.faq-item.is-open .faq-toggle-icon {
+  background: var(--sky);
+  color: var(--ink);
+}
+
+.faq-panel {
+  border-top: 1px solid var(--line);
+  padding: 16px 24px 22px 70px;
+}
+
+.faq-answer {
+  color: var(--muted);
+  font-size: 15.2px;
+  line-height: 1.75;
+  max-width: 78ch;
+}
+
+@media (max-width: 980px) {
+  .video-profile {
+    padding: 52px 0;
+  }
+
+  .vp-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .video-profile {
+    padding: 44px 0;
+  }
+
+  .faq-trigger {
+    grid-template-columns: 26px 1fr 32px;
+    gap: 10px;
+    padding: 16px 16px;
+  }
+
+  .faq-q {
+    font-size: 15.5px;
+  }
+
+  .faq-toggle-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .faq-panel {
+    padding: 14px 16px 18px 16px;
+  }
+
+  .faq-answer {
+    font-size: 14.5px;
+  }
+}
+
+/* ===== Halaman FAQ (/faq) & Kartu CTA "Jangan Ragu untuk Bertanya" ===== */
+.faq-page-section {
+  padding: 56px 0 80px;
+  background: var(--surface);
+  min-height: 60vh;
+}
+
+.faq-page-section .faq-head h1 {
+  margin: 0;
+  color: var(--heading);
+  font-size: clamp(28px, 3.6vw, 42px);
+  line-height: 1.15;
+}
+
+.faq-empty {
+  margin-top: 24px;
+  padding: 28px;
+  border-radius: 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.ask-cta-card {
+  position: relative;
+  margin-top: 44px;
+  padding: 46px 48px;
+  border-radius: 26px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 42px rgba(var(--ink-rgb), 0.06);
+  overflow: hidden;
+}
+
+.ask-cta-card::before {
+  content: "";
+  position: absolute;
+  right: -80px;
+  top: -120px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--ink-rgb), 0.1);
+  pointer-events: none;
+}
+
+.ask-cta-card::after {
+  content: "";
+  position: absolute;
+  right: 80px;
+  top: -160px;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  border: 1px dashed rgba(var(--ink-rgb), 0.08);
+  pointer-events: none;
+}
+
+.ask-cta-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 580px;
+}
+
+.ask-cta-inner h2 {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 34px);
+  color: var(--heading);
+  line-height: 1.18;
+}
+
+.ask-cta-inner p {
+  margin: 12px 0 26px;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+
+.ask-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.btn-ask-primary,
+.btn-ask-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-ask-primary {
+  background: var(--ink);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(var(--ink-rgb), 0.22);
+}
+
+.btn-ask-primary:hover {
+  background: var(--ink-2);
+  transform: translateY(-2px);
+}
+
+.btn-ask-outline {
+  background: var(--paper);
+  color: var(--heading);
+  border: 1.5px solid var(--line);
+}
+
+.btn-ask-outline:hover {
+  border-color: var(--ink-2);
+  transform: translateY(-2px);
+}
+
+.btn-ask-primary svg,
+.btn-ask-outline svg {
+  width: 17px;
+  height: 17px;
+}
+
+.ask-cta-dot {
+  position: absolute;
+  left: 34px;
+  bottom: 22px;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--sun);
+  transform: rotate(45deg);
+}
+
+/* ===== Halaman Kotak Pertanyaan (/kotak-pertanyaan) ===== */
+.qbox-section {
+  padding: 52px 0 84px;
+  background: var(--surface);
+  min-height: 65vh;
+}
+
+.qbox-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 28px;
+}
+
+.qbox-header h1 {
+  margin: 0;
+  color: var(--heading);
+  font-size: clamp(28px, 3.4vw, 40px);
+  line-height: 1.15;
+}
+
+.qbox-header p {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+
+.qbox-alert {
+  max-width: 980px;
+  margin: 0 auto 24px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: var(--leaf-soft);
+  border: 1px solid rgba(39, 106, 66, 0.28);
+  color: var(--text);
+}
+
+html[data-mode="dark"] .qbox-alert {
+  background: rgba(39, 106, 66, 0.2);
+}
+
+.qbox-alert-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--leaf);
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.qbox-alert-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.qbox-alert strong {
+  display: block;
+  color: var(--heading);
+  margin-bottom: 4px;
+}
+
+.qbox-alert p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.qbox-alert code {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.qbox-tabs-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 26px;
+}
+
+.qbox-tabs {
+  display: inline-flex;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 24px rgba(var(--ink-rgb), 0.07);
+}
+
+.qbox-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--body);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.qbox-tab svg {
+  width: 16px;
+  height: 16px;
+}
+
+.qbox-tab:hover {
+  color: var(--heading);
+}
+
+.qbox-tab.is-active {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.qbox-card {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+  border-radius: 26px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 48px rgba(var(--ink-rgb), 0.08);
+  overflow: hidden;
+}
+
+.qbox-info {
+  padding: 40px 36px;
+  background: linear-gradient(165deg, var(--sky) 0%, var(--paper) 100%);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+
+.qbox-info h2 {
+  margin: 0;
+  font-size: 26px;
+  color: var(--heading);
+}
+
+.qbox-info-sub {
+  margin: 12px 0 28px;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.qbox-contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 20px;
+}
+
+.qbox-contact-list li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.qbox-ico {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(var(--ink-rgb), 0.06);
+}
+
+.qbox-ico svg {
+  width: 18px;
+  height: 18px;
+}
+
+.qbox-contact-list strong {
+  display: block;
+  color: var(--heading);
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+
+.qbox-contact-list a,
+.qbox-contact-list span {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.qbox-contact-list a:hover {
+  color: var(--ink-2);
+  text-decoration: underline;
+}
+
+.qbox-info-foot {
+  margin-top: auto;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.qbox-info-foot a {
+  color: var(--ink-2);
+  font-weight: 700;
+}
+
+.qbox-form {
+  padding: 40px 42px;
+  display: grid;
+  gap: 18px;
+}
+
+.qbox-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.qbox-field {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.qbox-field label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--heading);
+}
+
+.qbox-field .req {
+  color: var(--red);
+}
+
+.qbox-field input,
+.qbox-field select,
+.qbox-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 12px 15px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 14.5px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.qbox-field textarea {
+  resize: vertical;
+  min-height: 128px;
+}
+
+.qbox-field input:focus,
+.qbox-field select:focus,
+.qbox-field textarea:focus {
+  outline: none;
+  border-color: var(--ink-2);
+  box-shadow: 0 0 0 3px rgba(var(--ink-rgb), 0.12);
+}
+
+.qbox-counter {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.qbox-err {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--red);
+}
+
+.qbox-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 15px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #ffffff;
+  font-family: var(--body);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(var(--ink-rgb), 0.22);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.qbox-submit:hover {
+  background: var(--ink-2);
+  transform: translateY(-1px);
+}
+
+.qbox-submit svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* ===== Footer Biru Navy SMANSA (2 Baris: 5 Kolom Menu + Kontak & Peta) ===== */
+footer.site-footer {
+  border-top: 5px solid;
+  border-image: var(--logo-stripe) 1;
+  background: var(--ink-dark);
+  color: rgba(255, 255, 255, 0.84);
+  padding: 58px 0 28px;
+}
+
+footer.site-footer .foot-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  align-items: start;
+}
+
+footer.site-footer .foot-top-grid > *,
+.foot-bottom-split > * {
+  min-width: 0;
+}
+
+.foot-brand-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.foot-brand-head img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.foot-brand-name {
+  display: block;
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.foot-brand-sub {
+  display: block;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.72);
+  margin-top: 2px;
+}
+
+.foot-brand-desc {
+  margin: 0 0 16px;
+  font-size: 13.8px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 34ch;
+}
+
+footer.site-footer .foot-title {
+  margin: 0 0 14px;
+  font-family: var(--display);
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+footer.site-footer .foot-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+}
+
+footer.site-footer .foot-col a {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  transition: color 0.18s ease;
+}
+
+footer.site-footer .foot-col a:hover {
+  color: var(--sun);
+}
+
+.foot-ext {
+  font-size: 11.5px;
+  opacity: 0.72;
+}
+
+/* Baris 2 Footer: Informasi Kontak + Lokasi Sekolah */
+.foot-bottom-split {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.foot-info-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 13px;
+}
+
+.foot-info-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.84);
+  overflow-wrap: anywhere;
+}
+
+.foot-info-list svg {
+  width: 18px;
+  height: 18px;
+  color: var(--sun);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.foot-info-list a {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.foot-info-list a:hover {
+  color: var(--sun);
+}
+
+.foot-map-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.foot-map-head .foot-title {
+  margin-bottom: 0;
+}
+
+.foot-map-link {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--sun) !important;
+  white-space: nowrap;
+}
+
+.foot-map-link:hover {
+  text-decoration: underline;
+}
+
+.foot-map-wide {
+  height: 184px;
+  width: 100%;
+  border-radius: 14px;
+}
+
+footer.site-footer .copy {
+  margin-top: 34px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.copy-links {
+  display: flex;
+  gap: 18px;
+}
+
+.copy-links a {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.copy-links a:hover {
+  color: var(--sun);
+}
+
+@media (max-width: 1024px) {
+  footer.site-footer .foot-top-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 24px;
+  }
+
+  .foot-brand {
+    grid-column: 1 / -1;
+  }
+
+  .foot-bottom-split {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+}
+
+@media (max-width: 900px) {
+  .qbox-card {
+    grid-template-columns: 1fr;
+  }
+
+  .qbox-info {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 28px 24px;
+  }
+
+  .qbox-form {
+    padding: 28px 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ask-cta-card {
+    padding: 28px 22px;
+  }
+
+  .qbox-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .qbox-tab {
+    justify-content: center;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .qbox-row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  footer.site-footer {
+    padding: 44px 0 24px;
+  }
+
+  footer.site-footer .foot-top-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 18px;
+  }
+
+  footer.site-footer .foot-title {
+    font-size: 14.5px;
+    margin-bottom: 10px;
+  }
+
+  footer.site-footer .foot-col a {
+    font-size: 13.5px;
+  }
+
+  .foot-bottom-split {
+    margin-top: 28px;
+    padding-top: 24px;
+    gap: 22px;
+  }
+
+  .foot-map-wide {
+    height: 170px;
+  }
+
+  footer.site-footer .copy {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+  }
+}
+
+/* ===== Efek Mengetik (Typewriter) untuk Eyebrow & Kutipan ===== */
+.eyebrow-type {
+  min-height: 1.4em;
+}
+
+.eyebrow-type .type-cursor,
+.quote-type .type-cursor {
+  display: inline-block;
+  width: 2.5px;
+  height: 1em;
+  margin-left: 3px;
+  background: var(--ink-2);
+  vertical-align: -0.12em;
+  animation: smansa-blink 0.9s steps(2, start) infinite;
+}
+
+html[data-mode="dark"] .eyebrow-type .type-cursor,
+html[data-mode="dark"] .quote-type .type-cursor {
+  background: var(--sun);
+}
+
+@keyframes smansa-blink {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eyebrow-type .type-cursor,
+  .quote-type .type-cursor {
+    display: none;
+  }
+}
+

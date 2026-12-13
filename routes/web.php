@@ -94,10 +94,12 @@ Route::controller(SchoolPortalController::class)->group(function () {
     Route::get('/berita/{slug}/selengkapnya', 'beritaFull')->name('berita.full');
     Route::get('/berita/{slug}', 'beritaShow')->name('berita.show');
     Route::get('/spmb', 'spmb')->name('spmb');
+    Route::get('/faq', 'faq')->name('faq');
+    Route::get('/kotak-pertanyaan', 'kotakPertanyaan')->name('kotak-pertanyaan');
+    Route::post('/kotak-pertanyaan', 'storeKotakPertanyaan')->middleware('throttle:6,1')->name('kotak-pertanyaan.store');
     Route::get('/kontak', 'kontak')->name('kontak');
     Route::get('/tentang-proposal', 'proposal')->name('proposal');
     Route::get('/admin-demo', 'adminDemo')->name('admin-demo');
-    Route::get('/kebijakan-privasi', 'privasi')->name('privasi');
     Route::get('/peta-situs', 'petaSitus')->name('peta-situs');
 
     // Interactive JSON endpoints consumed by Vue 3 components

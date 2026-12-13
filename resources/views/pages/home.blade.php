@@ -228,7 +228,7 @@
         </div>
         <ul class="stat-row" style="--stat-cols: {{ min(5, max(1, $figures->count())) }}">
             @foreach($figures as $fig)
-            @php(preg_match('/^(\D*?)([\d.,]+)(.*)$/u', trim($fig['nilai']), $m))
+            @php preg_match('/^(\D*?)([\d.,]+)(.*)$/u', trim($fig['nilai']), $m); @endphp
             <li data-reveal style="--d: {{ $loop->index * 90 }}ms">
                 <p class="stat-num">
                     @if($m)
@@ -336,39 +336,97 @@
     </div>
 </section>
 
-<!-- Sambutan Kepala Sekolah -->
-@php($hasVerifiedWelcome = \App\Support\Sekolah::sambutanTerverifikasi() && filled($stats['principal_quote'] ?? ''))
-<section class="welcome welcome-principal {{ $hasVerifiedWelcome ? '' : 'is-draft' }}">
+<!-- Video Profil Sekolah (Dinamis dari Admin -> Beranda & Statistik) -->
+@if(($stats['home_video_enabled'] ?? '1') !== '0')
+@php
+    $videoBadge = trim((string) ($stats['home_video_badge'] ?? '')) ?: 'Video Profil Sekolah';
+    $videoTitle = trim((string) ($stats['home_video_title'] ?? '')) ?: 'Mengenal Lebih Dekat Profil SMAN 1 Kota Mojokerto';
+    $videoDesc = trim((string) ($stats['home_video_description'] ?? '')) ?: 'Tonton video profil SMA Negeri 1 Kota Mojokerto untuk melihat secara langsung suasana belajar, fasilitas unggulan, prestasi siswa, serta budaya Sekolah Adiwiyata Nasional yang inspiratif.';
+    $videoUrl = trim((string) ($stats['home_video_url'] ?? ''));
+    $videoEmbed = \App\Support\Sekolah::youtubeEmbedUrl($videoUrl);
+    $videoChannel = trim((string) ($stats['home_video_channel'] ?? '')) ?: 'Official YouTube SMAN 1 Kota Mojokerto';
+    $videoCaption = trim((string) ($stats['home_video_caption'] ?? '')) ?: 'Tonton di YouTube · Resolusi HD';
+    $channelUrl = trim((string) ($stats['youtube_url'] ?? ''));
+    $videoChannelUrl = ($channelUrl !== '' && ! str_starts_with($channelUrl, '[[')) ? $channelUrl : ($videoUrl !== '' ? $videoUrl : route('profil'));
+    $videoTargetUrl = $videoUrl !== '' ? $videoUrl : $videoChannelUrl;
+    $videoChannelExternal = str_starts_with($videoChannelUrl, 'http://') || str_starts_with($videoChannelUrl, 'https://');
+    $videoIsExternal = str_starts_with($videoTargetUrl, 'http://') || str_starts_with($videoTargetUrl, 'https://');
+@endphp
+<section class="video-profile" id="video-profil" aria-labelledby="video-profil-title">
     <div class="wrap">
-        @if($hasVerifiedWelcome)
+        <div class="vp-grid">
+            <div class="vp-copy" data-reveal>
+                <span class="vp-badge">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l10.8-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14Z"/></svg>
+                    {{ $videoBadge }}
+                </span>
+                <h2 id="video-profil-title">{{ $videoTitle }}</h2>
+                <p class="vp-desc">{{ $videoDesc }}</p>
+
+                <a href="{{ $videoChannelUrl }}" class="vp-channel" @if($videoChannelExternal) target="_blank" rel="noopener" @endif>
+                    <span class="vp-channel-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l10.8-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14Z"/></svg>
+                    </span>
+                    <span class="vp-channel-meta">
+                        <strong>{{ $videoChannel }}</strong>
+                        <small>{{ $videoCaption }}</small>
+                    </span>
+                </a>
+            </div>
+
+            <div class="vp-media" data-reveal style="--d: 120ms">
+                @if($videoEmbed)
+                    <div class="vp-frame">
+                        <iframe
+                            src="{{ $videoEmbed }}"
+                            title="{{ $videoTitle }}"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen
+                        ></iframe>
+                    </div>
+                @else
+                    <a href="{{ $videoTargetUrl }}" class="vp-placeholder" @if($videoIsExternal) target="_blank" rel="noopener" @endif aria-label="Buka {{ $videoTitle }}">
+                        <img src="/images/hero/smansa-hero-1280.webp" alt="{{ $videoTitle }}" loading="lazy" width="1280" height="720">
+                        <span class="vp-placeholder-overlay">
+                            <span class="vp-play-btn" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l10.8-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14Z"/></svg>
+                            </span>
+                            <span class="vp-placeholder-chip">
+                                {{ $videoIsExternal ? 'Tonton di YouTube' : 'Lihat Profil Sekolah' }}
+                            </span>
+                        </span>
+                    </a>
+                @endif
+            </div>
+        </div>
+    </div>
+</section>
+@endif
+
+<!-- Sambutan Kepala Sekolah -->
+@php
+    $principalPhoto = trim((string) ($stats['principal_photo'] ?? '')) ?: '/images/kepala-sekolah.webp';
+    $principalQuote = trim((string) ($stats['principal_quote'] ?? '')) ?: config('sekolah.kepala_sekolah.draf_kutipan');
+    $principalName = trim((string) ($stats['principal_name'] ?? '')) ?: config('sekolah.kepala_sekolah.nama');
+    $principalRole = trim((string) ($stats['principal_role'] ?? '')) ?: config('sekolah.kepala_sekolah.jabatan');
+@endphp
+<section class="welcome welcome-principal">
+    <div class="wrap">
         <figure data-reveal>
-            <img src="{{ $stats['principal_photo'] }}" alt="Foto {{ $stats['principal_name'] }}, {{ $stats['principal_role'] }}" loading="lazy" width="800" height="1427">
+            <img src="{{ $principalPhoto }}" alt="Foto {{ $principalName }}, {{ $principalRole }}" loading="lazy" width="800" height="1427">
         </figure>
         <div data-reveal style="--d: 120ms">
-            <span class="pill-leaf">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14Z"/><path d="M5 19 13 11"/></svg>
-                Sekolah Adiwiyata Nasional
+            <span class="eyebrow eyebrow-type" data-typewriter="Sambutan Kepala Sekolah" aria-label="Sambutan Kepala Sekolah">
+                <span class="type-text">Sambutan Kepala Sekolah</span><span class="type-cursor" aria-hidden="true"></span>
             </span>
-            <blockquote>“{{ $stats['principal_quote'] }}”</blockquote>
-            <cite>{{ $stats['principal_name'] }}<span>{{ $stats['principal_role'] }}</span></cite>
-            <a href="{{ route('profil') }}" class="btn btn-ink" style="margin-top:24px">Baca profil &amp; sambutan lengkap</a>
+            <blockquote class="quote-type" data-typewriter="“{{ $principalQuote }}”" data-typewriter-speed="34" data-typewriter-once="1" aria-label="“{{ $principalQuote }}”">
+                <span class="type-text">“{{ $principalQuote }}”</span><span class="type-cursor" aria-hidden="true"></span>
+            </blockquote>
+            <cite>{{ $principalName }}<span>{{ $principalRole }}</span></cite>
+            <a href="{{ route('profil') }}#pimpinan" class="btn btn-ink" style="margin-top:24px">Baca profil &amp; sambutan lengkap</a>
         </div>
-        @else
-        {{-- Draf generik tanpa nama/foto pejabat: tidak menaruh kata-kata atas nama orang sungguhan. --}}
-        <figure class="welcome-emblem" data-reveal>
-            <img src="/images/logo-smansa.webp" alt="" loading="lazy" decoding="async" width="240" height="210">
-        </figure>
-        <div data-reveal style="--d: 120ms">
-            <span class="pill-leaf">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14Z"/><path d="M5 19 13 11"/></svg>
-                Sambutan Kepala Sekolah
-            </span>
-            <blockquote>“{{ config('sekolah.kepala_sekolah.draf_kutipan') }}”</blockquote>
-            <cite>Kepala SMAN 1 Kota Mojokerto<span>Sekolah Adiwiyata Nasional</span></cite>
-            @include('partials.sample-tag', ['label' => 'Draf sambutan, akan diganti naskah resmi sekolah', 'class' => 'sample-tag-block'])
-            <a href="{{ route('profil') }}#pimpinan" class="btn btn-ink" style="margin-top:20px">Baca sambutan lengkap</a>
-        </div>
-        @endif
     </div>
 </section>
 

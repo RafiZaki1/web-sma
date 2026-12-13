@@ -39,7 +39,7 @@ class SecurityHeaders
                 "img-src 'self' data: https:",
                 "font-src 'self' data:",
                 "connect-src 'self'",
-                'frame-src https://www.google.com https://maps.google.com',
+                'frame-src https://www.google.com https://maps.google.com https://www.youtube.com https://www.youtube-nocookie.com',
                 "frame-ancestors 'self'",
                 "base-uri 'self'",
                 "form-action 'self'",

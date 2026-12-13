@@ -33,6 +33,7 @@
             $res('galeri', 'image'),
             $res('ekskul', 'run'),
             $res('dokumen', 'file'),
+            $res('faq', 'file'),
         ],
         'Profil & Fasilitas' => [
             ['label' => 'Beranda & Statistik', 'href' => route('admin.home-content.edit'), 'icon' => 'sliders', 'on' => request()->routeIs('admin.home-content.*')],
@@ -48,6 +49,7 @@
             ['label' => 'Info & Link SPMB', 'href' => route('admin.spmb-links.edit'), 'icon' => 'sliders', 'on' => request()->routeIs('admin.spmb-links.*')],
         ],
         'Layanan Publik' => [
+            $res('kotak-pertanyaan', 'inbox') + ['badge' => ($n = rescue(fn () => \App\Models\QuestionBoxMessage::where('status', 'Baru')->count(), 0, false)) ? $n.' baru' : null],
             $res('ppid-masuk', 'inbox') + ['badge' => ($n = \App\Models\InformationRequest::where('status', 'Baru')->count()) ? $n.' baru' : null],
             $res('pengaduan', 'alert') + ['badge' => ($n = \App\Models\Complaint::where('status', 'Diterima')->count()) ? $n.' baru' : null],
             $res('tracer-study', 'users'),

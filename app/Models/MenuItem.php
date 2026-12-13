@@ -38,7 +38,9 @@ class MenuItem extends Model
         'humas' => 'Humas',
         'administrasi' => 'Administrasi',
         'spmb' => 'SPMB',
-        'kontak' => 'Kontak',
+        'faq' => 'FAQ (Tanya Jawab)',
+        'kotak-pertanyaan' => 'Kotak Pertanyaan',
+        'kontak' => 'Kontak & Denah 2D',
         'ppid' => 'PPID & Informasi Publik',
         'pengaduan' => 'Pengaduan & Aspirasi',
         'alumni' => 'Layanan Alumni',
@@ -71,10 +73,13 @@ class MenuItem extends Model
             ['Administrasi', 'administrasi'],
         ]],
         ['Ekstrakurikuler', 'ekskul'],
-        ['Kontak', 'kontak', [
-            ['PPID & Informasi Publik', 'ppid', 'hp'],
-            ['Pengaduan & Aspirasi', 'pengaduan', 'hp'],
-            ['Layanan Alumni', 'alumni', 'hp'],
+        ['Informasi', 'kontak', [
+            ['FAQ (Tanya Jawab)', 'faq'],
+            ['Kotak Pertanyaan', 'kotak-pertanyaan'],
+            ['Kontak & Denah 2D', 'kontak'],
+            ['PPID & Informasi Publik', 'ppid'],
+            ['Pengaduan & Aspirasi', 'pengaduan'],
+            ['Layanan Alumni', 'alumni'],
         ]],
     ];
 

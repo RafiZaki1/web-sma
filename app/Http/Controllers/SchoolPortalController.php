@@ -7,9 +7,11 @@ use App\Models\Agenda;
 use App\Models\Announcement;
 use App\Models\Document;
 use App\Models\Extracurricular;
+use App\Models\Faq;
 use App\Models\Gallery;
 use App\Models\HeroSlide;
 use App\Models\News;
+use App\Models\QuestionBoxMessage;
 use App\Models\Setting;
 use App\Models\SpmbInquiry;
 use App\Models\SpmbTrack;
@@ -64,6 +66,69 @@ class SchoolPortalController extends Controller
             'galleries' => $galleries,
             'spmbTracks' => $spmbTracks,
         ]);
+    }
+
+    public function faq(): View
+    {
+        return view('pages.faq', [
+            'stats' => $this->schoolStats(),
+            'faqs' => Faq::publishedList(),
+        ]);
+    }
+
+    public function kotakPertanyaan(): View
+    {
+        return view('pages.kotak-pertanyaan', [
+            'stats' => $this->schoolStats(),
+            'categories' => QuestionBoxMessage::CATEGORIES,
+        ]);
+    }
+
+    public function storeKotakPertanyaan(Request $request)
+    {
+        $data = $request->validate([
+            'type' => ['required', 'in:pertanyaan,masukan'],
+            'name' => ['required', 'string', 'max:120'],
+            'whatsapp' => ['required', 'string', 'max:30'],
+            'email' => ['required', 'email', 'max:160'],
+            'category' => ['required', 'string', 'max:80'],
+            'message' => ['required', 'string', 'min:10', 'max:3000'],
+        ], [
+            'name.required' => 'Nama lengkap wajib diisi.',
+            'whatsapp.required' => 'Nomor WhatsApp wajib diisi.',
+            'email.required' => 'Alamat email wajib diisi.',
+            'email.email' => 'Format alamat email tidak valid.',
+            'category.required' => 'Silakan pilih kategori terlebih dahulu.',
+            'message.required' => 'Pesan tidak boleh kosong.',
+            'message.min' => 'Pesan minimal 10 karakter agar petugas dapat memahami pertanyaan Anda.',
+        ]);
+
+        if (Sekolah::formsDisabled()) {
+            return redirect()->route('kotak-pertanyaan')
+                ->with('qbox_sent', [
+                    'ticket' => 'DEMO-'.now()->format('Ymd'),
+                    'type' => $data['type'],
+                    'demo' => true,
+                ]);
+        }
+
+        $record = QuestionBoxMessage::create([
+            'ticket' => QuestionBoxMessage::nextTicket($data['type']),
+            'type' => $data['type'],
+            'name' => trim($data['name']),
+            'whatsapp' => trim($data['whatsapp']),
+            'email' => trim($data['email']),
+            'category' => trim($data['category']),
+            'message' => trim($data['message']),
+            'status' => 'Baru',
+        ]);
+
+        return redirect()->route('kotak-pertanyaan')
+            ->with('qbox_sent', [
+                'ticket' => $record->ticket,
+                'type' => $record->type,
+                'demo' => false,
+            ]);
     }
 
     public function profil(): View
@@ -241,11 +306,6 @@ class SchoolPortalController extends Controller
                     'type' => $d->extension(), 'date' => $d->published_at?->toDateString(),
                 ])->values(),
         ]);
-    }
-
-    public function privasi(): View
-    {
-        return view('pages.privasi', ['stats' => $this->schoolStats()]);
     }
 
     public function petaSitus(): View

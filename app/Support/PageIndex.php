@@ -44,9 +44,10 @@ class PageIndex
         ['cek-fakta', null, 'Cek Fakta', 'Layanan', 'Klarifikasi kabar seputar sekolah dan formulir lapor hoaks.', 'hoaks hoax klarifikasi lapor link penipuan berita palsu', '0.6'],
         ['alumni', null, 'Layanan Alumni & Tracer Study', 'Layanan', 'Legalisir ijazah, surat keterangan, dan tracer study.', 'alumni legalisir ijazah tracer', '0.6'],
 
+        ['faq', null, 'FAQ (Tanya Jawab)', 'Informasi', 'Pertanyaan yang sering diajukan seputar SPMB, kurikulum, dan layanan sekolah.', 'faq tanya jawab pertanyaan umum spmb kurikulum', '0.7'],
+        ['kotak-pertanyaan', null, 'Kotak Pertanyaan & Masukan', 'Informasi', 'Formulir kirim pertanyaan, saran, dan masukan ke Service Desk sekolah.', 'kotak pertanyaan masukan saran hubungi service desk', '0.6'],
         ['proposal', null, 'Tentang Proposal Website', 'Informasi', 'Manfaat, fitur, dan tahapan pengerjaan website.', 'proposal manfaat fitur tahapan pengembang', '0.4'],
         ['admin-demo', null, 'Demo Panel Admin', 'Informasi', 'Simulasi cara staf menambah berita, agenda, dan dokumen.', 'admin kelola cms dashboard', null],
-        ['privasi', null, 'Kebijakan Privasi', 'Informasi', 'Cara website mengelola data pengunjung.', 'privasi data pribadi cookie', '0.3'],
         ['peta-situs', null, 'Peta Situs', 'Informasi', 'Daftar seluruh halaman website.', 'sitemap daftar halaman', '0.3'],
     ];
 

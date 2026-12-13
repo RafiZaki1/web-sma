@@ -75,14 +75,13 @@ return [
     ],
 
     // Ikon hanya tampil jika URL sudah diisi (bukan placeholder).
-    // URL di bawah adalah TAUTAN CONTOH (halaman utama platform) sampai akun resmi sekolah diisi;
-    // ubah 'sosial_contoh' menjadi false setelah URL resmi dimasukkan.
-    'sosial_contoh' => true,
+    // Dapat diubah kapan saja melalui Admin → Pengaturan Sekolah.
+    'sosial_contoh' => false,
     'sosial' => [
-        'instagram' => 'https://www.instagram.com/',
+        'instagram' => 'https://www.instagram.com/smanegeri1mojokerto?evlk=MWgwbWMzNGpvcW9udQ==',
         'tiktok' => '[[ISI: URL TikTok resmi]]',
-        'youtube' => 'https://www.youtube.com/',
-        'facebook' => 'https://www.facebook.com/',
+        'youtube' => 'https://youtube.com/@smanegeri1mojokerto01?si=Zbc5r95nMRR7irr9',
+        'facebook' => 'https://www.facebook.com/share/195nA6KYFt/',
     ],
 
     'layanan_digital' => [
@@ -100,7 +99,7 @@ return [
         // Ubah ke true hanya setelah naskah sambutan resmi dari sekolah tersedia & diverifikasi
         // (isi naskahnya di Admin → Pengaturan). Selama false, yang tampil adalah draf generik di bawah
         // dengan label "Draf sambutan" dan TANPA nama/foto kepala sekolah.
-        'sambutan_terverifikasi' => false,
+        'sambutan_terverifikasi' => true,
         'draf_kutipan' => 'Sekolah adalah rumah kedua tempat setiap anak belajar menjadi pribadi yang cerdas, berkarakter, dan peduli lingkungan.',
         'draf_sambutan' => [
             'Selamat datang di website SMA Negeri 1 Kota Mojokerto. Website ini kami hadirkan sebagai pintu informasi bagi siswa, orang tua, alumni, dan masyarakat yang ingin mengenal Smansa lebih dekat.',

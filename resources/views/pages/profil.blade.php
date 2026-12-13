@@ -174,38 +174,30 @@
 
 <section id="pimpinan" style="background:var(--sky)">
     <div class="wrap">
-        @php($hasVerifiedMessage = \App\Support\Sekolah::sambutanTerverifikasi() && filled($stats['principal_message'] ?? ''))
+        @php
+            $principalPhoto = trim((string) ($stats['principal_photo'] ?? '')) ?: '/images/kepala-sekolah.webp';
+            $principalName = trim((string) ($stats['principal_name'] ?? '')) ?: config('sekolah.kepala_sekolah.nama');
+            $principalRole = trim((string) ($stats['principal_role'] ?? '')) ?: config('sekolah.kepala_sekolah.jabatan');
+            $principalParagraphs = filled($stats['principal_message'] ?? '')
+                ? preg_split('/\R{2,}/', trim($stats['principal_message']))
+                : config('sekolah.kepala_sekolah.draf_sambutan');
+        @endphp
         <div class="welcome welcome-principal" style="background:transparent;padding:0">
-            <div class="wrap {{ $hasVerifiedMessage ? '' : 'is-draft' }}" style="padding:0">
-                @if($hasVerifiedMessage)
+            <div class="wrap" style="padding:0">
                 <figure data-reveal>
-                    <img src="{{ $stats['principal_photo'] }}" alt="Foto {{ $stats['principal_name'] }}, {{ $stats['principal_role'] }}" loading="lazy" width="800" height="1427">
+                    <img src="{{ $principalPhoto }}" alt="Foto {{ $principalName }}, {{ $principalRole }}" loading="lazy" width="800" height="1427">
                 </figure>
                 <div data-reveal style="--d: 120ms">
-                    <span class="pill-leaf">Sambutan Kepala Sekolah</span>
-                    <h2 style="margin-top:12px">Pendidikan bermutu yang berakar pada karakter &amp; lingkungan</h2>
-                    @foreach(preg_split('/\R{2,}/', trim($stats['principal_message'])) as $paragraph)
+                    <span class="eyebrow eyebrow-type" data-typewriter="Sambutan Kepala Sekolah" aria-label="Sambutan Kepala Sekolah">
+                        <span class="type-text">Sambutan Kepala Sekolah</span><span class="type-cursor" aria-hidden="true"></span>
+                    </span>
+                    <h2 style="margin-top:8px">Pendidikan bermutu yang berakar pada karakter &amp; lingkungan</h2>
+                    @foreach($principalParagraphs as $paragraph)
                         <p style="margin-top:14px;color:var(--muted)">{!! nl2br(e($paragraph)) !!}</p>
                     @endforeach
-                    <cite style="margin-top:18px">{{ $stats['principal_name'] }}<span>{{ $stats['principal_role'] }}</span></cite>
+                    <cite style="margin-top:18px">{{ $principalName }}<span>{{ $principalRole }}</span></cite>
                     <a href="{{ route('guru') }}" class="btn btn-ink" style="margin-top:22px">Kenali para pendidik Smansa &rarr;</a>
                 </div>
-                @else
-                {{-- Draf generik tanpa nama/foto pejabat sampai naskah resmi diverifikasi (config sekolah.kepala_sekolah). --}}
-                <figure class="welcome-emblem" data-reveal>
-                    <img src="/images/logo-smansa.webp" alt="" loading="lazy" decoding="async" width="240" height="210">
-                </figure>
-                <div data-reveal style="--d: 120ms">
-                    <span class="pill-leaf">Sambutan Kepala Sekolah</span>
-                    <h2 style="margin-top:12px">Pendidikan bermutu yang berakar pada karakter &amp; lingkungan</h2>
-                    @foreach(config('sekolah.kepala_sekolah.draf_sambutan') as $paragraph)
-                        <p style="margin-top:14px;color:var(--muted)">{{ $paragraph }}</p>
-                    @endforeach
-                    <cite style="margin-top:18px">Kepala SMAN 1 Kota Mojokerto<span>Sekolah Adiwiyata Nasional</span></cite>
-                    @include('partials.sample-tag', ['label' => 'Draf sambutan, akan diganti naskah resmi sekolah', 'class' => 'sample-tag-block'])
-                    <a href="{{ route('guru') }}" class="btn btn-ink" style="margin-top:22px">Kenali para pendidik Smansa &rarr;</a>
-                </div>
-                @endif
             </div>
         </div>
 

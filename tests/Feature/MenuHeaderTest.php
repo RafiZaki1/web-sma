@@ -26,7 +26,7 @@ class MenuHeaderTest extends TestCase
 
     public function test_header_shows_default_menu_in_order(): void
     {
-        $this->get('/')->assertOk()->assertSeeInOrder(['aria-label="Menu utama"', '>Beranda<', '>Profil<', '>Prestasi<', '>Pengumuman<', '>Berita<', '>Program<', '>Ekstrakurikuler<', '>Kontak<'], false);
+        $this->get('/')->assertOk()->assertSeeInOrder(['aria-label="Menu utama"', '>Beranda<', '>Profil<', '>Prestasi<', '>Pengumuman<', '>Berita<', '>Program<', '>Ekstrakurikuler<', '>Informasi<'], false);
     }
 
     public function test_admin_can_open_menu_pages_and_rename_a_menu(): void
@@ -140,7 +140,7 @@ class MenuHeaderTest extends TestCase
 
         $this->assertNull($ekskul->fresh()->parent_id);
         $this->assertSame(1, MenuItem::where('page', 'ekskul')->count());
-        $this->get('/')->assertSeeInOrder(['aria-label="Menu utama"', '>Program<', '>Ekstrakurikuler<', '>Kontak<'], false);
+        $this->get('/')->assertSeeInOrder(['aria-label="Menu utama"', '>Program<', '>Ekstrakurikuler<', '>Informasi<'], false);
     }
 
     public function test_news_appears_on_the_page_matching_its_category(): void

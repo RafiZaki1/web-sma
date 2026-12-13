@@ -63,6 +63,57 @@
             </div>
         </section>
 
+        <!-- 1b. Video Profil Sekolah (Beranda) -->
+        <section class="app-card">
+            <div class="card-pad grid2">
+                <h2 class="form-section span-all">Video Profil Sekolah (Beranda)</h2>
+                <p class="hint span-all" style="margin:-10px 0 14px">Menampilkan bagian pengenalan profil sekolah beserta pemutar video YouTube di halaman Beranda. Tempel link YouTube (watch / youtu.be / shorts) agar otomatis tampil sebagai pemutar video.</p>
+
+                <div class="field span-all">
+                    <label class="check">
+                        <input type="hidden" name="home_video_enabled" value="0">
+                        <input type="checkbox" name="home_video_enabled" value="1" @checked(old('home_video_enabled', $values['home_video_enabled']) !== '0')>
+                        <span>
+                            <strong>Tampilkan bagian Video Profil Sekolah di Beranda</strong>
+                            <span class="hint" style="display:block;margin-top:2px">Hilangkan centang jika ingin menyembunyikan bagian ini sementara.</span>
+                        </span>
+                    </label>
+                </div>
+
+                <div class="field">
+                    <label for="home_video_badge">Label kecil (badge)</label>
+                    <input id="home_video_badge" type="text" name="home_video_badge" value="{{ old('home_video_badge', $values['home_video_badge']) }}" maxlength="60" placeholder="Video Profil Sekolah">
+                </div>
+
+                <div class="field">
+                    <label for="home_video_url">URL Video YouTube</label>
+                    <input id="home_video_url" type="url" name="home_video_url" value="{{ old('home_video_url', $values['home_video_url']) }}" maxlength="500" placeholder="https://www.youtube.com/watch?v=...">
+                    <div class="hint">Kosongkan bila belum ada video — akan tampil kartu pratinjau foto sekolah menuju halaman Profil / YouTube.</div>
+                    @error('home_video_url')<div class="err">{{ $message }}</div>@enderror
+                </div>
+
+                <div class="field span-all">
+                    <label for="home_video_title">Judul bagian profil</label>
+                    <input id="home_video_title" type="text" name="home_video_title" value="{{ old('home_video_title', $values['home_video_title']) }}" maxlength="160" placeholder="Mengenal Lebih Dekat Profil SMAN 1 Kota Mojokerto">
+                </div>
+
+                <div class="field span-all">
+                    <label for="home_video_description">Deskripsi singkat</label>
+                    <textarea id="home_video_description" name="home_video_description" rows="2" maxlength="600" style="min-height:84px">{{ old('home_video_description', $values['home_video_description']) }}</textarea>
+                </div>
+
+                <div class="field" style="margin-bottom:0">
+                    <label for="home_video_channel">Nama channel YouTube</label>
+                    <input id="home_video_channel" type="text" name="home_video_channel" value="{{ old('home_video_channel', $values['home_video_channel']) }}" maxlength="120" placeholder="Official YouTube SMAN 1 Kota Mojokerto">
+                </div>
+
+                <div class="field" style="margin-bottom:0">
+                    <label for="home_video_caption">Keterangan bawah channel</label>
+                    <input id="home_video_caption" type="text" name="home_video_caption" value="{{ old('home_video_caption', $values['home_video_caption']) }}" maxlength="120" placeholder="Tonton di YouTube · Resolusi HD">
+                </div>
+            </div>
+        </section>
+
         <!-- 2. URL Layanan Digital -->
         <section class="app-card">
             <div class="card-pad grid2">

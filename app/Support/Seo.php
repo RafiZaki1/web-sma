@@ -57,7 +57,6 @@ class Seo
         'alumni' => ['alumni', 'Layanan Alumni', null],
         'proposal' => ['beranda', 'Tentang Proposal', null],
         'admin-demo' => ['beranda', 'Demo Panel Admin', 'proposal'],
-        'privasi' => ['beranda', 'Kebijakan Privasi', null],
         'peta-situs' => ['beranda', 'Peta Situs', null],
     ];
 
