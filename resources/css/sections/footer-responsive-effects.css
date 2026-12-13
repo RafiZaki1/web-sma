@@ -1,0 +1,89 @@
+@media (max-width: 600px) {
+  .ask-cta-card {
+    padding: 28px 22px;
+  }
+
+  .qbox-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .qbox-tab {
+    justify-content: center;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .qbox-row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  footer.site-footer {
+    padding: 44px 0 24px;
+  }
+
+  footer.site-footer .foot-classic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 18px;
+  }
+
+  footer.site-footer .foot-brand,
+  footer.site-footer .foot-map-col {
+    grid-column: 1 / -1;
+  }
+
+  footer.site-footer .foot-title {
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+
+  footer.site-footer .foot-col a {
+    font-size: 13.5px;
+  }
+
+  .foot-map-classic {
+    height: 180px;
+  }
+
+  footer.site-footer .copy {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+  }
+}
+
+/* ===== Efek Mengetik (Typewriter) untuk Eyebrow & Kutipan ===== */
+.eyebrow-type {
+  min-height: 1.4em;
+}
+
+.eyebrow-type .type-cursor,
+.quote-type .type-cursor {
+  display: inline-block;
+  width: 2.5px;
+  height: 1em;
+  margin-left: 3px;
+  background: var(--ink-2);
+  vertical-align: -0.12em;
+  animation: smansa-blink 0.9s steps(2, start) infinite;
+}
+
+html[data-mode="dark"] .eyebrow-type .type-cursor,
+html[data-mode="dark"] .quote-type .type-cursor {
+  background: var(--sun);
+}
+
+@keyframes smansa-blink {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eyebrow-type .type-cursor,
+  .quote-type .type-cursor {
+    display: none;
+  }
+}

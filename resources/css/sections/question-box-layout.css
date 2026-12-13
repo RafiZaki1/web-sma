@@ -1,0 +1,184 @@
+.btn-ask-primary:hover {
+  background: var(--ink-2);
+  transform: translateY(-2px);
+}
+
+.btn-ask-outline {
+  background: var(--paper);
+  color: var(--heading);
+  border: 1.5px solid var(--line);
+}
+
+.btn-ask-outline:hover {
+  border-color: var(--ink-2);
+  transform: translateY(-2px);
+}
+
+.btn-ask-primary svg,
+.btn-ask-outline svg {
+  width: 17px;
+  height: 17px;
+}
+
+.ask-cta-dot {
+  position: absolute;
+  left: 34px;
+  bottom: 22px;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--sun);
+  transform: rotate(45deg);
+}
+
+/* ===== Halaman Kotak Pertanyaan (/kotak-pertanyaan) ===== */
+.qbox-section {
+  padding: 52px 0 84px;
+  background: var(--surface);
+  min-height: 65vh;
+}
+
+.qbox-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 28px;
+}
+
+.qbox-header h1 {
+  margin: 0;
+  color: var(--heading);
+  font-size: clamp(28px, 3.4vw, 40px);
+  line-height: 1.15;
+}
+
+.qbox-header p {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+
+.qbox-alert {
+  max-width: 980px;
+  margin: 0 auto 24px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: var(--leaf-soft);
+  border: 1px solid rgba(39, 106, 66, 0.28);
+  color: var(--text);
+}
+
+html[data-mode="dark"] .qbox-alert {
+  background: rgba(39, 106, 66, 0.2);
+}
+
+.qbox-alert-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--leaf);
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.qbox-alert-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.qbox-alert strong {
+  display: block;
+  color: var(--heading);
+  margin-bottom: 4px;
+}
+
+.qbox-alert p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.qbox-alert code {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.qbox-tabs-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 26px;
+}
+
+.qbox-tabs {
+  display: inline-flex;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 24px rgba(var(--ink-rgb), 0.07);
+}
+
+.qbox-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--body);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.qbox-tab svg {
+  width: 16px;
+  height: 16px;
+}
+
+.qbox-tab:hover {
+  color: var(--heading);
+}
+
+.qbox-tab.is-active {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.qbox-card {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+  border-radius: 26px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 48px rgba(var(--ink-rgb), 0.08);
+  overflow: hidden;
+}
+
+.qbox-info {
+  padding: 40px 36px;
+  background: linear-gradient(165deg, var(--sky) 0%, var(--paper) 100%);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+
+.qbox-info h2 {
+  margin: 0;
+  font-size: 26px;
+  color: var(--heading);
+}

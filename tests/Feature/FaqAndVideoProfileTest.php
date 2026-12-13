@@ -21,9 +21,8 @@ class FaqAndVideoProfileTest extends TestCase
             ->assertSeeInOrder(['Kabar dari Smansa', 'Mengenal Lebih Dekat Profil SMAN 1 Kota Mojokerto'])
             ->assertSee('https://www.youtube-nocookie.com/embed/nMkRdiLYahs?rel=0', false)
             ->assertDontSee('id="faq"', false)
-            ->assertSee('Menu Utama')
-            ->assertSee('Aplikasi Siswa')
-            ->assertSee('Informasi Kontak')
+            ->assertSee('Sekolah')
+            ->assertSee('Informasi &amp; Layanan', false)
             ->assertSee('Lokasi Sekolah');
 
         $csp = (string) $response->headers->get('Content-Security-Policy');
