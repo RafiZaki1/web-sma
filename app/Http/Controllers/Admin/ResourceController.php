@@ -82,14 +82,20 @@ class ResourceController extends Controller
     public function updateStatus(Request $request, string $resource, int $id): RedirectResponse
     {
         $def = AdminResources::get($resource);
-        $field = $def['fields']['status'] ?? null;
+        $column = $request->has('is_active') ? 'is_active' : 'status';
+        $field = $def['fields'][$column] ?? null;
         abort_unless($field && ($field['type'] ?? null) === 'select', 404);
 
         $item = $def['model']::findOrFail($id);
-        $data = $request->validate(['status' => $field['rules']]);
-        $item->update(['status' => $data['status']]);
+        $rules = $column === 'is_active' ? 'required|boolean' : $field['rules'];
+        $data = $request->validate([$column => $rules]);
+        $item->update([$column => $column === 'is_active' ? (bool) $data[$column] : $data[$column]]);
 
-        return back()->with('status', 'Status berhasil diubah menjadi '.$data['status'].'.');
+        $label = $column === 'is_active'
+            ? ((bool) $data[$column] ? 'Aktif' : 'Nonaktif')
+            : $data[$column];
+
+        return back()->with('status', 'Status berhasil diubah menjadi '.$label.'.');
     }
 
     public function destroy(string $resource, int $id): RedirectResponse

@@ -65,7 +65,8 @@ class PublicServiceController extends Controller
 
     public function ppid(Request $request): View
     {
-        $documents = Document::whereIn('section', ['ppid_berkala', 'ppid_serta_merta', 'ppid_setiap_saat'])
+        $documents = Document::active()
+            ->whereIn('section', ['ppid_berkala', 'ppid_serta_merta', 'ppid_setiap_saat'])
             ->orderBy('sort_order')->orderBy('title')->get()->groupBy('section');
 
         $lookup = null;

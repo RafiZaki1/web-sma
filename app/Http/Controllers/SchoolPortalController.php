@@ -142,7 +142,7 @@ class SchoolPortalController extends Controller
     {
         return view('pages.akademik', $this->unitContent(['Akademik'], ['Akademik']) + [
             'stats' => $this->schoolStats(),
-            'unduhan' => Document::section('unduhan')->get()->filter->isAvailable()->values(),
+            'unduhan' => Document::active()->section('unduhan')->get()->filter->isAvailable()->values(),
         ]);
     }
 
@@ -153,7 +153,7 @@ class SchoolPortalController extends Controller
             'news' => News::published()->whereIn('category', $newsCategories)
                 ->orderByDesc('published_at')->orderByDesc('id')->take(6)->get(News::LIST_COLUMNS),
             'agendas' => $this->upcomingAgendas()->whereIn('category', $agendaCategories)->values(),
-            'documents' => Document::whereIn('category', $documentUnits)->orderBy('sort_order')->orderBy('title')
+            'documents' => Document::active()->whereIn('category', $documentUnits)->orderBy('sort_order')->orderBy('title')
                 ->get()->filter->isAvailable()->values(),
         ];
     }
@@ -444,7 +444,7 @@ class SchoolPortalController extends Controller
                 ->where(fn ($w) => Search::any($w, ['name', 'role'], $q))
                 ->orderBy('sort_order')->take(5)->get(['name', 'role', 'staff_type'])
                 ->map(fn ($t) => ['title' => $t->name, 'meta' => $t->role, 'url' => route('guru', ['q' => $t->plain_name], false).($t->staff_type === 'tendik' ? '#tendik' : '')])->all()],
-            ['key' => 'documents', 'label' => 'Unduhan', 'items' => Document::where(fn ($w) => Search::any($w, ['title', 'category'], $q))
+            ['key' => 'documents', 'label' => 'Unduhan', 'items' => Document::active()->where(fn ($w) => Search::any($w, ['title', 'category'], $q))
                 ->orderBy('section')->orderBy('sort_order')->get()
                 ->filter->isAvailable()->unique('title')->take(5)
                 ->map(fn ($d) => ['title' => $d->title, 'meta' => collect([$d->extension(), $d->sizeLabel(), $d->category])->filter()->join(' · '), 'url' => $d->url(), 'download' => ! $d->isExternal()])->values()->all()],

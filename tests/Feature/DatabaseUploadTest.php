@@ -114,4 +114,21 @@ class DatabaseUploadTest extends TestCase
             $this->assertNull(Achievement::find($item->id));
         }
     }
+
+    public function test_ppid_documents_start_inactive_and_can_be_toggled_by_admin(): void
+    {
+        $ppidDoc = Document::where('section', 'ppid_berkala')->firstOrFail();
+        $this->assertFalse($ppidDoc->is_active);
+        $this->get('/ppid')->assertOk()->assertDontSee($ppidDoc->title);
+
+        $this->patch("/admin/dokumen/{$ppidDoc->id}/status", ['is_active' => 1])
+            ->assertRedirect()->assertSessionHasNoErrors();
+        $this->assertTrue($ppidDoc->refresh()->is_active);
+        $this->get('/ppid')->assertOk()->assertSee($ppidDoc->title);
+
+        $this->patch("/admin/dokumen/{$ppidDoc->id}/status", ['is_active' => 0])
+            ->assertRedirect()->assertSessionHasNoErrors();
+        $this->assertFalse($ppidDoc->refresh()->is_active);
+        $this->get('/ppid')->assertOk()->assertDontSee($ppidDoc->title);
+    }
 }

@@ -140,7 +140,7 @@ class AdminResources
                 'singular' => 'dokumen',
                 'order' => [['section', 'asc'], ['sort_order', 'asc']],
                 'search' => ['title', 'category'],
-                'columns' => ['title' => 'Judul', 'section' => 'Bagian', 'year' => 'Tahun', 'file_path' => 'File'],
+                'columns' => ['title' => 'Judul', 'section' => 'Bagian', 'year' => 'Tahun', 'is_active' => 'Status'],
                 'fields' => [
                     'title' => ['type' => 'text', 'label' => 'Judul dokumen', 'rules' => 'required|string|max:255'],
                     'section' => ['type' => 'select', 'label' => 'Tampil di', 'options' => Document::SECTIONS, 'rules' => 'required|in:'.implode(',', array_keys(Document::SECTIONS))],
@@ -148,7 +148,8 @@ class AdminResources
                     'year' => ['type' => 'text', 'label' => 'Tahun', 'rules' => 'nullable|string|max:20', 'hint' => 'Contoh: 2026 atau 2026/2027'],
                     'file_path' => ['type' => 'file', 'label' => 'File dokumen', 'rules' => 'nullable', 'dir' => 'dokumen', 'hint' => 'Kosong = dokumen disembunyikan dari pusat unduhan. Bisa juga taruh PDF di public/dokumen/ lalu isi /dokumen/nama-file.pdf. Ukuran file dihitung otomatis.'],
                     'published_at' => ['type' => 'date', 'label' => 'Tanggal terbit', 'rules' => 'nullable|date'],
-                    'is_sample' => ['type' => 'select', 'label' => 'Sumber data', 'options' => ['0' => 'Data resmi sekolah', '1' => 'Data contoh (tampil label "Data contoh")'], 'rules' => 'required|boolean', 'default' => 0],
+                    'is_active' => ['type' => 'select', 'label' => 'Status tampilan', 'options' => ['1' => 'Aktif (Tampil di website)', '0' => 'Nonaktif (Disembunyikan)'], 'rules' => 'nullable|boolean', 'default' => 1, 'half' => true],
+                    'is_sample' => ['type' => 'select', 'label' => 'Sumber data', 'options' => ['0' => 'Data resmi sekolah', '1' => 'Data contoh (tampil label "Data contoh")'], 'rules' => 'required|boolean', 'default' => 0, 'half' => true],
                 ],
             ],
             'slider-hero' => [

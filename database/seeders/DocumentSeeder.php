@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Document;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Schema;
 
 /**
  * Dokumen pusat unduhan dan PPID. Untuk presentasi, setiap judul punya file PDF contoh
@@ -46,20 +47,26 @@ class DocumentSeeder extends Seeder
             'Buku Saku Tata Tertib & Budaya Adiwiyata Siswa',
         ])->delete();
 
+        $hasIsActive = Schema::hasColumn('documents', 'is_active');
+
         foreach (self::DOCS as $i => [$section, $title, $category, $year, $file, $date]) {
             $doc = Document::firstOrNew(['section' => $section, 'title' => $title]);
             // File resmi yang sudah diunggah admin tidak ditimpa.
             if ($doc->exists && $doc->file_path && ! $doc->is_sample) {
                 continue;
             }
-            $doc->fill([
+            $attrs = [
                 'category' => $category,
                 'year' => $year,
                 'file_path' => '/dokumen/'.$file,
                 'published_at' => $date,
                 'sort_order' => ($i + 1) * 10,
                 'is_sample' => true,
-            ])->save();
+            ];
+            if ($hasIsActive && ! $doc->exists) {
+                $attrs['is_active'] = ! str_starts_with($section, 'ppid_');
+            }
+            $doc->fill($attrs)->save();
         }
     }
 }

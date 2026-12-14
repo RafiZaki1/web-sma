@@ -14,9 +14,14 @@ class Document extends Model
         'ppid_setiap_saat' => 'PPID: Informasi Tersedia Setiap Saat',
     ];
 
-    protected $fillable = ['title', 'section', 'category', 'year', 'file_path', 'published_at', 'sort_order', 'is_sample'];
+    protected $fillable = ['title', 'section', 'category', 'year', 'file_path', 'published_at', 'sort_order', 'is_sample', 'is_active'];
 
-    protected $casts = ['published_at' => 'date', 'is_sample' => 'boolean'];
+    protected $casts = ['published_at' => 'date', 'is_sample' => 'boolean', 'is_active' => 'boolean'];
+
+    public function scopeActive(Builder $query): Builder
+    {
+        return $query->where('is_active', true);
+    }
 
     public function scopeSection(Builder $query, string $section): Builder
     {
@@ -42,9 +47,13 @@ class Document extends Model
         return is_file($candidate) ? $candidate : null;
     }
 
-    /** Dokumen dianggap tersedia jika file lokalnya ada, berada di /dokumen/ (aset statis CDN), media DB, atau URL eksternal. */
+    /** Dokumen dianggap tersedia jika aktif dan file lokalnya ada, berada di /dokumen/ (aset statis CDN), media DB, atau URL eksternal. */
     public function isAvailable(): bool
     {
+        if ($this->is_active === false) {
+            return false;
+        }
+
         if ($this->localPath() !== null || $this->isExternal()) {
             return true;
         }

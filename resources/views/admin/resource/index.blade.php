@@ -92,8 +92,18 @@
                                     </form>
                                 @elseif($col === 'status')
                                     <span class="badge badge--{{ $statusVariant[$val] ?? 'gray' }}">{{ $val }}</span>
+                                @elseif($col === 'is_active' && ($def['fields']['is_active']['type'] ?? null) === 'select')
+                                    <form method="POST" action="{{ route('admin.resource.status', [$def['key'], $item->id]) }}" style="margin:0">
+                                        @csrf @method('PATCH')
+                                        <select name="is_active" class="status-select status-select--{{ $val ? 'green' : 'gray' }}" aria-label="Ubah status aktif" onchange="this.form.submit()">
+                                            <option value="1" @selected((bool) $val)>Aktif</option>
+                                            <option value="0" @selected(! (bool) $val)>Nonaktif</option>
+                                        </select>
+                                    </form>
                                 @elseif(in_array($col, ['is_active', 'is_published'], true))
                                     <span class="badge badge--{{ $val ? 'green' : 'gray' }}">{{ $val ? 'Tampil' : 'Disembunyikan' }}</span>
+                                @elseif($col === 'section' && isset($def['fields']['section']['options'][$val]))
+                                    <span class="badge badge--blue">{{ $def['fields']['section']['options'][$val] }}</span>
                                 @elseif(in_array($col, ['category', 'level']))
                                     <span class="badge badge--blue">{{ $val }}</span>
                                 @elseif($loop->first)
