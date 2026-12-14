@@ -3,9 +3,20 @@
 @section('title', $def['label'])
 
 @php
-    $statusVariant = ['Baru' => 'red', 'Diproses' => 'blue', 'Selesai' => 'green'];
+    $statusVariant = [
+        'Baru' => 'red',
+        'Diterima' => 'red',
+        'Ditolak' => 'red',
+        'Diverifikasi' => 'blue',
+        'Ditelaah' => 'blue',
+        'Diproses' => 'blue',
+        'Ditindaklanjuti' => 'blue',
+        'Selesai' => 'green',
+    ];
     $subtitles = [
         'menu' => 'Nama dan susunan menu di header website. Menghapus menu utama ikut menghapus submenunya.',
+        'faq' => 'Pertanyaan yang sering diajukan pengunjung pada halaman FAQ.',
+        'kotak-pertanyaan' => 'Pertanyaan dan masukan yang dikirim pengunjung melalui halaman Kotak Pertanyaan.',
         'prestasi' => 'Daftar juara lomba siswa yang tampil di papan prestasi.',
         'pengumuman' => 'Papan pengumuman resmi sekolah (misalnya parenting, jadwal libur, surat edaran) — terpisah dari Berita.',
         'guru' => 'Kartu pendidik di halaman Guru & Tendik.',
@@ -64,12 +75,21 @@
                 @forelse($items as $item)
                     <tr>
                         @foreach($def['columns'] as $col => $heading)
-                            @php($val = $item->{$col})
+                            @php $val = $item->{$col}; @endphp
                             <td>
                                 @if(($def['fields'][$col]['type'] ?? null) === 'image')
                                     @if($val)<img class="thumb" src="{{ $val }}" alt="" loading="lazy">@else<span class="muted">—</span>@endif
                                 @elseif($val instanceof \DateTimeInterface)
                                     <span class="num" style="white-space:nowrap">{{ $val->translatedFormat('d M Y') }}</span>
+                                @elseif($col === 'status' && ($def['fields']['status']['type'] ?? null) === 'select')
+                                    <form method="POST" action="{{ route('admin.resource.status', [$def['key'], $item->id]) }}" style="margin:0">
+                                        @csrf @method('PATCH')
+                                        <select name="status" class="status-select status-select--{{ $statusVariant[$val] ?? 'gray' }}" aria-label="Ubah status" onchange="this.form.submit()">
+                                            @foreach($def['fields']['status']['options'] as $optVal => $optLabel)
+                                                <option value="{{ $optVal }}" @selected((string) $val === (string) $optVal)>{{ $optLabel }}</option>
+                                            @endforeach
+                                        </select>
+                                    </form>
                                 @elseif($col === 'status')
                                     <span class="badge badge--{{ $statusVariant[$val] ?? 'gray' }}">{{ $val }}</span>
                                 @elseif(in_array($col, ['is_active', 'is_published'], true))

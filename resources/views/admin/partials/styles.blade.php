@@ -100,6 +100,12 @@ h1,h2,h3,p{margin:0}
 .badge--red{background:var(--app-danger-soft);color:var(--app-danger-text)}
 .badge--blue{background:var(--app-primary-soft);color:var(--app-primary)}
 .badge--gray{background:var(--app-fill);color:var(--app-muted)}
+.status-select{appearance:auto;min-height:32px;padding:4px 10px;border-radius:999px;border:1px solid transparent;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;outline:none;transition:box-shadow .15s}
+.status-select:focus{box-shadow:0 0 0 3px rgba(29,70,145,.18)}
+.status-select--red{background:var(--app-danger-soft);color:var(--app-danger-text);border-color:#FCA5A5}
+.status-select--blue{background:var(--app-primary-soft);color:var(--app-primary);border-color:#93C5FD}
+.status-select--green{background:var(--app-success-soft);color:var(--app-success-text);border-color:#86EFAC}
+.status-select--gray{background:var(--app-fill);color:var(--app-muted);border-color:var(--app-border)}
 
 /* --- Kartu -------------------------------------------------------------------------- */
 .app-card{border:1px solid var(--app-border);border-radius:var(--app-card-radius);background:var(--app-surface);box-shadow:var(--app-shadow)}

@@ -45,20 +45,18 @@ class TicketLiveStatusTest extends TestCase
             ])
             ->assertJsonMissing(['nik', 'email', 'whatsapp', 'details', 'admin_note']);
 
-        // Admin mengubah status ke Diproses lalu Selesai
-        $this->actingAs($admin)->put("/admin/ppid-masuk/{$req->id}", [
+        // Admin mengubah status langsung dari tabel depan (inline PATCH) ke Diproses lalu Selesai
+        $this->actingAs($admin)->patch("/admin/ppid-masuk/{$req->id}/status", [
             'status' => 'Diproses',
-            'admin_note' => 'Sedang disiapkan TU',
-        ])->assertRedirect('/admin/ppid-masuk');
+        ])->assertRedirect();
 
         $this->getJson('/api/layanan/status?jenis=ppid&tiket='.$req->ticket)
             ->assertOk()
             ->assertJson(['status' => 'Diproses', 'step' => 3, 'done' => false]);
 
-        $this->actingAs($admin)->put("/admin/ppid-masuk/{$req->id}", [
+        $this->actingAs($admin)->patch("/admin/ppid-masuk/{$req->id}/status", [
             'status' => 'Selesai',
-            'admin_note' => 'Sudah dikirim ke email',
-        ])->assertRedirect('/admin/ppid-masuk');
+        ])->assertRedirect();
 
         $this->getJson('/api/layanan/status?jenis=ppid&tiket='.$req->ticket)
             ->assertOk()

@@ -79,6 +79,19 @@ class ResourceController extends Controller
         return redirect()->route('admin.resource.index', $resource)->with('status', ucfirst($def['singular']).' berhasil diperbarui.');
     }
 
+    public function updateStatus(Request $request, string $resource, int $id): RedirectResponse
+    {
+        $def = AdminResources::get($resource);
+        $field = $def['fields']['status'] ?? null;
+        abort_unless($field && ($field['type'] ?? null) === 'select', 404);
+
+        $item = $def['model']::findOrFail($id);
+        $data = $request->validate(['status' => $field['rules']]);
+        $item->update(['status' => $data['status']]);
+
+        return back()->with('status', 'Status berhasil diubah menjadi '.$data['status'].'.');
+    }
+
     public function destroy(string $resource, int $id): RedirectResponse
     {
         $def = AdminResources::get($resource);

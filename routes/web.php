@@ -74,6 +74,7 @@ Route::prefix('admin')->group(function () {
                 Route::post('/', 'store')->name('store');
                 Route::get('/{id}/ubah', 'edit')->name('edit');
                 Route::put('/{id}', 'update')->name('update');
+                Route::patch('/{id}/status', 'updateStatus')->name('status');
                 Route::delete('/{id}', 'destroy')->name('destroy');
             });
     });
