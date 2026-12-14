@@ -1,4 +1,4 @@
-﻿/* Font di-host sendiri (OFL), font-display: swap. */
+/* Font di-host sendiri (OFL), font-display: swap. */
 @font-face {
   font-family: "Plus Jakarta Sans";
   src: url("/fonts/plus-jakarta-sans.woff2") format("woff2");
@@ -100,7 +100,7 @@ a {
   text-decoration: none;
 }
 
-/* Fokus keyboard: cincin biru (kontras â‰¥3:1 di latar terang) + halo kuning; di latar gelap cincin kuning. */
+/* Fokus keyboard: cincin biru (kontras ≥3:1 di latar terang) + halo kuning; di latar gelap cincin kuning. */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -240,7 +240,7 @@ h3 {
 }
 
 .ticker-list li::after {
-  content: "â€¢";
+  content: "•";
   color: var(--sun);
   margin: 0 20px;
 }
@@ -3880,7 +3880,7 @@ html[data-mode="dark"] .dl-icon {
 }
 
 .accordion[open] summary::after {
-  content: "âˆ’";
+  content: "−";
 }
 
 .accordion-body {
@@ -6857,7 +6857,7 @@ html[data-mode="dark"] .search-state.is-error b {
 }
 
 .feature-list a b::after {
-  content: " â†’";
+  content: " →";
   color: var(--ink-2);
 }
 
