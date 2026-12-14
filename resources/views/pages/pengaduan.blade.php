@@ -49,25 +49,15 @@
         </form>
 
         <aside style="display:grid;gap:20px">
-            <div class="surface-card" id="status">
-                <h2 style="font-size:22px">Cek status aduan</h2>
-                <form method="get" action="{{ route('pengaduan') }}#status" class="inline-form" role="search" @if($readOnly) data-demo-lookup @endif>
-                    <label for="f-tiket" class="sr-only">Nomor tiket</label>
-                    <input id="f-tiket" type="text" name="tiket" class="form-input" placeholder="Contoh: ADU-2612-ABC23" value="{{ $lookup['ticket'] ?? '' }}" autocomplete="off" maxlength="30" required>
-                    <button type="submit" class="btn btn-outline">Cek</button>
-                </form>
-                <div class="lookup-result" role="status" aria-live="polite" @unless($lookup) hidden @endunless data-lookup-result>
-                    @if($lookup)
-                        @if($lookup['item'])
-                            <p><b>{{ $lookup['item']->ticket }}</b> &middot; {{ $lookup['item']->categoryLabel() }}</p>
-                            <p>Status: <span class="status-pill">{{ $lookup['item']->status }}</span></p>
-                            <p class="muted-note">Dikirim {{ $lookup['item']->created_at->translatedFormat('d F Y') }}, diperbarui {{ $lookup['item']->updated_at->translatedFormat('d F Y') }}.</p>
-                        @else
-                            <p>Nomor tiket <b>{{ $lookup['ticket'] }}</b> tidak ditemukan. Periksa kembali penulisannya.</p>
-                        @endif
-                    @endif
-                </div>
-            </div>
+            @include('partials.ticket-tracker', [
+                'jenis' => 'pengaduan',
+                'actionUrl' => route('pengaduan'),
+                'heading' => 'Cek status aduan',
+                'subtitle' => 'Status otomatis diperbarui saat petugas menindaklanjuti laporan Anda.',
+                'placeholder' => 'Contoh: ADU-2612-ABC23',
+                'lookup' => $lookup ?? null,
+                'readOnly' => $readOnly,
+            ])
 
             <div class="surface-card">
                 <span class="pill-leaf">Perundungan</span>

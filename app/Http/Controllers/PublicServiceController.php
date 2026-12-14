@@ -12,6 +12,7 @@ use App\Models\Setting;
 use App\Models\TracerResponse;
 use App\Support\Sekolah;
 use App\Support\Uploads;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -62,12 +63,71 @@ class PublicServiceController extends Controller
         }
     }
 
-    public function ppid(): View
+    public function ppid(Request $request): View
     {
         $documents = Document::whereIn('section', ['ppid_berkala', 'ppid_serta_merta', 'ppid_setiap_saat'])
             ->orderBy('sort_order')->orderBy('title')->get()->groupBy('section');
 
-        return view('pages.ppid', $this->common() + ['documents' => $documents]);
+        $lookup = null;
+        if ($ticket = strtoupper(trim((string) $request->query('tiket', '')))) {
+            $lookup = [
+                'ticket' => $ticket,
+                'item' => InformationRequest::where('ticket', $ticket)->first(['ticket', 'status', 'created_at', 'updated_at']),
+            ];
+        }
+
+        return view('pages.ppid', $this->common() + ['documents' => $documents, 'lookup' => $lookup]);
+    }
+
+    /** Endpoint JSON ringan (tanpa data pribadi) untuk pembaruan status tiket PPID & Pengaduan otomatis. */
+    public function ticketStatus(Request $request): JsonResponse
+    {
+        $jenis = strtolower(trim((string) $request->query('jenis', '')));
+        $ticket = strtoupper(trim((string) $request->query('tiket', '')));
+
+        if (! in_array($jenis, ['ppid', 'pengaduan'], true) || $ticket === '' || strlen($ticket) > 32) {
+            return response()->json(['found' => false], 404);
+        }
+
+        if ($jenis === 'ppid') {
+            $item = InformationRequest::where('ticket', $ticket)->first(['ticket', 'status', 'created_at', 'updated_at']);
+            if (! $item) {
+                return response()->json(['found' => false, 'ticket' => $ticket]);
+            }
+            $stepMap = ['Baru' => 1, 'Diverifikasi' => 2, 'Diproses' => 3, 'Selesai' => 4, 'Ditolak' => 4];
+
+            return response()->json([
+                'found' => true,
+                'ticket' => $item->ticket,
+                'status' => $item->status,
+                'step' => $stepMap[$item->status] ?? 1,
+                'rejected' => $item->status === 'Ditolak',
+                'done' => in_array($item->status, ['Selesai', 'Ditolak'], true),
+                'steps' => ['Diajukan', 'Diverifikasi', 'Diproses', $item->status === 'Ditolak' ? 'Ditolak' : 'Selesai'],
+                'category' => null,
+                'created_at' => $item->created_at?->timezone('Asia/Jakarta')->translatedFormat('d F Y, H:i').' WIB',
+                'updated_at' => $item->updated_at?->timezone('Asia/Jakarta')->translatedFormat('d F Y, H:i').' WIB',
+            ], 200, ['Cache-Control' => 'no-store, no-cache, must-revalidate']);
+        }
+
+        $item = Complaint::where('ticket', $ticket)->first(['ticket', 'category', 'status', 'created_at', 'updated_at']);
+        if (! $item) {
+            return response()->json(['found' => false, 'ticket' => $ticket]);
+        }
+        $stepMap = ['Diterima' => 1, 'Ditelaah' => 2, 'Ditindaklanjuti' => 3, 'Selesai' => 4];
+
+        return response()->json([
+            'found' => true,
+            'ticket' => $item->ticket,
+            'status' => $item->status,
+            'step' => $stepMap[$item->status] ?? 1,
+            'rejected' => false,
+            'done' => $item->status === 'Selesai',
+            'steps' => Complaint::STATUSES,
+            'category' => $item->categoryLabel(),
+            'created_at' => $item->created_at?->timezone('Asia/Jakarta')->translatedFormat('d F Y, H:i').' WIB',
+            'updated_at' => $item->updated_at?->timezone('Asia/Jakarta')->translatedFormat('d F Y, H:i').' WIB',
+        ], 200, ['Cache-Control' => 'no-store, no-cache, must-revalidate']);
     }
 
     public function storePpid(InformationRequestForm $request): RedirectResponse

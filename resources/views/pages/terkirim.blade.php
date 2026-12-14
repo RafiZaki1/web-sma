@@ -2,7 +2,7 @@
 
 @php
     $labels = [
-        'ppid' => ['Permohonan informasi terkirim', route('ppid'), 'Kembali ke PPID'],
+        'ppid' => ['Permohonan informasi terkirim', route('ppid').'?tiket='.urlencode($submission['reference']).'#status', 'Lacak status permohonan'],
         'pengaduan' => ['Aduan terkirim', route('pengaduan').'?tiket='.urlencode($submission['reference']).'#status', 'Cek status aduan'],
         'tracer' => ['Tracer study terkirim', route('alumni'), 'Kembali ke Layanan Alumni'],
     ];

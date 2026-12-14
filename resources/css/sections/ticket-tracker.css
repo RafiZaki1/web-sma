@@ -1,0 +1,152 @@
+/* ===== Pelacak Status Tiket Live (PPID & Pengaduan) ===== */
+.ticket-tracker .tt-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 14px;
+}
+
+.ticket-tracker .tt-cat {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.tt-pill.is-new {
+  background: var(--sky);
+  color: var(--ink);
+}
+
+.tt-pill.is-progress {
+  background: var(--sun-soft);
+  color: var(--gold-ink);
+}
+
+.tt-pill.is-done {
+  background: var(--leaf-soft);
+  color: var(--leaf);
+}
+
+.tt-pill.is-rejected {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.tt-steps {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tt-steps li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 10px 6px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.tt-dot {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--line);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.tt-steps li.is-done {
+  border-color: rgba(39, 106, 66, 0.35);
+  background: var(--leaf-soft);
+  color: var(--leaf);
+}
+
+.tt-steps li.is-done .tt-dot {
+  background: var(--leaf);
+  color: #ffffff;
+}
+
+.tt-steps li.is-active {
+  border-color: var(--ink-2);
+  background: var(--sky);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.tt-steps li.is-active .tt-dot {
+  background: var(--ink);
+  color: var(--sun);
+}
+
+.tt-steps li.is-rejected {
+  border-color: rgba(227, 38, 43, 0.4);
+  background: var(--red-soft);
+  color: var(--red);
+  font-weight: 700;
+}
+
+.tt-steps li.is-rejected .tt-dot {
+  background: var(--red);
+  color: #ffffff;
+}
+
+.tt-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--leaf);
+}
+
+.tt-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--leaf);
+  animation: smansa-blink 1.4s ease-in-out infinite;
+}
+
+.stepper > li.is-step-done {
+  border-color: rgba(39, 106, 66, 0.45);
+  box-shadow: 0 8px 20px rgba(39, 106, 66, 0.1);
+}
+
+.stepper > li.is-step-done .stepper-num {
+  background: var(--leaf);
+  color: #ffffff;
+}
+
+.stepper > li.is-step-active {
+  border-color: var(--ink-2);
+  box-shadow: 0 10px 26px rgba(var(--ink-rgb), 0.16);
+}
+
+.stepper > li.is-step-rejected {
+  border-color: rgba(227, 38, 43, 0.5);
+}
+
+.stepper > li.is-step-rejected .stepper-num {
+  background: var(--red);
+  color: #ffffff;
+}
+
+@media (max-width: 600px) {
+  .tt-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

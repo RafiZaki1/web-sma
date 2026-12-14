@@ -116,6 +116,7 @@ Route::controller(PublicServiceController::class)->group(function () {
     Route::post('/layanan-alumni/tracer-study', 'storeTracer')->middleware('throttle:5,1')->name('alumni.tracer');
     Route::get('/sarana-prasarana', 'sarpras')->name('sarpras');
     Route::get('/terkirim', 'terkirim')->name('layanan.terkirim');
+    Route::get('/api/layanan/status', 'ticketStatus')->middleware('throttle:60,1')->name('api.layanan.status');
 });
 
 Route::view('/cek-fakta', 'pages.cek-fakta')->name('cek-fakta');
