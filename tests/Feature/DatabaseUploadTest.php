@@ -69,7 +69,7 @@ class DatabaseUploadTest extends TestCase
             'file_path_file' => UploadedFile::fake()->createWithContent('jadwal.pdf', '%PDF-1.4'.str_repeat(' ', 120 * 1024 - 8)),
         ])->assertSessionHasNoErrors();
 
-        $document = Document::firstOrFail();
+        $document = Document::where('title', 'Jadwal Uji')->firstOrFail();
         $this->assertTrue($document->isAvailable());
         $this->assertSame('120 KB', $document->sizeLabel());
         $this->get('/akademik')->assertSee($document->file_path, false);

@@ -42,10 +42,19 @@ class Document extends Model
         return is_file($candidate) ? $candidate : null;
     }
 
-    /** Dokumen dianggap tersedia jika file lokalnya ada, atau berupa URL eksternal. */
+    /** Dokumen dianggap tersedia jika file lokalnya ada, berada di /dokumen/ (aset statis CDN), media DB, atau URL eksternal. */
     public function isAvailable(): bool
     {
-        return $this->localPath() !== null || $this->isExternal() || Media::findByUrl($this->file_path, ['id']) !== null;
+        if ($this->localPath() !== null || $this->isExternal()) {
+            return true;
+        }
+
+        $path = '/'.ltrim((string) $this->file_path, '/');
+        if (str_starts_with($path, '/dokumen/') && ! str_contains($path, '..')) {
+            return true;
+        }
+
+        return Media::findByUrl($this->file_path, ['id']) !== null;
     }
 
     public function isExternal(): bool
