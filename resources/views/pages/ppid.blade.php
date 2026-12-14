@@ -83,19 +83,6 @@
             <li><span class="stepper-num" aria-hidden="true">{{ $loop->iteration }}</span><div><b>{{ $title }}</b><p>{{ $text }}</p></div></li>
             @endforeach
         </ol>
-
-        <div style="max-width:760px;margin:28px auto 0">
-            @include('partials.ticket-tracker', [
-                'jenis' => 'ppid',
-                'actionUrl' => route('ppid'),
-                'heading' => 'Lacak status permohonan PPID',
-                'subtitle' => 'Masukkan nomor tiket Anda. Status otomatis diperbarui saat petugas mengubah proses di panel admin.',
-                'placeholder' => 'Contoh: PPID-2612-ABC23',
-                'stepperSelector' => '[data-ppid-stepper]',
-                'lookup' => $lookup ?? null,
-                'readOnly' => $readOnly,
-            ])
-        </div>
     </div>
 </section>
 
@@ -124,6 +111,19 @@
 
             <button type="submit" class="btn btn-ink">Kirim permohonan</button>
         </form>
+
+        <div style="margin-top:28px">
+            @include('partials.ticket-tracker', [
+                'jenis' => 'ppid',
+                'actionUrl' => route('ppid'),
+                'heading' => 'Lacak status permohonan PPID',
+                'subtitle' => 'Masukkan nomor tiket Anda. Status otomatis diperbarui saat petugas mengubah proses di panel admin.',
+                'placeholder' => 'Contoh: PPID-2612-ABC23',
+                'stepperSelector' => '[data-ppid-stepper]',
+                'lookup' => $lookup ?? null,
+                'readOnly' => $readOnly,
+            ])
+        </div>
     </div>
 </section>
 @endsection
