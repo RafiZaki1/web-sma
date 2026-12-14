@@ -46,10 +46,12 @@ h1,h2,h3,p{margin:0}
 .sidebar-nav-scroll{flex:1;overflow-y:auto;padding:10px 16px 16px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.15) transparent}
 .sidebar-section-title{padding:18px 10px 8px;color:var(--app-sidebar-muted);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .sidebar-menu{display:flex;flex-direction:column;gap:3px;list-style:none;margin:0;padding:0}
-.sidebar-menu-btn{display:flex;min-height:44px;align-items:center;gap:13px;padding:9px 13px;border-radius:var(--app-radius);color:var(--app-sidebar-text);font-size:15px;font-weight:500;text-decoration:none;transition:background-color .2s,color .2s}
+.sidebar-menu-btn{display:flex;min-height:44px;align-items:center;gap:12px;padding:9px 13px;border-radius:var(--app-radius);color:var(--app-sidebar-text);font-size:14.5px;font-weight:500;text-decoration:none;transition:background-color .2s,color .2s}
+.sidebar-menu-btn>svg{flex-shrink:0}
+.sidebar-menu-btn>span:not(.sidebar-menu-badge){min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sidebar-menu-btn:hover{background:rgba(255,255,255,.07);color:#fff}
 .sidebar-menu-btn.active{background:var(--app-primary);color:#fff;box-shadow:inset 3px 0 0 var(--app-sun)}
-.sidebar-menu-badge{margin-left:auto;padding:1px 8px;border-radius:999px;background:var(--app-sun);color:#3A2C00;font-size:12px;font-weight:700}
+.sidebar-menu-badge{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:var(--app-sun);color:#3A2C00;font-size:11.5px;font-weight:800;line-height:1;white-space:nowrap;flex-shrink:0}
 .sidebar-footer{display:flex;align-items:center;gap:12px;padding:16px 20px 20px;border-top:1px solid rgba(255,255,255,.08)}
 .sidebar-user-avatar{display:flex;width:42px;height:42px;flex-shrink:0;align-items:center;justify-content:center;border-radius:999px;background:var(--app-sun);color:#3A2C00;font-size:15px;font-weight:800}
 .sidebar-user-name{display:block;font-size:15px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

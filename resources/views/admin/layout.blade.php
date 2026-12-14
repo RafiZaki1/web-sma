@@ -45,17 +45,17 @@
         ],
         'SPMB' => [
             $res('jalur-spmb', 'route'),
-            $res('inbox-spmb', 'inbox') + ['badge' => $inboxNew ? $inboxNew.' baru' : null],
+            $res('inbox-spmb', 'inbox') + ['badge' => $inboxNew ? (string) $inboxNew : null, 'badge_title' => $inboxNew ? $inboxNew.' baru' : null],
             ['label' => 'Info & Link SPMB', 'href' => route('admin.spmb-links.edit'), 'icon' => 'sliders', 'on' => request()->routeIs('admin.spmb-links.*')],
         ],
         'Layanan Publik' => [
-            $res('kotak-pertanyaan', 'inbox') + ['badge' => ($n = rescue(fn () => \App\Models\QuestionBoxMessage::where('status', 'Baru')->count(), 0, false)) ? $n.' baru' : null],
-            $res('ppid-masuk', 'inbox') + ['badge' => ($n = \App\Models\InformationRequest::where('status', 'Baru')->count()) ? $n.' baru' : null],
-            $res('pengaduan', 'alert') + ['badge' => ($n = \App\Models\Complaint::where('status', 'Diterima')->count()) ? $n.' baru' : null],
+            $res('kotak-pertanyaan', 'inbox') + ['badge' => ($n = rescue(fn () => \App\Models\QuestionBoxMessage::where('status', 'Baru')->count(), 0, false)) ? (string) $n : null, 'badge_title' => $n ? $n.' baru' : null],
+            $res('ppid-masuk', 'inbox') + ['badge' => ($n = \App\Models\InformationRequest::where('status', 'Baru')->count()) ? (string) $n : null, 'badge_title' => $n ? $n.' baru' : null],
+            $res('pengaduan', 'alert') + ['badge' => ($n = \App\Models\Complaint::where('status', 'Diterima')->count()) ? (string) $n : null, 'badge_title' => $n ? $n.' baru' : null],
             $res('tracer-study', 'users'),
             ['label' => 'Cek Fakta', 'href' => route('admin.factcheck'), 'icon' => 'check', 'on' => request()->routeIs('admin.factcheck'),
                 // rescue: panel lain tetap bisa dibuka bila migrasi Cek Fakta belum dijalankan.
-                'badge' => ($n = rescue(fn () => \App\Models\FactCheck::pending()->count(), 0, false)) ? $n.' antre' : null],
+                'badge' => ($n = rescue(fn () => \App\Models\FactCheck::pending()->count(), 0, false)) ? (string) $n : null, 'badge_title' => $n ? $n.' antre' : null],
         ],
         'Sistem' => [
             $res('menu', 'menu'),
@@ -89,7 +89,7 @@
                                @if(!empty($item['external'])) target="_blank" rel="noopener" @endif>
                                 <x-admin.icon :name="$item['icon']" />
                                 <span>{{ $item['label'] }}</span>
-                                @if(!empty($item['badge']))<span class="sidebar-menu-badge">{{ $item['badge'] }}</span>@endif
+                                @if(!empty($item['badge']))<span class="sidebar-menu-badge" @if(!empty($item['badge_title'])) title="{{ $item['badge_title'] }}" @endif>{{ $item['badge'] }}</span>@endif
                             </a>
                         </li>
                     @endforeach
