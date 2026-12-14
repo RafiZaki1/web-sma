@@ -52,7 +52,7 @@ class SeoPerformanceSecurityTest extends TestCase
 
         $this->assertStringContainsString('<loc>https://sman1mojokerto.sch.id/</loc>', $sitemap);
         $this->assertStringContainsString('<loc>https://sman1mojokerto.sch.id/spmb</loc>', $sitemap);
-        $this->assertStringContainsString('<loc>https://sman1mojokerto.sch.id/ppid</loc>', $sitemap);
+        $this->assertStringNotContainsString('<loc>https://sman1mojokerto.sch.id/ppid</loc>', $sitemap);
         $this->assertStringContainsString('<loc>https://sman1mojokerto.sch.id/berita/'.$news->slug.'</loc>', $sitemap);
 
         $robots = $this->get('/robots.txt')

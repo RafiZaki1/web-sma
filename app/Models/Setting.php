@@ -28,6 +28,7 @@ class Setting extends Model
         'show_kalender' => ['Kalender akademik', '1', 'switch'],
         'show_unduhan' => ['Unduhan', '1', 'switch'],
         'show_kelulusan' => ['Cek kelulusan sekolah', '0', 'switch'],
+        'show_ppid' => ['Halaman PPID & Informasi Publik', '0', 'switch'],
         'kelulusan_title' => ['Judul cek kelulusan', 'Cek Kelulusan Siswa', 'text'],
         'kelulusan_year' => ['Tahun ajaran kelulusan', '2025/2026', 'text'],
         'kelulusan_open_at' => ['Jadwal buka cek kelulusan', '', 'text'],
@@ -104,6 +105,9 @@ class Setting extends Model
         'Halaman Pengumuman' => [
             'show_kelulusan' => 'Menampilkan atau menyembunyikan fitur Cek Kelulusan Siswa di halaman Pengumuman.',
         ],
+        'Layanan Publik' => [
+            'show_ppid' => 'Menampilkan atau menyembunyikan halaman PPID & Informasi Publik di menu Informasi, footer, pencarian, dan layanan terkait.',
+        ],
     ];
 
     /** Nilai bawaan dari config/sekolah.php. Placeholder [[ISI]] dikosongkan. */
@@ -159,6 +163,12 @@ class Setting extends Model
             'cbt' => $values['service_cbt'] !== '0',
             'konseling' => $values['service_konseling'] !== '0',
         ];
+    }
+
+    /** Apakah halaman PPID & Informasi Publik sedang diaktifkan oleh admin. */
+    public static function ppidEnabled(): bool
+    {
+        return self::get('show_ppid') === '1';
     }
 
     public static function get(string $key): ?string

@@ -178,11 +178,11 @@ class SchoolPortalController extends Controller
             'stats' => $this->schoolStats(),
             'title' => 'Humas',
             'intro' => 'Kabar sekolah dan saluran informasi untuk masyarakat.',
-            'links' => [
+            'links' => array_values(array_filter([
                 ['Cek Fakta', 'Klarifikasi kabar seputar sekolah dan lapor hoaks.', route('cek-fakta'), 'Buka Cek Fakta'],
-                ['Informasi Publik', 'Daftar informasi publik dan formulir permohonan.', route('ppid'), 'Buka PPID'],
+                Setting::ppidEnabled() ? ['Informasi Publik', 'Daftar informasi publik dan formulir permohonan.', route('ppid'), 'Buka PPID'] : null,
                 ['Hubungi Sekolah', 'Alamat, telepon, WhatsApp, dan email sekolah.', route('kontak'), 'Lihat kontak'],
-            ],
+            ])),
         ]);
     }
 
@@ -194,11 +194,11 @@ class SchoolPortalController extends Controller
             'stats' => $stats,
             'title' => 'Administrasi',
             'intro' => 'Layanan dan dokumen tata usaha.',
-            'links' => [
+            'links' => array_values(array_filter([
                 ['Legalisir & Surat Keterangan', 'Layanan ijazah dan surat keterangan untuk alumni.', route('alumni'), 'Buka layanan alumni'],
-                ['Permohonan Informasi', 'Ajukan dokumen atau data sekolah lewat PPID.', route('ppid'), 'Ajukan permohonan'],
+                Setting::ppidEnabled() ? ['Permohonan Informasi', 'Ajukan dokumen atau data sekolah lewat PPID.', route('ppid'), 'Ajukan permohonan'] : null,
                 ['Loket Tata Usaha', 'Jam pelayanan: '.$stats['office_hours'], route('kontak'), 'Lihat kontak'],
-            ],
+            ])),
         ]);
     }
 

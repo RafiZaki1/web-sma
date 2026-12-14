@@ -117,6 +117,13 @@ class DatabaseUploadTest extends TestCase
 
     public function test_ppid_documents_start_inactive_and_can_be_toggled_by_admin(): void
     {
+        $this->get('/ppid')->assertNotFound();
+        $this->get('/')->assertOk()->assertDontSee(route('ppid'));
+
+        $this->patch('/admin/ppid-visibilitas', ['show_ppid' => 1])
+            ->assertRedirect()->assertSessionHas('status');
+        $this->get('/')->assertOk()->assertSee(route('ppid'));
+
         $ppidDoc = Document::where('section', 'ppid_berkala')->firstOrFail();
         $this->assertFalse($ppidDoc->is_active);
         $this->get('/ppid')->assertOk()->assertDontSee($ppidDoc->title);
@@ -130,5 +137,10 @@ class DatabaseUploadTest extends TestCase
             ->assertRedirect()->assertSessionHasNoErrors();
         $this->assertFalse($ppidDoc->refresh()->is_active);
         $this->get('/ppid')->assertOk()->assertDontSee($ppidDoc->title);
+
+        $this->patch('/admin/ppid-visibilitas', ['show_ppid' => 0])
+            ->assertRedirect()->assertSessionHas('status');
+        $this->get('/ppid')->assertNotFound();
+        $this->get('/')->assertOk()->assertDontSee(route('ppid'));
     }
 }

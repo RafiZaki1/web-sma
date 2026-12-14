@@ -65,6 +65,8 @@ class PublicServiceController extends Controller
 
     public function ppid(Request $request): View
     {
+        abort_unless(Setting::ppidEnabled(), 404);
+
         $documents = Document::active()
             ->whereIn('section', ['ppid_berkala', 'ppid_serta_merta', 'ppid_setiap_saat'])
             ->orderBy('sort_order')->orderBy('title')->get()->groupBy('section');
@@ -91,6 +93,9 @@ class PublicServiceController extends Controller
         }
 
         if ($jenis === 'ppid') {
+            if (! Setting::ppidEnabled()) {
+                return response()->json(['found' => false], 404);
+            }
             $item = InformationRequest::where('ticket', $ticket)->first(['ticket', 'status', 'created_at', 'updated_at']);
             if (! $item) {
                 return response()->json(['found' => false, 'ticket' => $ticket]);
@@ -133,6 +138,8 @@ class PublicServiceController extends Controller
 
     public function storePpid(InformationRequestForm $request): RedirectResponse
     {
+        abort_unless(Setting::ppidEnabled(), 404);
+
         if ($blocked = $this->guardReadOnly()) {
             return $blocked;
         }

@@ -48,6 +48,18 @@
             <div class="pagetitle__action">
                 <a href="{{ route('admin.resource.create', $def['key']) }}" class="adm-btn adm-btn--normal"><x-admin.icon name="plus" :size="18" />Tambah {{ $def['singular'] }}</a>
             </div>
+        @elseif($def['key'] === 'ppid-masuk')
+            @php $ppidOn = \App\Models\Setting::ppidEnabled(); @endphp
+            <div class="pagetitle__action" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                <span class="badge badge--{{ $ppidOn ? 'green' : 'gray' }}">Halaman PPID: {{ $ppidOn ? 'Aktif' : 'Nonaktif' }}</span>
+                <form method="POST" action="{{ route('admin.ppid.toggle') }}" style="margin:0">
+                    @csrf @method('PATCH')
+                    <input type="hidden" name="show_ppid" value="{{ $ppidOn ? '0' : '1' }}">
+                    <button type="submit" class="adm-btn {{ $ppidOn ? 'adm-btn--ghost' : 'adm-btn--normal' }}">
+                        {{ $ppidOn ? 'Nonaktifkan PPID' : 'Aktifkan PPID' }}
+                    </button>
+                </form>
+            </div>
         @endif
     </div>
 

@@ -3,7 +3,7 @@
 @if($documents->isEmpty())
     <div class="empty-state">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg>
-        <p><b>Belum ada dokumen di bagian ini.</b> Butuh dokumen tertentu? Ajukan lewat <a href="{{ route('ppid') }}#permohonan">permohonan informasi</a>.</p>
+        <p><b>Belum ada dokumen di bagian ini.</b>@if(\App\Models\Setting::ppidEnabled()) Butuh dokumen tertentu? Ajukan lewat <a href="{{ route('ppid') }}#permohonan">permohonan informasi</a>.@else Butuh dokumen tertentu? Hubungi tata usaha lewat <a href="{{ route('kontak') }}">halaman kontak</a>.@endif</p>
     </div>
 @else
 <ul class="dl-list">

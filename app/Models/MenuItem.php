@@ -70,10 +70,12 @@ class MenuItem extends Model
             $items = collect(self::defaultRows())->map(fn ($r) => (new static)->forceFill($r));
         }
 
-        // Tautan ke portal ikut hilang bila E-Learning dan CBT sama-sama dimatikan.
+        // Tautan ke portal ikut hilang bila E-Learning dan CBT sama-sama dimatikan; PPID ikut hilang bila dinonaktifkan.
         $services = Setting::services();
+        $ppidEnabled = Setting::ppidEnabled();
         $visible = $items->where('visibility', '!=', 'sembunyi')
-            ->reject(fn (self $item) => $item->page === 'akademik#layanan' && ! $services['elearning'] && ! $services['cbt']);
+            ->reject(fn (self $item) => $item->page === 'akademik#layanan' && ! $services['elearning'] && ! $services['cbt'])
+            ->reject(fn (self $item) => $item->page === 'ppid' && ! $ppidEnabled);
         $tree = $visible->whereNull('parent_id')->values()->each(
             fn (self $top) => $top->setRelation('children', $visible->where('parent_id', $top->id)->values())
         );

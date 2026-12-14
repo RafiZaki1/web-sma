@@ -66,11 +66,13 @@
                 <a href="{{ \App\Support\Sekolah::waUrl('pengaduan') }}" target="_blank" rel="noopener" class="btn btn-sun" style="margin-top:12px">WhatsApp {{ $stats['whatsapp_display'] }}<span class="sr-only"> (membuka WhatsApp)</span></a>
             </div>
 
+            @if(\App\Models\Setting::ppidEnabled())
             <div class="surface-card">
                 <h3>Permohonan informasi publik?</h3>
                 <p style="color:var(--muted);margin-top:6px;font-size:15px">Permintaan dokumen atau data sekolah diajukan lewat PPID.</p>
                 <a href="{{ route('ppid') }}#permohonan" class="btn btn-outline" style="margin-top:12px">Ke halaman PPID</a>
             </div>
+            @endif
         </aside>
     </div>
 </section>

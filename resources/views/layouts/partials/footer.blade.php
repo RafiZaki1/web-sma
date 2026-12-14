@@ -65,7 +65,9 @@
                         <li><a href="{{ route('akademik') }}#layanan">{{ collect(['E-Learning' => $services['elearning'], 'CBT' => $services['cbt']])->filter()->keys()->join(' & ') }}</a></li>
                     @endif
                     <li><a href="{{ route('pengumuman') }}#kalender">Kalender Akademik</a></li>
-                    <li><a href="{{ route('ppid') }}">PPID &amp; Informasi Publik</a></li>
+                    @if(\App\Models\Setting::ppidEnabled())
+                        <li><a href="{{ route('ppid') }}">PPID &amp; Informasi Publik</a></li>
+                    @endif
                     <li><a href="{{ route('pengaduan') }}">Pengaduan &amp; Aspirasi</a></li>
                     <li><a href="{{ route('cek-fakta') }}">Cek Fakta &amp; Lapor Hoaks</a></li>
                     <li><a href="{{ route('alumni') }}">Layanan Alumni &amp; Tracer</a></li>

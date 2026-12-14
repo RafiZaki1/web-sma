@@ -31,6 +31,16 @@ class SettingsController extends Controller
         return back()->with('status', 'Tampilan situs disimpan.');
     }
 
+    public function togglePpid(Request $request): RedirectResponse
+    {
+        $enabled = $request->boolean('show_ppid');
+        Setting::saveMany(['show_ppid' => $enabled ? '1' : '0']);
+
+        return back()->with('status', $enabled
+            ? 'Halaman PPID & Informasi Publik diaktifkan dan tampil di website.'
+            : 'Halaman PPID & Informasi Publik dinonaktifkan dan disembunyikan dari website.');
+    }
+
     public function editSpmbLinks(): View
     {
         $spmb = \App\Support\Sekolah::spmbConfig();

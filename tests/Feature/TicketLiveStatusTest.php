@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Complaint;
 use App\Models\InformationRequest;
+use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -14,6 +15,7 @@ class TicketLiveStatusTest extends TestCase
 
     public function test_ppid_live_status_tracks_admin_updates_without_leaking_pii(): void
     {
+        Setting::saveMany(['show_ppid' => '1']);
         $admin = User::factory()->create();
 
         $req = InformationRequest::create([

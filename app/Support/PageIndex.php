@@ -55,11 +55,16 @@ class PageIndex
     public static function all(): array
     {
         $services = Setting::services();
+        $ppidEnabled = Setting::ppidEnabled();
         $hidden = array_keys(array_filter([
             'layanan' => ! $services['elearning'],
             'cbt' => ! $services['cbt'],
         ]));
-        $pages = array_filter(self::PAGES, fn ($p) => $p[0] !== 'akademik' || ! in_array($p[1], $hidden, true));
+        $pages = array_filter(
+            self::PAGES,
+            fn ($p) => ($p[0] !== 'akademik' || ! in_array($p[1], $hidden, true))
+                && ($p[0] !== 'ppid' || $ppidEnabled)
+        );
 
         return array_map(fn ($p) => [
             'route' => $p[0],
