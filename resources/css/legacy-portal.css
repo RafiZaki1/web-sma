@@ -629,27 +629,38 @@ header {
 
 .hero--carousel {
   cursor: grab;
+  touch-action: pan-y;
 }
 
 .hero--carousel:active {
   cursor: grabbing;
 }
 
+.hero--carousel .wrap {
+  padding-bottom: 84px;
+}
+
 .hero-carousel-controls {
-  margin-top: 26px;
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 4;
+  max-width: calc(100% - 32px);
   display: inline-flex;
   align-items: center;
   gap: 10px;
   padding: 6px 10px;
   border-radius: 999px;
-  background: rgba(15, 23, 42, 0.36);
+  background: rgba(15, 23, 42, 0.42);
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 .hero-nav-btn {
   width: 32px;
   height: 32px;
+  flex-shrink: 0;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.25);
   background: rgba(255, 255, 255, 0.12);
@@ -675,11 +686,19 @@ header {
   align-items: center;
   gap: 7px;
   padding: 0 4px;
+  max-width: 180px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.hero-dots::-webkit-scrollbar {
+  display: none;
 }
 
 .hero-dot {
   width: 8px;
   height: 8px;
+  flex-shrink: 0;
   border-radius: 999px;
   border: 0;
   padding: 0;

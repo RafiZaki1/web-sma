@@ -61,30 +61,30 @@
             <a href="{{ route('spmb') }}" class="btn btn-sun">Lihat jalur pendaftaran</a>
             <a href="{{ route('profil') }}" class="btn btn-ghost">Kenali sekolah kami</a>
         </div>
-
-        @if($hasCarousel)
-            <div class="hero-carousel-controls" aria-label="Navigasi latar beranda">
-                <button type="button" class="hero-nav-btn" data-hero-prev aria-label="Foto sebelumnya">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-                </button>
-                <div class="hero-dots" role="tablist" aria-label="Pilih foto latar">
-                    @foreach($slides as $idx => $slide)
-                        <button
-                            type="button"
-                            class="hero-dot{{ $idx === 0 ? ' is-active' : '' }}"
-                            data-hero-dot="{{ $idx }}"
-                            aria-label="Foto {{ $idx + 1 }}: {{ $slide->title }}"
-                            aria-selected="{{ $idx === 0 ? 'true' : 'false' }}"
-                            role="tab"
-                        ></button>
-                    @endforeach
-                </div>
-                <button type="button" class="hero-nav-btn" data-hero-next aria-label="Foto berikutnya">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-                </button>
-            </div>
-        @endif
     </div>
+
+    @if($hasCarousel)
+        <div class="hero-carousel-controls" aria-label="Navigasi latar beranda">
+            <button type="button" class="hero-nav-btn" data-hero-prev aria-label="Foto sebelumnya">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <div class="hero-dots" role="tablist" aria-label="Pilih foto latar">
+                @foreach($slides as $idx => $slide)
+                    <button
+                        type="button"
+                        class="hero-dot{{ $idx === 0 ? ' is-active' : '' }}"
+                        data-hero-dot="{{ $idx }}"
+                        aria-label="Foto {{ $idx + 1 }}: {{ $slide->title }}"
+                        aria-selected="{{ $idx === 0 ? 'true' : 'false' }}"
+                        role="tab"
+                    ></button>
+                @endforeach
+            </div>
+            <button type="button" class="hero-nav-btn" data-hero-next aria-label="Foto berikutnya">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+        </div>
+    @endif
 </section>
 @if($hasCarousel)
 <script>
@@ -107,6 +107,7 @@
             dot.classList.toggle('is-active', i === current);
             dot.setAttribute('aria-selected', String(i === current));
         });
+        dots[current]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
     };
 
     const stopAuto = () => { if (timer) { clearInterval(timer); timer = null; } };
