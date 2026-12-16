@@ -643,50 +643,60 @@ header {
 .hero-carousel-controls {
   position: absolute;
   left: 50%;
-  bottom: 18px;
+  bottom: 20px;
   transform: translateX(-50%);
   z-index: 4;
   max-width: calc(100% - 32px);
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 6px 10px;
+  gap: 6px;
+  padding: 5px 8px;
   border-radius: 999px;
-  background: rgba(15, 23, 42, 0.42);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(10, 22, 50, 0.34);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
 }
 
 .hero-nav-btn {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   flex-shrink: 0;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background 0.15s ease, transform 0.15s ease;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
 }
 
 .hero-nav-btn:hover {
-  background: rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.hero-nav-btn:active {
+  transform: scale(0.92);
 }
 
 .hero-nav-btn svg {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
 }
 
 .hero-dots {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 0 4px;
-  max-width: 180px;
+  padding: 0 10px;
+  margin: 0 2px;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+  max-width: 190px;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -696,20 +706,25 @@ header {
 }
 
 .hero-dot {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
   flex-shrink: 0;
   border-radius: 999px;
   border: 0;
   padding: 0;
-  background: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.4);
   cursor: pointer;
-  transition: width 0.22s ease, background 0.22s ease;
+  transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-dot:hover {
+  background: rgba(255, 255, 255, 0.72);
 }
 
 .hero-dot.is-active {
-  width: 24px;
+  width: 22px;
   background: var(--sun);
+  box-shadow: 0 0 10px rgba(255, 210, 26, 0.45);
 }
 
 .hero::after {
