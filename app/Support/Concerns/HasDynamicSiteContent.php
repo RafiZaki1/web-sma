@@ -97,6 +97,55 @@ trait HasDynamicSiteContent
         return $id ? "https://www.youtube-nocookie.com/embed/{$id}?rel=0" : null;
     }
 
+    /** Daftar link tujuan stempel bulat di Hero beranda (admin bisa tambah link baru & nonaktifkan link lama). */
+    public static function heroStampLinks(): array
+    {
+        $defaults = [
+            ['label' => 'Halaman Info SPMB Sekolah', 'url' => '/spmb', 'active' => true],
+            ['label' => 'Portal Resmi SPMB Jatim', 'url' => Setting::get('spmb_portal_url') ?: 'https://spmbjatim.net/', 'active' => false],
+        ];
+
+        $raw = trim((string) (Setting::get('hero_stamp_links_json') ?? ''));
+        if ($raw === '') {
+            return $defaults;
+        }
+
+        $decoded = json_decode($raw, true);
+        if (! is_array($decoded)) {
+            return $defaults;
+        }
+
+        $links = [];
+        foreach ($decoded as $row) {
+            if (! is_array($row)) {
+                continue;
+            }
+            $url = trim((string) ($row['url'] ?? ''));
+            if ($url === '' || ! preg_match('#^(/|https?://)#i', $url)) {
+                continue;
+            }
+            $links[] = [
+                'label' => trim((string) ($row['label'] ?? '')) ?: $url,
+                'url' => $url,
+                'active' => (bool) ($row['active'] ?? false),
+            ];
+        }
+
+        return $links;
+    }
+
+    /** Link stempel Hero yang sedang aktif (pertama yang berstatus aktif), atau null jika semua nonaktif. */
+    public static function activeHeroStampLink(): ?array
+    {
+        foreach (self::heroStampLinks() as $link) {
+            if ($link['active']) {
+                return $link;
+            }
+        }
+
+        return null;
+    }
+
     private static function parsePipeLines(string $raw, string $leftKey, string $rightKey): array
     {
         $raw = trim($raw);

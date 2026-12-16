@@ -1,5 +1,6 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { printGraduationCard } from '../utils/printGraduationCard';
 
 const props = defineProps({
     config: {
@@ -114,7 +115,7 @@ function resetSearch() {
 }
 
 function printCard() {
-    window.print();
+    printGraduationCard(result.value);
 }
 </script>
 
@@ -251,7 +252,7 @@ function printCard() {
             </article>
 
             <div class="grad-result-actions">
-                <button type="button" class="btn btn-ink" @click="printCard">Cetak Kartu</button>
+                <button v-if="config.showPrint !== false" type="button" class="btn btn-ink" @click="printCard">Cetak Kartu</button>
                 <button type="button" class="btn btn-line" @click="resetSearch">Cek Siswa Lain</button>
             </div>
         </div>

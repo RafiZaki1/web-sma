@@ -3,12 +3,11 @@
 @php
     $services = \App\Models\Setting::services();
     $hasPortal = $services['elearning'] || $services['cbt'];
-    $hasServices = $hasPortal || $services['konseling'];
+    $hasServices = $hasPortal;
     $heading = $hasPortal ? 'Kurikulum & Layanan Digital' : 'Kurikulum';
     $summary = collect(['pembelajaran Kurikulum Merdeka'])
         ->when($services['elearning'], fn ($c) => $c->push('E-Learning'))
         ->when($services['cbt'], fn ($c) => $c->push('ujian berbasis komputer (CBT)'))
-        ->when($services['konseling'], fn ($c) => $c->push('konseling studi'))
         ->push('dokumen unduhan');
     $summary = $summary->join(', ', $summary->count() > 2 ? ', dan ' : ' dan ');
     $elearning = \App\Support\Sekolah::value('layanan_digital.elearning_url');
@@ -55,15 +54,6 @@
                 <h3>Ruang Ujian CBT</h3>
                 <p>Portal ujian berbasis komputer untuk asesmen sumatif dan simulasi ujian.</p>
                 @include('partials.service-button', ['url' => $cbt, 'label' => 'Buka Portal CBT', 'class' => 'btn-sun', 'demo' => 'demo-cbt'])
-            </div>
-            @endif
-
-            @if($services['konseling'])
-            <div class="surface-card service-card">
-                <span class="pill-leaf">Bimbingan Konseling</span>
-                <h3>Konseling Studi &amp; Karier</h3>
-                <p>Pemetaan minat bakat dan pendampingan pemilihan program studi SNBP/SNBT bersama guru BK.</p>
-                <a href="{{ \App\Support\Sekolah::waUrl('bk') }}" target="_blank" rel="noopener" class="btn btn-outline btn-block">Jadwalkan via WhatsApp<span class="sr-only"> (membuka WhatsApp)</span></a>
             </div>
             @endif
         </div>

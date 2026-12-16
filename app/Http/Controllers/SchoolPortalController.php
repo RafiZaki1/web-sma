@@ -160,15 +160,21 @@ class SchoolPortalController extends Controller
 
     public function kesiswaan(): View
     {
+        $services = Setting::services();
+        $links = [
+            ['Ekstrakurikuler', 'Pilihan kegiatan olahraga, seni, keagamaan, dan ilmiah.', route('ekskul'), 'Lihat ekstrakurikuler'],
+            ['Prestasi Siswa', 'Capaian lomba bidang akademik dan non akademik.', route('prestasi'), 'Lihat prestasi'],
+            ['Pengaduan & Aspirasi', 'Sampaikan keluhan atau saran, boleh anonim.', route('pengaduan'), 'Buka formulir'],
+        ];
+        if ($services['konseling']) {
+            $links[] = ['Konseling Studi & Karier', 'Pemetaan minat bakat dan pendampingan pemilihan program studi SNBP/SNBT bersama guru BK.', Sekolah::waUrl('bk'), 'Jadwalkan via WhatsApp', 'Bimbingan Konseling'];
+        }
+
         return view('pages.unit', $this->unitContent(['Kesiswaan'], ['Kesiswaan'], ['Kesiswaan']) + [
             'stats' => $this->schoolStats(),
             'title' => 'Kesiswaan',
             'intro' => 'Berita, agenda, dan dokumen seputar pembinaan siswa.',
-            'links' => [
-                ['Ekstrakurikuler', 'Pilihan kegiatan olahraga, seni, keagamaan, dan ilmiah.', route('ekskul'), 'Lihat ekstrakurikuler'],
-                ['Prestasi Siswa', 'Capaian lomba bidang akademik dan non akademik.', route('prestasi'), 'Lihat prestasi'],
-                ['Pengaduan & Aspirasi', 'Sampaikan keluhan atau saran, boleh anonim.', route('pengaduan'), 'Buka formulir'],
-            ],
+            'links' => $links,
         ]);
     }
 
@@ -248,6 +254,7 @@ class SchoolPortalController extends Controller
             'agendas' => $this->upcomingAgendas(),
             'graduationConfig' => [
                 'enabled' => $graduationEnabled,
+                'showPrint' => Setting::get('kelulusan_show_print') !== '0',
                 'title' => Setting::get('kelulusan_title') ?: 'Cek Kelulusan Siswa',
                 'year' => Setting::get('kelulusan_year') ?: '2025/2026',
                 'note' => Setting::get('kelulusan_note') ?: 'Masukkan nama lengkap dan NIS Anda untuk melihat status kelulusan resmi dari sekolah.',

@@ -28,6 +28,7 @@ class Setting extends Model
         'show_kalender' => ['Kalender akademik', '1', 'switch'],
         'show_unduhan' => ['Unduhan', '1', 'switch'],
         'show_kelulusan' => ['Cek kelulusan sekolah', '0', 'switch'],
+        'kelulusan_show_print' => ['Tombol Cetak Kartu Kelulusan', '1', 'switch'],
         'show_ppid' => ['Halaman PPID & Informasi Publik', '0', 'switch'],
         'kelulusan_title' => ['Judul cek kelulusan', 'Cek Kelulusan Siswa', 'text'],
         'kelulusan_year' => ['Tahun ajaran kelulusan', '2025/2026', 'text'],
@@ -73,6 +74,7 @@ class Setting extends Model
         'hero_stamp_top' => ['Beranda: Teks atas stempel', 'Pendaftaran', 'text'],
         'hero_stamp_main' => ['Beranda: Teks tengah stempel', '', 'text'],
         'hero_stamp_bottom' => ['Beranda: Teks bawah stempel', 'segera dibuka', 'text'],
+        'hero_stamp_links_json' => ['Beranda: Daftar link stempel Hero', '', 'textarea'],
         'home_video_enabled' => ['Beranda: Tampilkan video profil sekolah', '1', 'switch'],
         'home_video_badge' => ['Beranda: Label badge video profil', 'Video Profil Sekolah', 'text'],
         'home_video_title' => ['Beranda: Judul video profil', 'Mengenal Lebih Dekat Profil SMAN 1 Kota Mojokerto', 'text'],
@@ -96,7 +98,7 @@ class Setting extends Model
         'Layanan digital' => [
             'service_elearning' => 'Kotak di beranda, kartu di halaman Kurikulum, serta tautannya di footer dan pencarian.',
             'service_cbt' => 'Kotak di beranda, kartu di halaman Kurikulum, serta tautannya di footer dan pencarian.',
-            'service_konseling' => 'Kartu di halaman Kurikulum.',
+            'service_konseling' => 'Kartu di halaman Kesiswaan.',
         ],
         'Kotak lain di beranda' => [
             'show_kalender' => 'Hanya kotaknya di beranda. Kalender tetap ada di halaman Pengumuman.',
@@ -104,6 +106,7 @@ class Setting extends Model
         ],
         'Halaman Pengumuman' => [
             'show_kelulusan' => 'Menampilkan atau menyembunyikan fitur Cek Kelulusan Siswa di halaman Pengumuman.',
+            'kelulusan_show_print' => 'Menampilkan atau menyembunyikan tombol Cetak Kartu pada hasil cek kelulusan siswa.',
         ],
         'Layanan Publik' => [
             'show_ppid' => 'Menampilkan atau menyembunyikan halaman PPID & Informasi Publik di menu Informasi, footer, pencarian, dan layanan terkait.',

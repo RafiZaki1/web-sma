@@ -70,6 +70,17 @@
                     </label>
                 </div>
 
+                <div class="field">
+                    <label class="check">
+                        <input type="hidden" name="kelulusan_show_print" value="0">
+                        <input type="checkbox" name="kelulusan_show_print" value="1" @checked($showPrint)>
+                        <span>
+                            <strong>Aktifkan tombol "Cetak Kartu"</strong>
+                            <span class="hint" style="display:block;margin-top:2px">Jika nonaktif, tombol Cetak Kartu disembunyikan dari tampilan kartu hasil kelulusan siswa.</span>
+                        </span>
+                    </label>
+                </div>
+
                 <div class="grid2">
                     <div class="field">
                         <label for="kelulusan_title">Judul bagian <span style="color:#dc2626" aria-hidden="true">*</span></label>

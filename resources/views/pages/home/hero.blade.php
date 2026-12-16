@@ -30,12 +30,23 @@
         $stampTop = trim((string) ($stats['hero_stamp_top'] ?? '')) ?: 'Pendaftaran';
         $stampMain = trim((string) ($stats['hero_stamp_main'] ?? '')) ?: ('SPMB '.\App\Support\Sekolah::spmbConfig()['tahun']);
         $stampBottom = trim((string) ($stats['hero_stamp_bottom'] ?? '')) ?: 'segera dibuka';
+        $stampLink = \App\Support\Sekolah::activeHeroStampLink();
+        $stampUrl = $stampLink['url'] ?? null;
+        $stampExternal = $stampUrl && preg_match('#^https?://#i', $stampUrl);
     @endphp
-    <a href="{{ route('spmb') }}" class="stamp" aria-label="{{ trim($stampTop.' '.$stampMain.' '.$stampBottom) }}">
+    @if($stampUrl)
+    <a href="{{ $stampUrl }}" @if($stampExternal) target="_blank" rel="noopener" @endif class="stamp" aria-label="{{ trim($stampTop.' '.$stampMain.' '.$stampBottom) }}">
         <small>{{ $stampTop }}</small>
         <strong>{!! nl2br(e(preg_replace('/\s+/', "\n", $stampMain, 1))) !!}</strong>
         <em>{{ $stampBottom }}</em>
     </a>
+    @else
+    <div class="stamp" role="note" aria-label="{{ trim($stampTop.' '.$stampMain.' '.$stampBottom) }}" style="cursor:default">
+        <small>{{ $stampTop }}</small>
+        <strong>{!! nl2br(e(preg_replace('/\s+/', "\n", $stampMain, 1))) !!}</strong>
+        <em>{{ $stampBottom }}</em>
+    </div>
+    @endif
     @endif
 
     <div class="wrap">

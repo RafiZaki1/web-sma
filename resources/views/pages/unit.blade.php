@@ -17,11 +17,17 @@
 <section>
     <div class="wrap">
         <div class="service-grid">
-            @foreach($links as [$name, $text, $url, $action])
+            @foreach($links as $item)
+            @php
+                [$name, $text, $url, $action] = $item;
+                $badge = $item[4] ?? null;
+                $isExternal = str_starts_with((string) $url, 'http://') || str_starts_with((string) $url, 'https://');
+            @endphp
             <div class="surface-card service-card">
+                @if($badge)<span class="pill-leaf">{{ $badge }}</span>@endif
                 <h3>{{ $name }}</h3>
                 <p>{{ $text }}</p>
-                <a href="{{ $url }}" class="btn btn-outline btn-block">{{ $action }}</a>
+                <a href="{{ $url }}" @if($isExternal) target="_blank" rel="noopener" @endif class="btn btn-outline btn-block">{{ $action }}</a>
             </div>
             @endforeach
         </div>

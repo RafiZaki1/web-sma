@@ -44,6 +44,7 @@ class SiteContentController extends Controller
         return view('admin.beranda', [
             'values' => $vals,
             'statsRows' => $cleanStats,
+            'stampLinks' => Sekolah::heroStampLinks(),
             'elearningUrl' => Sekolah::value('layanan_digital.elearning_url', ''),
             'cbtUrl' => Sekolah::value('layanan_digital.cbt_url', ''),
             'ppidUrl' => Sekolah::value('layanan_digital.ppid_dindik_url', ''),
@@ -59,6 +60,10 @@ class SiteContentController extends Controller
             'hero_stamp_top' => ['nullable', 'string', 'max:40'],
             'hero_stamp_main' => ['nullable', 'string', 'max:40'],
             'hero_stamp_bottom' => ['nullable', 'string', 'max:40'],
+            'stamp_links' => ['nullable', 'array'],
+            'stamp_links.*.label' => ['nullable', 'string', 'max:100'],
+            'stamp_links.*.url' => ['nullable', 'string', 'max:500', 'regex:/^(\/|https?:\/\/)/i'],
+            'stamp_links.*.active' => ['nullable', 'boolean'],
             'home_video_enabled' => ['nullable', 'boolean'],
             'home_video_badge' => ['nullable', 'string', 'max:60'],
             'home_video_title' => ['nullable', 'string', 'max:160'],
@@ -87,6 +92,22 @@ class SiteContentController extends Controller
             ];
         }
 
+        $stampLinksPayload = [];
+        foreach ($request->input('stamp_links', []) as $row) {
+            if (! is_array($row)) {
+                continue;
+            }
+            $url = trim((string) ($row['url'] ?? ''));
+            if ($url === '' || ! preg_match('#^(/|https?://)#i', $url)) {
+                continue;
+            }
+            $stampLinksPayload[] = [
+                'label' => trim((string) ($row['label'] ?? '')) ?: $url,
+                'url' => $url,
+                'active' => ! empty($row['active']) && (string) $row['active'] !== '0',
+            ];
+        }
+
         Setting::saveMany([
             'hero_title' => trim($data['hero_title']),
             'hero_subtitle' => trim($data['hero_subtitle']),
@@ -94,6 +115,7 @@ class SiteContentController extends Controller
             'hero_stamp_top' => trim((string) ($data['hero_stamp_top'] ?? '')),
             'hero_stamp_main' => trim((string) ($data['hero_stamp_main'] ?? '')),
             'hero_stamp_bottom' => trim((string) ($data['hero_stamp_bottom'] ?? '')),
+            'hero_stamp_links_json' => json_encode($stampLinksPayload, JSON_UNESCAPED_UNICODE),
             'home_video_enabled' => $request->boolean('home_video_enabled') ? '1' : '0',
             'home_video_badge' => trim((string) ($data['home_video_badge'] ?? '')),
             'home_video_title' => trim((string) ($data['home_video_title'] ?? '')),

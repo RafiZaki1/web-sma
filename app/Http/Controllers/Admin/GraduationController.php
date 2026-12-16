@@ -96,11 +96,13 @@ class GraduationController extends Controller
             }
         }
         $enabled = Setting::get('show_kelulusan') === '1';
+        $showPrint = Setting::get('kelulusan_show_print') !== '0';
         $isScheduled = $enabled && $openAt !== null && Carbon::now('Asia/Jakarta')->lt($openAt);
 
         return view('admin.kelulusan', [
             'tableReady' => $tableReady,
             'enabled' => $enabled,
+            'showPrint' => $showPrint,
             'isScheduled' => $isScheduled,
             'openAtInput' => $openAt ? $openAt->format('Y-m-d\TH:i') : '',
             'openAtLabel' => $openAt ? $openAt->locale('id')->translatedFormat('d F Y, H:i').' WIB' : '',
@@ -125,6 +127,7 @@ class GraduationController extends Controller
     {
         $data = $request->validate([
             'show_kelulusan' => ['nullable', 'boolean'],
+            'kelulusan_show_print' => ['nullable', 'boolean'],
             'kelulusan_title' => ['required', 'string', 'max:120'],
             'kelulusan_year' => ['required', 'string', 'max:40'],
             'kelulusan_open_at' => ['nullable', 'date'],
@@ -139,6 +142,7 @@ class GraduationController extends Controller
 
         Setting::saveMany([
             'show_kelulusan' => $request->boolean('show_kelulusan') ? '1' : '0',
+            'kelulusan_show_print' => $request->boolean('kelulusan_show_print') ? '1' : '0',
             'kelulusan_title' => trim($data['kelulusan_title']),
             'kelulusan_year' => trim($data['kelulusan_year']),
             'kelulusan_open_at' => $openAtStored,
