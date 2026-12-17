@@ -1,0 +1,205 @@
+/* Tombol kaca pembesar pada kartu Guru & Tendik + modal perbesaran */
+.idcard-zoom-btn {
+  position: absolute;
+  bottom: 50px;
+  left: 22px;
+  z-index: 3;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(29, 70, 145, 0.18);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink, #0E1F45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(14, 31, 69, 0.16);
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.idcard-zoom-btn:hover {
+  background: var(--ink, #1D4691);
+  color: #fff;
+  transform: scale(1.08);
+  box-shadow: 0 6px 16px rgba(29, 70, 145, 0.28);
+}
+
+.idcard-zoom-btn:active {
+  transform: scale(0.95);
+}
+
+.idcard-zoom-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.staff-zoom-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(8, 17, 38, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.staff-zoom-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.staff-zoom-dialog {
+  position: relative;
+  width: min(620px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  background: var(--surface, #fff);
+  color: var(--text, #0f172a);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+  transform: scale(0.94);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.staff-zoom-backdrop.is-open .staff-zoom-dialog {
+  transform: scale(1);
+}
+
+.staff-zoom-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: var(--sky, #f1f5f9);
+  border-bottom: 1px solid var(--border, #e2e8f0);
+}
+
+.staff-zoom-school {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--heading, #1D4691);
+}
+
+.staff-zoom-close {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1px solid var(--border, #cbd5e1);
+  background: var(--surface, #fff);
+  color: var(--text, #0f172a);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.staff-zoom-close:hover {
+  background: var(--ink, #1D4691);
+  border-color: var(--ink, #1D4691);
+  color: #fff;
+}
+
+.staff-zoom-body {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 24px;
+  padding: 22px;
+  align-items: center;
+}
+
+.staff-zoom-photo {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #0E1F45, #1D4691);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px rgba(14, 31, 69, 0.16);
+}
+
+.staff-zoom-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.staff-zoom-initials {
+  font-size: 48px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.04em;
+}
+
+.staff-zoom-info { display: grid; gap: 12px; min-width: 0; }
+.staff-zoom-big {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.6vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--heading, #0E1F45);
+  overflow-wrap: anywhere;
+}
+
+.staff-zoom-dl { display: grid; gap: 10px; margin: 0; }
+.staff-zoom-dl div { padding-top: 8px; border-top: 1px dashed var(--border, #cbd5e1); }
+.staff-zoom-dl dt {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted, #64748b);
+}
+.staff-zoom-dl dd {
+  margin: 3px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text, #0f172a);
+  overflow-wrap: anywhere;
+}
+
+.staff-zoom-band {
+  padding: 12px 18px;
+  background: linear-gradient(135deg, #0E1F45, #1D4691);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.staff-zoom-band img { width: 28px; height: auto; opacity: 0.92; }
+
+@media (max-width: 600px) {
+  .idcard-zoom-btn { width: 30px; height: 30px; bottom: 48px; left: 20px; }
+  .idcard-zoom-btn svg { width: 15px; height: 15px; }
+  .staff-zoom-body {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 16px;
+  }
+  .staff-zoom-photo {
+    max-width: 165px;
+    margin: 0 auto;
+  }
+}

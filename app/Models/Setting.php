@@ -30,6 +30,7 @@ class Setting extends Model
         'show_kelulusan' => ['Cek kelulusan sekolah', '0', 'switch'],
         'kelulusan_show_print' => ['Tombol Cetak Kartu Kelulusan', '1', 'switch'],
         'show_ppid' => ['Halaman PPID & Informasi Publik', '0', 'switch'],
+        'guru_zoom_enabled' => ['Kaca pembesar kartu Guru & Tendik', '1', 'switch'],
         'kelulusan_title' => ['Judul cek kelulusan', 'Cek Kelulusan Siswa', 'text'],
         'kelulusan_year' => ['Tahun ajaran kelulusan', '2025/2026', 'text'],
         'kelulusan_open_at' => ['Jadwal buka cek kelulusan', '', 'text'],
@@ -111,6 +112,9 @@ class Setting extends Model
         'Layanan Publik' => [
             'show_ppid' => 'Menampilkan atau menyembunyikan halaman PPID & Informasi Publik di menu Informasi, footer, pencarian, dan layanan terkait.',
         ],
+        'Halaman Guru & Tendik' => [
+            'guru_zoom_enabled' => 'Menampilkan atau menyembunyikan tombol kaca pembesar (perbesar kartu) pada setiap kartu Guru & Tendik.',
+        ],
     ];
 
     /** Nilai bawaan dari config/sekolah.php. Placeholder [[ISI]] dikosongkan. */
@@ -172,6 +176,12 @@ class Setting extends Model
     public static function ppidEnabled(): bool
     {
         return self::get('show_ppid') === '1';
+    }
+
+    /** Apakah tombol kaca pembesar pada kartu Guru & Tendik sedang aktif. */
+    public static function guruZoomEnabled(): bool
+    {
+        return self::get('guru_zoom_enabled') !== '0';
     }
 
     public static function get(string $key): ?string

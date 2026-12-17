@@ -1,12 +1,40 @@
 {{-- Kartu identitas staf. Parameter: $people (Teacher[]), $band (teks pita bawah kartu) --}}
-@php($subjectOf = fn ($role) => trim(preg_split('/\s+(dan|&)\s+/i', trim(preg_replace('/^Guru\s+/i', '', $role)))[0]))
+@php
+    $subjectOf = fn ($role) => trim(preg_split('/\s+(dan|&)\s+/i', trim(preg_replace('/^Guru\s+/i', '', $role)))[0]);
+    $zoomEnabled = \App\Models\Setting::guruZoomEnabled();
+@endphp
 <p class="guru-count" aria-live="polite">Menampilkan <b data-count-shown>{{ $people->count() }}</b> dari {{ $people->count() }} orang</p>
 <ul class="guru-grid" role="list">
     @foreach($people as $t)
+        @php
+            $roleLabel = $t->staff_type === 'tendik' || $t->role === 'Kepala Sekolah' ? 'JABATAN' : 'MATA PELAJARAN';
+            $roleValue = preg_replace('/^Guru\s+/i', '', $t->role);
+            $idLabel = $t->nip ? 'NIP' : 'STATUS';
+            $idValue = $t->nip ?: $band;
+        @endphp
         <li class="guru-item" data-search="{{ \Illuminate\Support\Str::lower($t->name.' '.$t->role) }}" data-subject="{{ \Illuminate\Support\Str::lower($subjectOf($t->role)) }}">
             <article class="idcard" aria-label="{{ $t->name }}, {{ $t->role }}{{ $t->is_sample ? ' (data contoh)' : '' }}">
                 <span class="idcard-inner">
                     <span class="idcard-face idcard-front">
+                        @if($zoomEnabled)
+                            <button
+                                type="button"
+                                class="idcard-zoom-btn"
+                                data-staff-zoom
+                                data-name="{{ $t->name }}"
+                                data-photo="{{ $t->photo_url ?: '' }}"
+                                data-initials="{{ $t->initials }}"
+                                data-role-label="{{ $roleLabel }}"
+                                data-role="{{ $roleValue }}"
+                                data-id-label="{{ $idLabel }}"
+                                data-id-value="{{ $idValue }}"
+                                data-band="{{ $band }}"
+                                title="Perbesar kartu"
+                                aria-label="Perbesar kartu {{ $t->name }}"
+                            >
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
+                            </button>
+                        @endif
                         <span class="idcard-school">SMAN 1 KOTA MOJOKERTO</span>
                         <span class="idcard-body">
                             <span class="idcard-photo">
@@ -20,10 +48,10 @@
                                 <span class="idcard-big">{{ \Illuminate\Support\Str::upper($t->card_name) }}</span>
                                 <span class="idcard-field"><small>NAMA</small>{{ $t->name }}</span>
                                 <span class="idcard-row">
-                                    <span class="idcard-field"><small>{{ $t->staff_type === 'tendik' || $t->role === 'Kepala Sekolah' ? 'JABATAN' : 'MATA PELAJARAN' }}</small>{{ preg_replace('/^Guru\s+/i', '', $t->role) }}</span>
+                                    <span class="idcard-field"><small>{{ $roleLabel }}</small>{{ $roleValue }}</span>
                                 </span>
                                 <span class="idcard-row">
-                                    <span class="idcard-field"><small>{{ $t->nip ? 'NIP' : 'STATUS' }}</small>{{ $t->nip ?: $band }}</span>
+                                    <span class="idcard-field"><small>{{ $idLabel }}</small>{{ $idValue }}</span>
                                 </span>
                             </span>
                         </span>

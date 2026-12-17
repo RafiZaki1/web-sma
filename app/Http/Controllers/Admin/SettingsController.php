@@ -41,6 +41,16 @@ class SettingsController extends Controller
             : 'Halaman PPID & Informasi Publik dinonaktifkan dan disembunyikan dari website.');
     }
 
+    public function toggleGuruZoom(Request $request): RedirectResponse
+    {
+        $enabled = $request->boolean('guru_zoom_enabled');
+        Setting::saveMany(['guru_zoom_enabled' => $enabled ? '1' : '0']);
+
+        return back()->with('status', $enabled
+            ? 'Kaca pembesar pada kartu Guru & Tendik diaktifkan.'
+            : 'Kaca pembesar pada kartu Guru & Tendik dinonaktifkan.');
+    }
+
     public function editSpmbLinks(): View
     {
         $spmb = \App\Support\Sekolah::spmbConfig();

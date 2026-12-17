@@ -63,6 +63,7 @@ Route::prefix('admin')->group(function () {
         Route::get('/tampilan', [SettingsController::class, 'editVisibility'])->name('visibility.edit');
         Route::put('/tampilan', [SettingsController::class, 'updateVisibility'])->name('visibility.update');
         Route::patch('/ppid-visibilitas', [SettingsController::class, 'togglePpid'])->name('ppid.toggle');
+        Route::patch('/guru-zoom-visibilitas', [SettingsController::class, 'toggleGuruZoom'])->name('guru-zoom.toggle');
 
         $resources = implode('|', array_keys(AdminResources::all()));
         Route::controller(ResourceController::class)

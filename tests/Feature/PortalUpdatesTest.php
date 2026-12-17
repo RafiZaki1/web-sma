@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Setting;
+use App\Models\Teacher;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -81,5 +82,33 @@ class PortalUpdatesTest extends TestCase
         $this->get('/')->assertOk()
             ->assertSee('<div class="stamp" role="note"', false)
             ->assertDontSee('href="https://spmbjatim.net/"', false);
+    }
+
+    public function test_admin_can_toggle_guru_card_zoom_button(): void
+    {
+        $admin = User::factory()->create();
+        Teacher::create([
+            'name' => 'Drs. Budi Santoso',
+            'role' => 'Guru Matematika',
+            'staff_type' => 'pendidik',
+            'is_active' => true,
+            'sort_order' => 1,
+        ]);
+
+        $this->get('/guru')->assertOk()
+            ->assertSee('data-staff-zoom', false)
+            ->assertSee('id="staff-zoom-modal"', false);
+
+        $this->actingAs($admin)->patch('/admin/guru-zoom-visibilitas', ['guru_zoom_enabled' => '0'])
+            ->assertRedirect()->assertSessionHas('status');
+
+        $this->get('/guru')->assertOk()
+            ->assertDontSee('data-staff-zoom', false)
+            ->assertDontSee('id="staff-zoom-modal"', false);
+
+        $this->actingAs($admin)->patch('/admin/guru-zoom-visibilitas', ['guru_zoom_enabled' => '1'])
+            ->assertRedirect()->assertSessionHas('status');
+
+        $this->get('/guru')->assertOk()->assertSee('data-staff-zoom', false);
     }
 }

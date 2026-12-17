@@ -62,6 +62,10 @@
     </div>
 </section>
 
+@if(\App\Models\Setting::guruZoomEnabled())
+    @include('partials.staff-zoom-modal')
+@endif
+
 <script>
 (() => {
     document.querySelectorAll('[data-staff-panel]').forEach((panel) => {

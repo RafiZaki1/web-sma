@@ -45,7 +45,18 @@
             @isset($subtitles[$def['key']])<p class="pagetitle__subtitle">{{ $subtitles[$def['key']] }}</p>@endisset
         </div>
         @if($def['creatable'])
-            <div class="pagetitle__action">
+            <div class="pagetitle__action" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                @if($def['key'] === 'guru')
+                    @php $zoomOn = \App\Models\Setting::guruZoomEnabled(); @endphp
+                    <span class="badge badge--{{ $zoomOn ? 'green' : 'gray' }}">Kaca Pembesar: {{ $zoomOn ? 'Aktif' : 'Nonaktif' }}</span>
+                    <form method="POST" action="{{ route('admin.guru-zoom.toggle') }}" style="margin:0">
+                        @csrf @method('PATCH')
+                        <input type="hidden" name="guru_zoom_enabled" value="{{ $zoomOn ? '0' : '1' }}">
+                        <button type="submit" class="adm-btn adm-btn--ghost">
+                            {{ $zoomOn ? 'Nonaktifkan Kaca Pembesar' : 'Aktifkan Kaca Pembesar' }}
+                        </button>
+                    </form>
+                @endif
                 <a href="{{ route('admin.resource.create', $def['key']) }}" class="adm-btn adm-btn--normal"><x-admin.icon name="plus" :size="18" />Tambah {{ $def['singular'] }}</a>
             </div>
         @elseif($def['key'] === 'ppid-masuk')
