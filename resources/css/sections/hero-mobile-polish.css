@@ -1,0 +1,84 @@
+/* Perapian Hero & kontrol carousel pada layar tablet/mobile */
+.hero.hero--carousel .wrap {
+  padding-bottom: 92px;
+}
+
+@media (max-width: 760px) {
+  .hero.hero--carousel .wrap {
+    padding-bottom: 88px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 0;
+  }
+
+  .hero .wrap {
+    padding-top: 132px;
+    padding-bottom: 40px;
+  }
+
+  .hero.hero--carousel .wrap {
+    padding-bottom: 90px;
+  }
+
+  .hero .hero-badges {
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .hero .hero-badges .badge {
+    font-size: 11.5px;
+    padding: 4px 10px;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 10.5vw, 46px);
+    line-height: 0.98;
+  }
+
+  .hero p {
+    font-size: 15.5px;
+    line-height: 1.55;
+    margin: 12px 0 20px;
+  }
+
+  .hero .cta {
+    display: grid;
+    gap: 10px;
+  }
+
+  .hero .cta .btn {
+    min-height: 46px;
+    padding: 11px 18px;
+  }
+
+  .stamp {
+    width: 100px;
+    height: 100px;
+    top: 16px;
+    right: 16px;
+    padding: 8px;
+  }
+
+  .stamp small {
+    font-size: 9px;
+    letter-spacing: 0.03em;
+  }
+
+  .stamp strong {
+    font-size: 20px;
+    margin: 2px 0;
+  }
+
+  .stamp em {
+    font-size: 9.5px;
+  }
+
+  .hero-carousel-controls {
+    bottom: 16px;
+    padding: 4px 7px;
+    gap: 4px;
+  }
+}
