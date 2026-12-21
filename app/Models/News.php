@@ -33,13 +33,34 @@ class News extends Model
     /** Kolom ringkas untuk daftar/komponen Vue (tanpa isi lengkap). */
     public const LIST_COLUMNS = ['id', 'title', 'slug', 'category', 'source', 'source_url', 'excerpt', 'image_url', 'author', 'published_at'];
 
+    /** Apakah berita ini berasal dari arsip website lama sekolah (sman1mojokerto.sch.id). */
+    public function isLegacySiteSource(): bool
+    {
+        return str_contains((string) $this->source_url, 'sman1mojokerto.sch.id');
+    }
+
+    /** Konten HTML aman; berita dari situs lama sekolah tidak menampilkan baris "Sumber: ...". */
+    public function renderedContent(): string
+    {
+        $html = \App\Support\HtmlSanitizer::clean((string) $this->content);
+        if ($this->isLegacySiteSource()) {
+            $html = (string) preg_replace(
+                '#<p>\s*<em>\s*Sumber:\s*<a\b[^>]*sman1mojokerto\.sch\.id[^>]*>.*?</a>\s*</em>\s*</p>#is',
+                '',
+                $html
+            );
+        }
+
+        return trim($html);
+    }
+
     /** Nama sumber yang ditampilkan: media peliput, atau kanal resmi sekolah. */
     public function sourceName(): string
     {
         return match ($this->source) {
             'media' => $this->author ?: 'Liputan media',
             'instagram' => 'Instagram sekolah',
-            default => str_contains((string) $this->source_url, 'sman1mojokerto.sch.id') ? 'Situs resmi SMAN 1 Kota Mojokerto' : 'Humas Smansa',
+            default => 'Humas Smansa',
         };
     }
 

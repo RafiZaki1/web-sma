@@ -83,17 +83,25 @@
         </div>
     </div>
 
+    @php $spmbYear = \App\Support\Sekolah::spmbConfig()['tahun'] ?? config('sekolah.spmb.tahun'); @endphp
     <nav class="mobile-nav" id="mobileNav" aria-label="Menu seluler">
         @foreach($headerMenu as $menu)
-            <a href="{{ $menu->href() }}">{{ $menu->label }}</a>
             @if($menu->children->isNotEmpty())
-                <div class="mobile-sub">
-                    @foreach($menu->children as $sub)
-                        <a href="{{ $sub->href() }}">{{ $sub->label }}</a>
-                    @endforeach
+                <div class="mobile-group">
+                    <button type="button" class="mobile-drop-toggle{{ $menu->is_active ? ' active' : '' }}" aria-expanded="false" aria-controls="mobile-sub-{{ $menu->id }}">
+                        <span>{{ $menu->label }}</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="mobile-sub" id="mobile-sub-{{ $menu->id }}" hidden>
+                        @foreach($menu->children as $sub)
+                            <a href="{{ $sub->href() }}" @if($sub->isCurrent()) aria-current="page" @endif>{{ $sub->label }}</a>
+                        @endforeach
+                    </div>
                 </div>
+            @else
+                <a href="{{ $menu->href() }}" class="mobile-link{{ $menu->is_active ? ' active' : '' }}" @if($menu->isCurrent()) aria-current="page" @endif>{{ $menu->label }}</a>
             @endif
         @endforeach
-        <a href="{{ route('spmb') }}" class="btn btn-sun">Info SPMB 2027</a>
+        <a href="{{ route('spmb') }}" class="btn btn-sun">Info SPMB {{ $spmbYear }}</a>
     </nav>
 </header>

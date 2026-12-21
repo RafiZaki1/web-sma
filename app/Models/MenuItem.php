@@ -106,9 +106,12 @@ class MenuItem extends Model
             if ($this->page === 'prestasi#non-akademik') {
                 return route('prestasi', ['bidang' => 'non-akademik']);
             }
-            [$route, $anchor] = array_pad(explode('#', $this->page, 2), 2, null);
+            if ($this->page === 'guru#tendik') {
+                return route('guru', ['kelompok' => 'tendik']);
+            }
+            [$route] = array_pad(explode('#', $this->page, 2), 2, null);
 
-            return route($route).($anchor ? "#{$anchor}" : '');
+            return route($route);
         }
 
         return '#';

@@ -1,0 +1,72 @@
+/* Pagination daftar berita saat jumlah berita > 20 (20 berita per halaman) */
+.news-grid {
+  overflow-anchor: none;
+}
+
+.news-pagination {
+  overflow-anchor: none;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: center;
+}
+
+.news-pagination-btns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.news-page-btn {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--text);
+  font: 600 14px/1 var(--body);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.news-page-btn:hover:not(:disabled) {
+  border-color: var(--heading);
+  color: var(--heading);
+  background: var(--sky);
+}
+
+.news-page-btn.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.news-page-btn:disabled,
+.news-page-btn.is-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.news-page-dots {
+  padding: 0 4px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .news-pagination {
+    justify-content: center;
+    text-align: center;
+  }
+  .news-pagination-btns {
+    justify-content: center;
+  }
+}

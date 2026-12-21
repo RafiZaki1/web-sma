@@ -164,7 +164,6 @@ const showSuccess = (form) => {
     form.hidden = true;
     form.after(panel);
     panel.focus();
-    panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
 };
 
 const setBusy = (button, busy) => {
@@ -208,7 +207,6 @@ export const initForms = () => {
             const box = summary(form, invalid.length);
             if (invalid.length) {
                 invalid[0].focus();
-                box?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 return;
             }
 

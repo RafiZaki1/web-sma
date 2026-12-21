@@ -46,8 +46,8 @@
                 <h2 class="foot-title">Sekolah</h2>
                 <ul>
                     <li><a href="{{ route('profil') }}">Profil &amp; Sejarah</a></li>
-                    <li><a href="{{ route('profil') }}#pimpinan">Sambutan Kepala Sekolah</a></li>
-                    <li><a href="{{ route('profil') }}#struktur">Struktur Organisasi</a></li>
+                    <li><a href="{{ route('profil') }}">Sambutan Kepala Sekolah</a></li>
+                    <li><a href="{{ route('profil') }}">Struktur Organisasi</a></li>
                     <li><a href="{{ route('sarpras') }}">Sarana Prasarana</a></li>
                     <li><a href="{{ route('guru') }}">Data Pendidik</a></li>
                     <li><a href="{{ route('ekskul') }}">Ekstrakurikuler</a></li>
@@ -62,9 +62,9 @@
                     <li><a href="{{ route('kotak-pertanyaan') }}">Kotak Pertanyaan</a></li>
                     <li><a href="{{ route('spmb') }}">Informasi SPMB {{ $spmbYear }}</a></li>
                     @if($services['elearning'] || $services['cbt'])
-                        <li><a href="{{ route('akademik') }}#layanan">{{ collect(['E-Learning' => $services['elearning'], 'CBT' => $services['cbt']])->filter()->keys()->join(' & ') }}</a></li>
+                        <li><a href="{{ route('akademik') }}">{{ collect(['E-Learning' => $services['elearning'], 'CBT' => $services['cbt']])->filter()->keys()->join(' & ') }}</a></li>
                     @endif
-                    <li><a href="{{ route('pengumuman') }}#kalender">Kalender Akademik</a></li>
+                    <li><a href="{{ route('pengumuman') }}">Kalender Akademik</a></li>
                     @if(\App\Models\Setting::ppidEnabled())
                         <li><a href="{{ route('ppid') }}">PPID &amp; Informasi Publik</a></li>
                     @endif
@@ -78,7 +78,7 @@
             <div class="foot-col foot-map-col">
                 <div class="foot-map-head">
                     <h2 class="foot-title">Lokasi Sekolah</h2>
-                    <a href="{{ route('kontak') }}#denah" class="foot-map-link">Denah 2D &rarr;</a>
+                    <a href="{{ route('kontak') }}" class="foot-map-link">Denah 2D &rarr;</a>
                 </div>
                 <div class="map foot-map-classic">
                     <iframe title="Peta lokasi SMAN 1 Kota Mojokerto" src="https://www.google.com/maps?q={{ config('sekolah.alamat.lat') }},{{ config('sekolah.alamat.lng') }}&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>

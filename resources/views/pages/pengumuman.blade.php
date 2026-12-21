@@ -137,7 +137,7 @@
                         <h2>Agenda &amp; Kalender Akademik</h2>
                         <p class="lead">Kegiatan sekolah dari yang terdekat, lengkap dengan waktu dan lokasi.</p>
                     </div>
-                    <a href="{{ route('akademik') }}#unduhan" class="more-link">Unduh kalender pendidikan &rarr;</a>
+                    <a href="{{ route('akademik') }}" class="more-link">Unduh kalender pendidikan &rarr;</a>
                 </div>
                 @include('partials.agenda-list', ['agendas' => $agendas, 'withDescription' => true])
             </div>

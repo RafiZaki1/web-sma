@@ -4,7 +4,7 @@
         <div class="head" data-reveal>
             <div>
                 <h2>Kabar dari Smansa</h2>
-                <p class="lead">Ringkasan kabar sekolah dan liputan media. Artikel lengkap dapat dibaca di sumber aslinya.</p>
+                <p class="lead">Kabar terbaru sekolah, prestasi siswa, dan liputan kegiatan SMAN 1 Kota Mojokerto.</p>
             </div>
             <a href="{{ route('berita.index') }}" class="more-link">Semua berita &rarr;</a>
         </div>
@@ -16,6 +16,7 @@
                     <img src="{{ $featuredNews->image_url }}" alt="{{ $featuredNews->title }}" loading="lazy" width="1200" height="750">
                 </div>
                 <div style="display:flex;gap:8px;align-items:center">
+                    @unless($featuredNews->isLegacySiteSource())
                     <span class="src {{ $featuredNews->source !== 'instagram' ? 'manual' : '' }}">
                         @if($featuredNews->source === 'instagram')
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
@@ -26,6 +27,7 @@
                         Berita Sekolah
                         @endif
                     </span>
+                    @endunless
                     <span class="level">{{ $featuredNews->category }}</span>
                 </div>
                 <h3>{{ $featuredNews->title }}</h3>
@@ -42,6 +44,7 @@
                         <img src="{{ $item->image_url }}" alt="{{ $item->title }}" loading="lazy" width="640" height="400">
                     </div>
                     <div style="display:grid;gap:8px">
+                        @unless($item->isLegacySiteSource())
                         <span class="src {{ $item->source !== 'instagram' ? 'manual' : '' }}" style="justify-self:start">
                             @if($item->source === 'instagram')
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
@@ -52,6 +55,7 @@
                             Berita Sekolah
                             @endif
                         </span>
+                        @endunless
                         <h3>{{ $item->title }}</h3>
                         <time class="date" datetime="{{ $item->published_at->format('Y-m-d') }}">
                             {{ $item->published_at->translatedFormat('d F Y') }}

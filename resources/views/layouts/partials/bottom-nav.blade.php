@@ -26,32 +26,6 @@
 
 <script>
 (() => {
-    const key = 'smansa_scroll_' + location.pathname;
-    const lastPathKey = 'smansa_last_path';
-
-    // Pulihkan posisi scroll bila kembali/refresh di halaman yang sama (dan tidak menuju #anchor tertentu).
-    try {
-        const navEntry = performance.getEntriesByType?.('navigation')?.[0];
-        const navType = navEntry ? navEntry.type : '';
-        const samePath = sessionStorage.getItem(lastPathKey) === location.pathname;
-        const savedY = sessionStorage.getItem(key);
-        if (!location.hash && savedY !== null && (samePath || navType === 'reload' || navType === 'back_forward')) {
-            const y = parseInt(savedY, 10) || 0;
-            if (y > 0) requestAnimationFrame(() => window.scrollTo(0, y));
-        }
-        sessionStorage.setItem(lastPathKey, location.pathname);
-    } catch {}
-
-    const saveScroll = () => {
-        try {
-            sessionStorage.setItem(key, String(window.scrollY || 0));
-            sessionStorage.setItem(lastPathKey, location.pathname);
-        } catch {}
-    };
-
-    window.addEventListener('pagehide', saveScroll);
-    document.addEventListener('submit', saveScroll, true);
-
     // Efek mengetik halus sekali jalan saat terlihat (muncul lagi jika halaman di-reload).
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
     if (!reduced) {

@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\MenuItem;
+use App\Models\News;
 use App\Models\Setting;
 use App\Models\Teacher;
 use App\Models\User;
@@ -110,5 +112,122 @@ class PortalUpdatesTest extends TestCase
             ->assertRedirect()->assertSessionHas('status');
 
         $this->get('/guru')->assertOk()->assertSee('data-staff-zoom', false);
+    }
+
+    public function test_news_opens_full_article_directly_without_read_more_step(): void
+    {
+        $longBody = '<p>Paragraf pembuka yang lengkap dan panjang untuk memastikan tidak terpotong di 260 karakter. '.str_repeat('Detail kegiatan siswa SMAN 1 Kota Mojokerto sangat lengkap. ', 8).'</p>';
+        $news = News::create([
+            'title' => 'Berita Lengkap Langsung',
+            'slug' => 'berita-lengkap-langsung',
+            'category' => 'Sekolah',
+            'source' => 'manual',
+            'excerpt' => 'Ringkasan singkat berita sekolah.',
+            'content' => $longBody,
+            'image_url' => '/images/logo-smansa.png',
+            'author' => 'Humas',
+            'is_published' => true,
+            'published_at' => now(),
+        ]);
+
+        $this->get('/berita/'.$news->slug)
+            ->assertOk()
+            ->assertSee('Detail kegiatan siswa SMAN 1 Kota Mojokerto sangat lengkap.')
+            ->assertDontSee('Baca selengkapnya')
+            ->assertDontSee('/selengkapnya', false);
+
+        $this->get('/berita/'.$news->slug.'/selengkapnya')
+            ->assertRedirect(route('berita.show', $news->slug));
+    }
+
+    public function test_mobile_header_uses_dropdown_and_sejarah_opens_from_top(): void
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+        $mobileNav = explode('id="mobileNav"', $html)[1] ?? '';
+
+        $this->assertStringContainsString('class="mobile-drop-toggle', $mobileNav);
+        $this->assertStringContainsString('id="mobile-sub-', $mobileNav);
+        $this->assertStringContainsString('hidden', $mobileNav);
+        $this->assertStringNotContainsString("history.scrollRestoration = 'manual'", $html);
+        $this->assertStringNotContainsString('window.scrollTo', $html);
+
+        $sejarah = MenuItem::where('label', 'Sejarah')->firstOrFail();
+        $this->assertSame(route('profil'), $sejarah->href());
+        $this->assertStringNotContainsString('#sejarah', $sejarah->href());
+
+        foreach (['Visi & Misi', 'Struktur Organisasi', 'Data Kependidikan'] as $label) {
+            $item = MenuItem::where('label', $label)->first();
+            if ($item) {
+                $this->assertStringNotContainsString('#', $item->href());
+            }
+        }
+    }
+
+    public function test_berita_paginates_at_twenty_per_page_across_all_news(): void
+    {
+        $rows = [];
+        for ($i = 1; $i <= 100; $i++) {
+            $rows[] = [
+                'title' => "Berita Uji #{$i}",
+                'slug' => "berita-uji-{$i}",
+                'category' => 'Sekolah',
+                'source' => 'manual',
+                'excerpt' => 'Ringkasan',
+                'content' => '<p>Isi</p>',
+                'image_url' => '/images/logo-smansa.png',
+                'author' => 'Humas',
+                'is_featured' => false,
+                'is_published' => true,
+                'views' => 0,
+                'published_at' => now()->subMinutes($i),
+                'created_at' => now(),
+                'updated_at' => now(),
+            ];
+        }
+        News::insert($rows);
+
+        $page1 = $this->get('/berita')->assertOk();
+        $page1->assertSee('Berita Uji #1')
+            ->assertSee('Berita Uji #20')
+            ->assertSee('class="news-pagination"', false)
+            ->assertDontSee('20 per halaman')
+            ->assertDontSee('Berita Uji #21<', false);
+
+        $this->get('/berita?halaman=5')->assertOk()
+            ->assertSee('Berita Uji #81')
+            ->assertSee('Berita Uji #100')
+            ->assertSee('class="news-page-btn is-active"', false);
+    }
+
+    public function test_legacy_school_site_news_hides_source_labels(): void
+    {
+        $legacy = News::create([
+            'title' => 'Berita Dari Situs Lama',
+            'slug' => 'berita-dari-situs-lama',
+            'category' => 'Akademik',
+            'source' => 'manual',
+            'source_url' => 'https://sman1mojokerto.sch.id/uncategorized/contoh/',
+            'excerpt' => 'Ringkasan berita lama.',
+            'content' => '<p>Isi lengkap berita lama.</p><p><em>Sumber: <a href="https://sman1mojokerto.sch.id/uncategorized/contoh/" target="_blank" rel="noopener">SMAN 1 Kota Mojokerto</a></em></p>',
+            'image_url' => '/images/logo-smansa.png',
+            'author' => 'Tim Humas Smansa',
+            'is_featured' => false,
+            'is_published' => true,
+            'published_at' => now(),
+        ]);
+
+        $this->get('/berita/'.$legacy->slug)
+            ->assertOk()
+            ->assertSee('Berita Dari Situs Lama')
+            ->assertSee('Isi lengkap berita lama.')
+            ->assertDontSee('Situs resmi SMAN 1 Kota Mojokerto')
+            ->assertDontSee('Redaksi Humas')
+            ->assertDontSee('Baca artikel asli')
+            ->assertDontSee('Baca di sumber');
+
+        $this->get('/berita')
+            ->assertOk()
+            ->assertSee('Berita Dari Situs Lama')
+            ->assertDontSee('<span class="src manual">Berita Sekolah</span>', false);
     }
 }

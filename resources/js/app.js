@@ -126,12 +126,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('img[src]').forEach((img) => {
         if (img.complete && img.naturalWidth === 0) useFallbackImage(img);
     });
-    // Setelah island Vue terpasang, lompat ulang ke #jangkar yang baru ada di dalamnya (mis. /spmb#simulasi).
-    Promise.all(Object.entries(islands).map(([selector, loader]) => mountIsland(selector, loader))).then(() => {
-        const id = decodeURIComponent(window.location.hash.slice(1));
-        const target = id && document.getElementById(id);
-        if (target && target.closest('[id^="vue-"]')) target.scrollIntoView();
-    });
+    // Pastikan halaman selalu dimuat dari paling atas tanpa auto-scroll ke tengah halaman.
+    Promise.all(Object.entries(islands).map(([selector, loader]) => mountIsland(selector, loader)));
 
     initMotion();
     initThemeToggle();
@@ -186,8 +182,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 select((keys[e.key] + tabs.length) % tabs.length, true);
             });
         });
+        const fromQuery = () => {
+            const k = new URLSearchParams(window.location.search).get('kelompok');
+            return k ? panels.findIndex((p) => p && p.id === k) : -1;
+        };
         const fromHash = () => panels.findIndex((p) => p && `#${p.id}` === window.location.hash);
-        select(Math.max(0, fromHash()));
+        const initialTab = fromQuery();
+        select(initialTab >= 0 ? initialTab : Math.max(0, fromHash()));
         window.addEventListener('hashchange', () => {
             const i = fromHash();
             if (i >= 0) select(i);
@@ -271,13 +272,46 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Mobile drawer menu toggle
+    // Mobile drawer menu toggle + dropdown accordion
     const burgerBtn = document.getElementById('burgerBtn');
     const mobileNav = document.getElementById('mobileNav');
     if (burgerBtn && mobileNav) {
+        const mobileGroups = [...mobileNav.querySelectorAll('.mobile-group')];
+        const closeMobileGroups = (except = null) => {
+            mobileGroups.forEach((group) => {
+                if (group === except) return;
+                group.classList.remove('is-open');
+                group.querySelector('.mobile-drop-toggle')?.setAttribute('aria-expanded', 'false');
+                const sub = group.querySelector('.mobile-sub');
+                if (sub) sub.hidden = true;
+            });
+        };
+
         burgerBtn.addEventListener('click', () => {
             const isOpen = mobileNav.classList.toggle('open');
             burgerBtn.setAttribute('aria-expanded', String(isOpen));
+            if (!isOpen) closeMobileGroups();
+        });
+
+        mobileGroups.forEach((group) => {
+            const toggleBtn = group.querySelector('.mobile-drop-toggle');
+            const sub = group.querySelector('.mobile-sub');
+            if (!toggleBtn || !sub) return;
+            toggleBtn.addEventListener('click', () => {
+                const willOpen = sub.hidden;
+                closeMobileGroups(group);
+                group.classList.toggle('is-open', willOpen);
+                toggleBtn.setAttribute('aria-expanded', String(willOpen));
+                sub.hidden = !willOpen;
+            });
+        });
+
+        mobileNav.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('open');
+                burgerBtn.setAttribute('aria-expanded', 'false');
+                closeMobileGroups();
+            });
         });
     }
 });

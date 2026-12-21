@@ -68,7 +68,7 @@ class PageIndex
 
         return array_map(fn ($p) => [
             'route' => $p[0],
-            'url' => route($p[0], [], false).($p[1] ? '#'.$p[1] : ''),
+            'url' => route($p[0], [], false),
             'title' => $p[2],
             'group' => $p[3],
             'description' => $p[4],

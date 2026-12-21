@@ -32,7 +32,7 @@ class NewsController extends Controller
             ->when($request->query('status') === 'hidden', fn ($q) => $q->where('is_published', false))
             ->when($request->query('status') === 'imported', fn ($q) => $q->whereNotNull('source_url'))
             ->orderByDesc('published_at')
-            ->paginate(15)
+            ->paginate(20)
             ->withQueryString();
 
         return view('admin.news.index', compact('news'));

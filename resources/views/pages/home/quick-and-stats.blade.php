@@ -9,25 +9,25 @@
 <nav class="quick" aria-label="Akses cepat layanan digital">
     <div class="wrap" style="--quick-count: {{ $quickCount }}">
         @if($services['elearning'])
-        <a href="{{ route('akademik') }}#layanan">
+        <a href="{{ route('akademik') }}">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>
             <div><b>E-Learning</b><span>Materi dan tugas kelas</span></div>
         </a>
         @endif
         @if($services['cbt'])
-        <a href="{{ route('akademik') }}#cbt">
+        <a href="{{ route('akademik') }}">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 2.5 2.5L16 9"/></svg>
             <div><b>Ujian CBT</b><span>Masuk ke ruang ujian</span></div>
         </a>
         @endif
         @if($showKalender)
-        <a href="{{ route('pengumuman') }}#kalender">
+        <a href="{{ route('pengumuman') }}">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
             <div><b>Kalender akademik</b><span>Jadwal semester ini</span></div>
         </a>
         @endif
         @if($showUnduhan)
-        <a href="{{ route('akademik') }}#unduhan">
+        <a href="{{ route('akademik') }}">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg>
             <div><b>Unduhan</b><span>SK, jadwal, brosur</span></div>
         </a>
@@ -88,8 +88,8 @@
                 <h2>Dari 4 ruang kelas menjadi sekolah Adiwiyata Nasional</h2>
                 <p>Kenali sejarah Smansa, makna lambangnya, visi misi, dan enam alasan memilih belajar di sini.</p>
                 <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
-                    <a href="{{ route('profil') }}#kenapa" class="btn btn-sun">Kenapa memilih Smansa? &rarr;</a>
-                    <a href="{{ route('kontak') }}#denah" class="btn btn-ghost">Kontak &amp; Denah 2D &rarr;</a>
+                    <a href="{{ route('profil') }}" class="btn btn-sun">Kenapa memilih Smansa? &rarr;</a>
+                    <a href="{{ route('kontak') }}" class="btn btn-ghost">Kontak &amp; Denah 2D &rarr;</a>
                 </div>
             </div>
             <ul class="intro-points">

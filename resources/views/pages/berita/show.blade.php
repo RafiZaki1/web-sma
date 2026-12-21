@@ -20,7 +20,7 @@
     'inLanguage' => 'id-ID',
     'author' => ['@type' => 'Organization', 'name' => $news->sourceName()],
     'publisher' => ['@id' => \App\Support\Seo::url().'#sekolah', '@type' => 'EducationalOrganization', 'name' => 'SMAN 1 Kota Mojokerto', 'logo' => ['@type' => 'ImageObject', 'url' => \App\Support\Seo::url('/images/logo-smansa.png')]],
-    'isBasedOn' => $news->source_url,
+    'isBasedOn' => $news->isLegacySiteSource() ? null : $news->source_url,
 ])) !!}</script>
 @endpush
 
@@ -34,18 +34,22 @@
         </div>
         <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px">
             <span class="badge">{{ $news->category }}</span>
-            <span class="badge">{{ match($news->source) { 'instagram' => 'Dari Instagram', 'media' => 'Liputan Media', default => 'Redaksi Humas' } }}</span>
+            @unless($news->isLegacySiteSource())
+                <span class="badge">{{ match($news->source) { 'instagram' => 'Dari Instagram', 'media' => 'Liputan Media', default => 'Redaksi Humas' } }}</span>
+            @endunless
         </div>
         <h1 style="max-width:24ch;font-size:clamp(28px,3.8vw,46px)">{{ $news->title }}</h1>
         <p style="font-size:14px;margin-top:14px;color:rgba(255,255,255,.78)">
             <time datetime="{{ $news->published_at->toDateString() }}">{{ $news->published_at->translatedFormat('l, d F Y') }}</time> &bull; {{ $news->category }} &bull; Dibaca {{ $news->views }} kali
         </p>
+        @unless($news->isLegacySiteSource())
         <p class="news-source">
             Sumber: <b>{{ $news->sourceName() }}</b>
             @if($news->source_url)
                 &middot; <a href="{{ $news->source_url }}" target="_blank" rel="noopener">Baca artikel asli<span class="sr-only"> (membuka tab baru)</span> &nearr;</a>
             @endif
         </p>
+        @endunless
     </div>
 </div>
 
@@ -60,45 +64,57 @@
                     <figcaption style="padding:10px 32px 0;font-size:13px;color:var(--muted)">{{ $news->image_credit }}</figcaption>
                 @endif
             </figure>
-            {{-- Berita impor hanya tampil ringkasan + link ke media asli; berita lokal tampil cuplikan + tombol Baca selengkapnya. --}}
+            {{-- Tampilkan berita lengkap langsung saat berita dibuka (tanpa layar ringkasan terpisah). --}}
             @php
-                $plainBody = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags((string) $news->content), ENT_QUOTES | ENT_HTML5, 'UTF-8')) ?? '');
-                $isLocalArticle = blank($news->source_url) && $plainBody !== '';
-                $bodyPreview = $isLocalArticle ? \Illuminate\Support\Str::limit($plainBody, 260) : '';
-                $bodyIsLong = $isLocalArticle && mb_strlen($plainBody) > 260;
+                $bodyHtml = $news->renderedContent();
+                $plainBody = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($bodyHtml), ENT_QUOTES | ENT_HTML5, 'UTF-8')) ?? '');
+                $plainExcerpt = trim((string) $news->excerpt);
+                $showBody = $plainBody !== '' && mb_strtolower($plainBody) !== mb_strtolower($plainExcerpt);
             @endphp
             <div class="news-summary">
-                <h2 class="news-summary-title">Ringkasan</h2>
-                <p class="news-summary-lead">{{ $news->excerpt }}</p>
-
-                @if($isLocalArticle && mb_strtolower($plainBody) !== mb_strtolower(trim((string) $news->excerpt)))
-                    <p style="margin-top:14px;color:var(--text);font-size:15.5px;line-height:1.75">{{ $bodyPreview }}</p>
+                @if($plainExcerpt !== '')
+                    <p class="news-summary-lead" @if($showBody) style="padding-bottom:16px;border-bottom:1px solid var(--line)" @endif>{{ $news->excerpt }}</p>
                 @endif
 
-                @if($news->source_url)
-                <div class="news-source-cta">
+                @if($showBody)
+                    <div class="news-full-body" style="margin-top:18px;font-size:16px;line-height:1.82;color:var(--text);display:grid;gap:14px">
+                        {!! $bodyHtml !!}
+                    </div>
+                @endif
+
+                @if($news->source_url && ! $news->isLegacySiteSource())
+                <div class="news-source-cta" style="margin-top:24px">
                     <div>
-                        <small>Artikel lengkap</small>
+                        <small>Sumber asli</small>
                         <b>{{ $news->sourceName() }}</b>
                     </div>
                     <a href="{{ $news->source_url }}" target="_blank" rel="noopener" class="btn btn-ink">Baca di sumber<span class="sr-only">: {{ $news->sourceName() }} (membuka tab baru)</span> <span aria-hidden="true">&nearr;</span></a>
                 </div>
-                @elseif($isLocalArticle)
-                <div class="news-source-cta">
-                    <div>
-                        <small>{{ $bodyIsLong ? 'Artikel lengkap' : 'Baca berita' }}</small>
-                        <b>{{ $news->sourceName() }}</b>
-                    </div>
-                    <a href="{{ route('berita.full', $news->slug) }}" class="btn btn-ink">Baca selengkapnya &rarr;</a>
-                </div>
                 @endif
 
                 <div class="news-actions">
-                    <a href="{{ route('berita.index') }}" class="btn btn-outline">&larr; Kembali ke semua berita</a>
+                    <a href="{{ route('berita.index') }}" class="btn btn-outline" data-news-back>&larr; Kembali ke semua berita</a>
                     <a href="https://wa.me/?text={{ rawurlencode($news->title.' - '.\App\Support\Seo::canonical()) }}" target="_blank" rel="noopener" class="btn btn-sun">Bagikan via WhatsApp<span class="sr-only"> (membuka WhatsApp)</span></a>
                 </div>
             </div>
         </article>
+        <script>
+        (() => {
+            const backBtn = document.querySelector('[data-news-back]');
+            if (!backBtn) return;
+            backBtn.addEventListener('click', (e) => {
+                try {
+                    if (history.length > 1 && document.referrer) {
+                        const ref = new URL(document.referrer);
+                        if (ref.origin === window.location.origin && ref.pathname === '{{ route('berita.index', [], false) }}') {
+                            e.preventDefault();
+                            history.back();
+                        }
+                    }
+                } catch {}
+            });
+        })();
+        </script>
 
         <aside style="display:grid;gap:24px">
             <div class="surface-card">

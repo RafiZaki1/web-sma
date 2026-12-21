@@ -76,7 +76,6 @@ html[data-mode="dark"] {
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 84px;
 }
 

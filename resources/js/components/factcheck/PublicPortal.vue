@@ -155,8 +155,6 @@ onMounted(async () => {
         await listed;
         linked.value = data;
         openId.value = data.id;
-        await nextTick();
-        document.getElementById(`klarifikasi-${data.id}`)?.scrollIntoView();
     } catch (e) {
         error.value = errorMessage(e);
     }

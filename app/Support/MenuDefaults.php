@@ -8,9 +8,9 @@ class MenuDefaults
     public const ITEMS = [
         ['Beranda', 'home'],
         ['Profil', 'profil', [
-            ['Sejarah', 'profil#sejarah'],
-            ['Visi & Misi', 'profil#visi-misi'],
-            ['Struktur Organisasi', 'profil#struktur'],
+            ['Sejarah', 'profil'],
+            ['Visi & Misi', 'profil'],
+            ['Struktur Organisasi', 'profil'],
             ['Sarana Prasarana', 'sarpras'],
             ['Data Pendidik', 'guru'],
             ['Data Kependidikan', 'guru#tendik'],

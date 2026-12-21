@@ -90,12 +90,7 @@ const pausedMessage = ref('');
 let timer = null;
 let controller = null;
 
-// The card shrinks after sending; on phones that would leave the result scrolled out of view.
 const panel = ref(null);
-watch(view, async () => {
-    await nextTick();
-    if (panel.value.getBoundingClientRect().top < 80) panel.value.scrollIntoView();
-});
 
 const messages = (field) => [...new Set([
     ...issues.value.filter((issue) => issue.field === field).map((issue) => issue.message),

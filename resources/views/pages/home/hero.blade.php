@@ -107,7 +107,11 @@
             dot.classList.toggle('is-active', i === current);
             dot.setAttribute('aria-selected', String(i === current));
         });
-        dots[current]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        const dotsWrap = hero.querySelector('.hero-dots');
+        const activeDot = dots[current];
+        if (dotsWrap && activeDot) {
+            dotsWrap.scrollLeft = Math.max(0, activeDot.offsetLeft - (dotsWrap.clientWidth - activeDot.offsetWidth) / 2);
+        }
     };
 
     const stopAuto = () => { if (timer) { clearInterval(timer); timer = null; } };

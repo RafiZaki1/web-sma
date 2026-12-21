@@ -18,7 +18,7 @@
                 <span class="type-text">“{{ $principalQuote }}”</span><span class="type-cursor" aria-hidden="true"></span>
             </blockquote>
             <cite>{{ $principalName }}<span>{{ $principalRole }}</span></cite>
-            <a href="{{ route('profil') }}#pimpinan" class="btn btn-ink" style="margin-top:24px">Baca profil &amp; sambutan lengkap</a>
+            <a href="{{ route('profil') }}" class="btn btn-ink" style="margin-top:24px">Baca profil &amp; sambutan lengkap</a>
         </div>
     </div>
 </section>
@@ -41,7 +41,7 @@
         <div id="agenda">
             <div class="head" data-reveal>
                 <h2>Agenda</h2>
-                <a href="{{ route('pengumuman') }}#kalender" class="more-link">Kalender &rarr;</a>
+                <a href="{{ route('pengumuman') }}" class="more-link">Kalender &rarr;</a>
             </div>
             <div data-reveal style="--d: 120ms">
                 @include('partials.agenda-list', ['agendas' => $agendas, 'compact' => true])

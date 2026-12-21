@@ -365,8 +365,7 @@ const runSimulation = async () => {
   Object.keys(docChecked).forEach((k) => delete docChecked[k]);
   result.value = { ranking, documents, docTracks: docTracks.map((t) => shortName(t.name)) };
   await nextTick();
-  resultBox.value?.focus();
-  resultBox.value?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  resultBox.value?.focus({ preventScroll: true });
 };
 
 const resetSimulation = () => {

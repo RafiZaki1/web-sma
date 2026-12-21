@@ -335,13 +335,10 @@ class SchoolPortalController extends Controller
     public function beritaIndex(Request $request): View
     {
         $category = is_string($request->query('kategori')) ? mb_substr(trim($request->query('kategori')), 0, 40) : '';
-        $latest = fn () => News::published()->orderByDesc('published_at')->orderByDesc('id')->take(60);
-        $news = $latest()->get(News::LIST_COLUMNS);
-        if ($category !== '') {
-            // Berita kategori ini tetap muncul walau sudah di luar 60 terbaru.
-            $news = $news->concat($latest()->where('category', $category)->get(News::LIST_COLUMNS))
-                ->unique('id')->sortByDesc(fn ($n) => [$n->published_at, $n->id])->values();
-        }
+        $news = News::published()
+            ->orderByDesc('published_at')
+            ->orderByDesc('id')
+            ->get(News::LIST_COLUMNS);
 
         return view('pages.berita.index', [
             'stats' => $this->schoolStats(),
@@ -373,20 +370,9 @@ class SchoolPortalController extends Controller
         ]);
     }
 
-    public function beritaFull(string $slug): View
+    public function beritaFull(string $slug): \Illuminate\Http\RedirectResponse
     {
-        $news = News::published()->where('slug', $slug)->firstOrFail();
-
-        $relatedNews = News::published()->where('id', '!=', $news->id)
-            ->orderByDesc('published_at')
-            ->take(3)
-            ->get(News::LIST_COLUMNS);
-
-        return view('pages.berita.full', [
-            'stats' => $this->schoolStats(),
-            'news' => $news,
-            'relatedNews' => $relatedNews,
-        ]);
+        return redirect()->route('berita.show', $slug, 301);
     }
 
     public function spmb(): View
@@ -450,7 +436,7 @@ class SchoolPortalController extends Controller
             ['key' => 'teachers', 'label' => 'Guru & staf', 'items' => Teacher::where('is_active', true)
                 ->where(fn ($w) => Search::any($w, ['name', 'role'], $q))
                 ->orderBy('sort_order')->take(5)->get(['name', 'role', 'staff_type'])
-                ->map(fn ($t) => ['title' => $t->name, 'meta' => $t->role, 'url' => route('guru', ['q' => $t->plain_name], false).($t->staff_type === 'tendik' ? '#tendik' : '')])->all()],
+                ->map(fn ($t) => ['title' => $t->name, 'meta' => $t->role, 'url' => route('guru', array_filter(['q' => $t->plain_name, 'kelompok' => $t->staff_type === 'tendik' ? 'tendik' : null]), false)])->all()],
             ['key' => 'documents', 'label' => 'Unduhan', 'items' => Document::active()->where(fn ($w) => Search::any($w, ['title', 'category'], $q))
                 ->orderBy('section')->orderBy('sort_order')->get()
                 ->filter->isAvailable()->unique('title')->take(5)

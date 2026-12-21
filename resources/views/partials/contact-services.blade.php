@@ -7,6 +7,6 @@
         @endif
         <li><a href="{{ route('pengaduan') }}"><b>Pengaduan &amp; aspirasi</b><span>Keluhan, laporan perundungan, atau saran; boleh anonim</span></a></li>
         <li><a href="{{ route('alumni') }}"><b>Layanan alumni</b><span>Legalisir ijazah, surat keterangan, dan tracer study</span></a></li>
-        <li><a href="{{ route('spmb') }}#helpdesk"><b>Helpdesk SPMB</b><span>Pertanyaan pendaftaran siswa baru</span></a></li>
+        <li><a href="{{ route('spmb') }}"><b>Helpdesk SPMB</b><span>Pertanyaan pendaftaran siswa baru</span></a></li>
     </ul>
 </div>

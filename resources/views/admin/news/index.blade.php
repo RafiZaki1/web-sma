@@ -46,11 +46,11 @@
                         <td><img class="thumb" src="{{ $item->image_url }}" alt="" loading="lazy"></td>
                         <td>
                             <a class="tablelist__title" href="{{ route('berita.show', $item->slug) }}" target="_blank" rel="noopener">{{ $item->title }}</a>
-                            @if($item->is_featured || !$item->is_published || $item->source_url)
+                            @if($item->is_featured || !$item->is_published || ($item->source_url && !$item->isLegacySiteSource()))
                                 <div class="tablelist__tags">
                                     @if($item->is_featured)<span class="badge badge--amber">Berita utama</span>@endif
                                     @if(!$item->is_published)<span class="badge badge--red">Disembunyikan</span>@endif
-                                    @if($item->source_url)<span class="badge badge--gray">Impor: {{ $item->author }}</span>@endif
+                                    @if($item->source_url && !$item->isLegacySiteSource())<span class="badge badge--gray">Impor: {{ $item->author }}</span>@endif
                                 </div>
                             @endif
                         </td>

@@ -24,7 +24,7 @@
     <div class="wrap">
         <div class="head">
             <div><h2>Agenda {{ $unitName }}</h2></div>
-            <a href="{{ route('pengumuman') }}#kalender" class="more-link">Kalender lengkap &rarr;</a>
+            <a href="{{ route('pengumuman') }}" class="more-link">Kalender lengkap &rarr;</a>
         </div>
         @include('partials.agenda-list', ['agendas' => $agendas, 'withDescription' => true])
     </div>

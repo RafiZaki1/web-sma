@@ -53,7 +53,8 @@ class ServiceToggleTest extends TestCase
     public function test_all_services_are_shown_by_default(): void
     {
         $this->get('/')->assertSee('--quick-count: 4', false)->assertSee('<b>E-Learning</b>', false)->assertSee('<b>Ujian CBT</b>', false);
-        $this->get('/akademik')->assertSee('Ruang Ujian CBT')->assertSee('Konseling Studi');
+        $this->get('/akademik')->assertSee('Ruang Ujian CBT');
+        $this->get('/kesiswaan')->assertSee('Konseling Studi');
     }
 
     public function test_turning_off_one_service_removes_only_that_service(): void
@@ -61,7 +62,8 @@ class ServiceToggleTest extends TestCase
         $this->switchServices('0', '1', '1');
 
         $this->get('/')->assertSee('--quick-count: 3', false)->assertDontSee('<b>E-Learning</b>', false)->assertSee('<b>Ujian CBT</b>', false);
-        $this->get('/akademik')->assertDontSee('E-Learning &amp; Modul Digital', false)->assertSee('Ruang Ujian CBT')->assertSee('Konseling Studi');
+        $this->get('/akademik')->assertDontSee('E-Learning &amp; Modul Digital', false)->assertSee('Ruang Ujian CBT');
+        $this->get('/kesiswaan')->assertSee('Konseling Studi');
         $this->get('/peta-situs')->assertSee('Ujian CBT')->assertDontSee('Materi, tugas, dan kelas daring siswa.');
         $this->assertSame('0', Setting::values()['service_elearning']);
     }

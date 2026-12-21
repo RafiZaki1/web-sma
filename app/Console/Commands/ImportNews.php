@@ -83,14 +83,19 @@ class ImportNews extends Command
         preg_match('/<img[^>]+src=["\']([^"\']+)["\']/i', $html, $img);
         $title = html_entity_decode(trim((string) $item->title), ENT_QUOTES | ENT_HTML5);
 
+        $link = (string) $item->link;
+        $body = HtmlSanitizer::clean($html ?: '<p>'.e($title).'</p>');
+        if (! str_contains($link, 'sman1mojokerto.sch.id')) {
+            $body .= '<p><em>Sumber: <a href="'.e($link).'" target="_blank" rel="noopener">'.e($feed['name']).'</a></em></p>';
+        }
+
         return [
             'title' => $title,
             'category' => $this->guessCategory($title.' '.strip_tags($html)),
             'source' => 'manual',
-            'source_url' => (string) $item->link,
+            'source_url' => $link,
             'excerpt' => Str::limit(trim(html_entity_decode(strip_tags((string) $item->description ?: $html), ENT_QUOTES | ENT_HTML5)), 280),
-            'content' => HtmlSanitizer::clean($html ?: '<p>'.e($title).'</p>')
-                .'<p><em>Sumber: <a href="'.e((string) $item->link).'" target="_blank" rel="noopener">'.e($feed['name']).'</a></em></p>',
+            'content' => $body,
             'image_url' => $img[1] ?? Setting::get('news_default_image'),
             'author' => 'Tim Humas Smansa',
             'is_featured' => false,
