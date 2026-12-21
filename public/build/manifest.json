@@ -33,7 +33,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-CXcKfOz4.js",
+    "file": "assets/app-CrUmpg7y.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -63,7 +63,7 @@
     ]
   },
   "resources/js/components/AchievementBoard.vue": {
-    "file": "assets/AchievementBoard-B2iW_nFs.js",
+    "file": "assets/AchievementBoard-9bKs6jsL.js",
     "name": "AchievementBoard",
     "src": "resources/js/components/AchievementBoard.vue",
     "isDynamicEntry": true,

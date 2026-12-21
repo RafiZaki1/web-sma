@@ -53,12 +53,11 @@
             </div>
         </div>
 
+        @if($sampleCount)
         <p class="guru-source">
-            Sumber: <a href="https://sman1mojokerto.sch.id/data-pendidik/" target="_blank" rel="noopener">Data Pendidik situs sekolah<span class="sr-only"> (membuka tab baru)</span></a>.
-            @if($sampleCount)
             Kartu berlabel @include('partials.sample-tag') adalah contoh untuk presentasi dan akan diganti data Dapodik.
-            @endif
         </p>
+        @endif
     </div>
 </section>
 

@@ -229,5 +229,16 @@ class PortalUpdatesTest extends TestCase
             ->assertOk()
             ->assertSee('Berita Dari Situs Lama')
             ->assertDontSee('<span class="src manual">Berita Sekolah</span>', false);
+
+        $this->get('/profil')
+            ->assertOk()
+            ->assertDontSee('dokumen profil SMAN 1 Kota Mojokerto')
+            ->assertDontSee('sman1mojokerto.sch.id/visi-misi')
+            ->assertSee('Wikipedia: SMA Negeri 1 Mojokerto')
+            ->assertSee('Radar Mojokerto');
+
+        $this->get('/guru')
+            ->assertOk()
+            ->assertDontSee('Data Pendidik situs sekolah');
     }
 }

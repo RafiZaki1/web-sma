@@ -34,7 +34,7 @@
                 <li class="{{ $loop->last ? 'is-current' : '' }}"><b>{{ $name }}</b><span>{{ $period }}</span></li>
                 @endforeach
             </ol>
-            <p class="source-note">Sumber: <a href="{{ $bab2 }}" target="_blank" rel="noopener">dokumen profil sekolah</a> (hingga 2011), <a href="{{ $radarSnbp }}" target="_blank" rel="noopener">Radar Mojokerto</a> (2023–2025), dan situs resmi sekolah (2025–kini). Rentang jabatan 2011–2023 dilengkapi dari arsip sekolah.</p>
+            <p class="source-note">Sumber: <a href="{{ $radarSnbp }}" target="_blank" rel="noopener">Radar Mojokerto</a> (2023–2025).</p>
         </div>
     </div>
 </section>
@@ -66,7 +66,6 @@
             <li data-reveal style="--d: {{ ($loop->index % 2) * 80 }}ms">{{ $m }}</li>
             @endforeach
         </ol>
-        <p class="source-note">Sumber: <a href="https://sman1mojokerto.sch.id/visi-misi/" target="_blank" rel="noopener">sman1mojokerto.sch.id/visi-misi</a></p>
     </div>
 </section>
 
@@ -123,11 +122,8 @@
         <div class="sources" data-reveal style="--d: 150ms">
             <h3>Sumber halaman ini</h3>
             <ul>
-                <li><a href="{{ $bab2 }}" target="_blank" rel="noopener">Dokumen profil SMAN 1 Kota Mojokerto (BAB II)</a></li>
-                <li><a href="https://sman1mojokerto.sch.id/visi-misi/" target="_blank" rel="noopener">Visi &amp; misi, situs resmi sekolah</a></li>
                 <li><a href="{{ $wiki }}" target="_blank" rel="noopener">Wikipedia: SMA Negeri 1 Mojokerto</a></li>
                 <li><a href="{{ $radarSnbp }}" target="_blank" rel="noopener">Radar Mojokerto, 27 April 2023</a></li>
-                <li><a href="{{ $home }}" target="_blank" rel="noopener">Beranda situs resmi sekolah</a></li>
             </ul>
         </div>
     </div>

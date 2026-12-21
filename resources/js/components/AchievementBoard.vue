@@ -27,7 +27,7 @@
           <span class="ach-when">
             <time>{{ item.when }}</time>
             · <button type="button" class="ach-detail-btn" @click.stop="selected = item">Lihat detail</button>
-            <template v-if="item.source_url"> · <a :href="item.source_url" target="_blank" rel="noopener" @click.stop>sumber ↗</a></template>
+            <template v-if="hasExternalSource(item)"> · <a :href="item.source_url" target="_blank" rel="noopener" @click.stop>sumber ↗</a></template>
           </span>
         </div>
         <span v-if="item.level" class="level" :class="item.level">{{ item.level }}</span>
@@ -77,7 +77,7 @@
         </div>
 
         <div class="ach-dialog-foot">
-          <a v-if="selected.source_url" :href="selected.source_url" target="_blank" rel="noopener" class="btn btn-ink">Baca selengkapnya di sumber ↗</a>
+          <a v-if="hasExternalSource(selected)" :href="selected.source_url" target="_blank" rel="noopener" class="btn btn-ink">Baca selengkapnya di sumber ↗</a>
           <button type="button" class="btn btn-line" @click="selected = null">Tutup</button>
         </div>
       </div>
@@ -101,6 +101,7 @@ const props = defineProps({
 
 const activeLevel = ref('Semua');
 const selected = ref(null);
+const hasExternalSource = (item) => Boolean(item?.source_url && !String(item.source_url).includes('sman1mojokerto.sch.id'));
 const order = ['Internasional', 'Nasional', 'Provinsi', 'Kota/Kab', 'Kota', 'Kabupaten', 'Terbuka'];
 const levels = computed(() => {
   const present = new Set(props.initialAchievements.map((a) => a.level).filter(Boolean));

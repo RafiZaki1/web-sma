@@ -2,6 +2,9 @@
 <ul class="list achievement-list">
     @foreach($achievements as $item)
     @php
+        $publicSourceUrl = ($item->source_url && ! str_contains((string) $item->source_url, 'sman1mojokerto.sch.id'))
+            ? $item->source_url
+            : null;
         $detailPayload = [
             'title' => $item->title,
             'medal_label' => $item->medal_label,
@@ -16,7 +19,7 @@
             'has_photo' => (bool) $item->image_url,
             'summary' => $item->summary,
             'details' => $item->details,
-            'source_url' => $item->source_url,
+            'source_url' => $publicSourceUrl,
         ];
     @endphp
     <li data-category="{{ $item->level }}" class="is-clickable" data-ach-detail='@json($detailPayload)'>
@@ -34,8 +37,8 @@
             <span class="ach-when">
                 <time>{{ $item->when }}</time>
                 · <button type="button" class="ach-detail-btn" data-ach-detail='@json($detailPayload)'>Lihat detail</button>
-                @if($item->source_url)
-                    · <a href="{{ $item->source_url }}" target="_blank" rel="noopener">sumber &nearr;</a>
+                @if($publicSourceUrl)
+                    · <a href="{{ $publicSourceUrl }}" target="_blank" rel="noopener">sumber &nearr;</a>
                 @endif
             </span>
         </div>

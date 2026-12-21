@@ -47,7 +47,9 @@
                 </div>
                 <h3>{{ $r['title'] }}</h3>
                 <p>{{ $r['text'] }}</p>
-                <a href="{{ $r['src'] }}" class="why-src" @if(str_starts_with($r['src'], 'http')) target="_blank" rel="noopener" @endif>Lihat buktinya &rarr;</a>
+                @if(!empty($r['src']) && ! str_contains((string) $r['src'], 'sman1mojokerto.sch.id'))
+                    <a href="{{ $r['src'] }}" class="why-src" @if(str_starts_with($r['src'], 'http')) target="_blank" rel="noopener" @endif>Lihat buktinya &rarr;</a>
+                @endif
             </article>
             @endforeach
         </div>
@@ -69,7 +71,7 @@
                 <span class="timeline-year">{{ $t['year'] }}</span>
                 <div class="timeline-body">
                     <h3>{{ $t['title'] }}</h3>
-                    <p>{{ $t['text'] }} <a href="{{ $t['src'] }}" target="_blank" rel="noopener" class="cite">sumber</a></p>
+                    <p>{{ $t['text'] }}@if(!empty($t['src']) && ! str_contains((string) $t['src'], 'sman1mojokerto.sch.id')) <a href="{{ $t['src'] }}" target="_blank" rel="noopener" class="cite">sumber</a>@endif</p>
                 </div>
             </li>
             @endforeach
@@ -96,7 +98,6 @@
                 </li>
                 @endforeach
             </ol>
-            <p class="source-note">Sumber: <a href="{{ $bab2 }}" target="_blank" rel="noopener">dokumen profil SMAN 1 Kota Mojokerto</a></p>
         </div>
     </div>
 </section>
