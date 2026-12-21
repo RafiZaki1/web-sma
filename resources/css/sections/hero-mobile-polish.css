@@ -1,11 +1,26 @@
-/* Perapian Hero & kontrol carousel pada layar tablet/mobile */
+/* Perapian Hero & kontrol carousel agar tidak pernah menumpuk di desktop maupun mobile */
+.hero-carousel-row {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 28px;
+}
+
+.hero-carousel-controls {
+  position: static !important;
+  left: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  max-width: 100%;
+}
+
 .hero.hero--carousel .wrap {
-  padding-bottom: 92px;
+  padding-bottom: 24px;
 }
 
 @media (max-width: 760px) {
   .hero.hero--carousel .wrap {
-    padding-bottom: 88px;
+    padding-bottom: 22px;
   }
 }
 
@@ -16,11 +31,15 @@
 
   .hero .wrap {
     padding-top: 132px;
-    padding-bottom: 40px;
+    padding-bottom: 36px;
   }
 
   .hero.hero--carousel .wrap {
-    padding-bottom: 90px;
+    padding-bottom: 22px;
+  }
+
+  .hero-carousel-row {
+    margin-top: 20px;
   }
 
   .hero .hero-badges {
