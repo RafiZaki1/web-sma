@@ -4,7 +4,8 @@
 
 @php
     $fmt = fn ($n) => number_format((int) $n, 0, ',', '.');
-    $hour = (int) now()->format('G');
+    $jakartaNow = now('Asia/Jakarta')->locale('id');
+    $hour = (int) $jakartaNow->format('G');
     $greet = $hour < 11 ? 'Selamat pagi' : ($hour < 15 ? 'Selamat siang' : ($hour < 18 ? 'Selamat sore' : 'Selamat malam'));
 
     // Geometri grafik kombinasi: batang = berita terbit, garis = pembaca
@@ -40,8 +41,8 @@
 <div class="stack">
     <section class="hero">
         <div style="position:relative;z-index:1;min-width:0">
-            <p class="hero__eyebrow">Dashboard Pengelola · {{ now()->translatedFormat('l, d F Y') }}</p>
-            <h1 class="hero__title">{{ $greet }}, {{ \Illuminate\Support\Str::of(auth()->user()->name)->before(' ') }} <span aria-hidden="true">👋</span></h1>
+            <p class="hero__eyebrow" data-wib-date>Dashboard Pengelola · {{ $jakartaNow->translatedFormat('l, d F Y · H:i') }} WIB</p>
+            <h1 class="hero__title"><span data-wib-greet>{{ $greet }}</span>, {{ \Illuminate\Support\Str::of(auth()->user()->name)->before(' ') }} <span aria-hidden="true">👋</span></h1>
             <p class="hero__sub">Ringkasan konten website SMAN 1 Kota Mojokerto: berita, prestasi, agenda, dan pertanyaan calon siswa.</p>
         </div>
         <div class="hero__actions">

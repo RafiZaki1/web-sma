@@ -241,4 +241,20 @@ class PortalUpdatesTest extends TestCase
             ->assertOk()
             ->assertDontSee('Data Pendidik situs sekolah');
     }
+
+    public function test_admin_dashboard_uses_jakarta_wib_timezone(): void
+    {
+        $this->assertSame('Asia/Jakarta', config('app.timezone'));
+
+        $admin = User::factory()->create();
+        $nowWib = now('Asia/Jakarta')->locale('id');
+        $hour = (int) $nowWib->format('G');
+        $expectedGreet = $hour < 11 ? 'Selamat pagi' : ($hour < 15 ? 'Selamat siang' : ($hour < 18 ? 'Selamat sore' : 'Selamat malam'));
+
+        $this->actingAs($admin)->get('/admin')
+            ->assertOk()
+            ->assertSee($nowWib->translatedFormat('l, d F Y'))
+            ->assertSee($expectedGreet)
+            ->assertSee('WIB');
+    }
 }

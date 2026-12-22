@@ -128,6 +128,28 @@
 @push('scripts')
 <script>
 (() => {
+    const dateEl = document.querySelector('[data-wib-date]');
+    const greetEl = document.querySelector('[data-wib-greet]');
+    const syncWibClock = () => {
+        try {
+            const now = new Date();
+            const dStr = new Intl.DateTimeFormat('id-ID', {
+                timeZone: 'Asia/Jakarta', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+            }).format(now);
+            const tStr = new Intl.DateTimeFormat('id-ID', {
+                timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hour12: false,
+            }).format(now).replace('.', ':');
+            const hour = parseInt(new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Asia/Jakarta', hour: '2-digit', hour12: false,
+            }).format(now), 10);
+            const greet = hour < 11 ? 'Selamat pagi' : (hour < 15 ? 'Selamat siang' : (hour < 18 ? 'Selamat sore' : 'Selamat malam'));
+            if (dateEl) dateEl.textContent = `Dashboard Pengelola · ${dStr} · ${tStr} WIB`;
+            if (greetEl) greetEl.textContent = greet;
+        } catch {}
+    };
+    syncWibClock();
+    setInterval(syncWibClock, 30000);
+
     const chart = document.querySelector('[data-chart]');
     if (!chart) return;
     const svg = chart.querySelector('svg');

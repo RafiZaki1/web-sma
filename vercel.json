@@ -44,7 +44,8 @@
     "CACHE_STORE": "database",
     "QUEUE_CONNECTION": "sync",
     "APP_LOCALE": "id",
-    "APP_FALLBACK_LOCALE": "id"
+    "APP_FALLBACK_LOCALE": "id",
+    "APP_TIMEZONE": "Asia/Jakarta"
   },
   "headers": [
     {
