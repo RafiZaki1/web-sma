@@ -82,8 +82,8 @@ class AdminResources
                 'label' => 'Pendidik',
                 'singular' => 'pendidik',
                 'order' => [['sort_order', 'asc'], ['name', 'asc']],
-                'search' => ['name', 'role'],
-                'columns' => ['photo_url' => 'Foto', 'name' => 'Nama', 'role' => 'Jabatan / mapel', 'motto' => 'Kata motivasi'],
+                'search' => ['name', 'role', 'nip'],
+                'columns' => ['photo_url' => 'Foto', 'name' => 'Nama', 'role' => 'Jabatan / mapel', 'nip' => 'NIP', 'is_active' => 'Status'],
                 'fields' => [
                     'name' => ['type' => 'text', 'label' => 'Nama lengkap & gelar', 'rules' => 'required|string|max:255'],
                     'role' => ['type' => 'text', 'label' => 'Jabatan / mata pelajaran', 'rules' => 'required|string|max:120', 'hint' => 'Contoh: Guru Bahasa Inggris, Kepala Sekolah'],
