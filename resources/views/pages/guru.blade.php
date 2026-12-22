@@ -67,25 +67,95 @@
 
 <script>
 (() => {
+    const PER_PAGE = 20;
+
+    const buildPages = (total, cur) => {
+        if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+        const pages = [1];
+        if (cur > 3) pages.push('...');
+        for (let p = Math.max(2, cur - 1); p <= Math.min(total - 1, cur + 1); p++) pages.push(p);
+        if (cur < total - 2) pages.push('...');
+        pages.push(total);
+        return pages;
+    };
+
     document.querySelectorAll('[data-staff-panel]').forEach((panel) => {
         const items = [...panel.querySelectorAll('.guru-item')];
         const chips = [...panel.querySelectorAll('.guru-chips .chip')];
         const search = panel.querySelector('.guru-search');
         const empty = panel.querySelector('.guru-empty');
         const count = panel.querySelector('[data-count-shown]');
+        const pagNav = panel.querySelector('[data-staff-pagination]');
+        const pagBtns = panel.querySelector('[data-staff-pagination-btns]');
         let filter = '';
+        let currentPage = 1;
 
-        const apply = () => {
-            const q = search.value.trim().toLowerCase();
-            let shown = 0;
-            items.forEach((li) => {
-                const text = li.dataset.search;
-                const ok = (!filter || li.dataset.subject === filter) && (!q || text.includes(q));
-                li.hidden = !ok;
-                if (ok) shown++;
+        const renderPagination = (totalPages) => {
+            if (!pagNav || !pagBtns) return;
+            pagBtns.innerHTML = '';
+            if (totalPages <= 1) {
+                pagNav.hidden = true;
+                return;
+            }
+            pagNav.hidden = false;
+
+            const makeBtn = (label, targetPage, { disabled = false, active = false } = {}) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'news-page-btn' + (active ? ' is-active' : '');
+                btn.textContent = label;
+                btn.disabled = disabled;
+                if (active) btn.setAttribute('aria-current', 'page');
+                btn.addEventListener('click', () => {
+                    if (disabled || targetPage === currentPage) return;
+                    currentPage = targetPage;
+                    apply(false, true);
+                });
+                return btn;
+            };
+
+            pagBtns.appendChild(makeBtn('← Sebelumnya', currentPage - 1, { disabled: currentPage <= 1 }));
+            buildPages(totalPages, currentPage).forEach((p) => {
+                if (p === '...') {
+                    const dots = document.createElement('span');
+                    dots.className = 'news-page-dots';
+                    dots.setAttribute('aria-hidden', 'true');
+                    dots.textContent = '…';
+                    pagBtns.appendChild(dots);
+                } else {
+                    pagBtns.appendChild(makeBtn(String(p), p, { active: p === currentPage }));
+                }
             });
-            empty.hidden = shown > 0;
-            if (count) count.textContent = shown;
+            pagBtns.appendChild(makeBtn('Berikutnya →', currentPage + 1, { disabled: currentPage >= totalPages }));
+        };
+
+        const apply = (resetPage = true, preserveAnchor = false) => {
+            const beforeTop = preserveAnchor && pagNav && !pagNav.hidden ? pagNav.getBoundingClientRect().top : null;
+            if (resetPage) currentPage = 1;
+
+            const q = search.value.trim().toLowerCase();
+            const matched = items.filter((li) => (!filter || li.dataset.subject === filter) && (!q || li.dataset.search.includes(q)));
+            const paginated = matched.length > PER_PAGE;
+            const totalPages = paginated ? Math.ceil(matched.length / PER_PAGE) : 1;
+            currentPage = Math.min(Math.max(1, currentPage), totalPages);
+
+            const start = (currentPage - 1) * PER_PAGE;
+            const end = start + PER_PAGE;
+            const visibleSet = new Set(paginated ? matched.slice(start, end) : matched);
+
+            items.forEach((li) => {
+                li.hidden = !visibleSet.has(li);
+            });
+            empty.hidden = matched.length > 0;
+            if (count) count.textContent = matched.length;
+            renderPagination(totalPages);
+
+            if (beforeTop !== null && pagNav && !pagNav.hidden) {
+                const diff = pagNav.getBoundingClientRect().top - beforeTop;
+                if (Math.abs(diff) > 1) {
+                    window.scrollTo({ top: Math.max(0, window.scrollY + diff), left: window.scrollX, behavior: 'auto' });
+                }
+            }
         };
 
         chips.forEach((chip) => chip.addEventListener('click', () => {
@@ -94,15 +164,15 @@
                 c.setAttribute('aria-pressed', String(c === chip));
             });
             filter = chip.dataset.filter;
-            apply();
+            apply(true, false);
         }));
-        search.addEventListener('input', apply);
+        search.addEventListener('input', () => apply(true, false));
         panel.querySelector('[data-reset]')?.addEventListener('click', () => {
             search.value = '';
             chips[0]?.click();
-            apply();
+            apply(true, false);
         });
-        if (search.value) apply();
+        apply(true, false);
     });
 })();
 </script>

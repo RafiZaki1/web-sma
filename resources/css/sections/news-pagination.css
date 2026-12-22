@@ -1,5 +1,6 @@
-/* Pagination daftar berita saat jumlah berita > 20 (20 berita per halaman) */
-.news-grid {
+/* Pagination daftar berita & kartu guru saat jumlah data > 20 (20 item per halaman) */
+.news-grid,
+.guru-grid {
   overflow-anchor: none;
 }
 

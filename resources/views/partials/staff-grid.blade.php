@@ -12,7 +12,7 @@
             $idLabel = $t->nip ? 'NIP' : 'STATUS';
             $idValue = $t->nip ?: $band;
         @endphp
-        <li class="guru-item" data-search="{{ \Illuminate\Support\Str::lower($t->name.' '.$t->role) }}" data-subject="{{ \Illuminate\Support\Str::lower($subjectOf($t->role)) }}">
+        <li class="guru-item" data-search="{{ \Illuminate\Support\Str::lower($t->name.' '.$t->role) }}" data-subject="{{ \Illuminate\Support\Str::lower($subjectOf($t->role)) }}" @if($loop->index >= 20) hidden @endif>
             <article class="idcard" aria-label="{{ $t->name }}, {{ $t->role }}{{ $t->is_sample ? ' (data contoh)' : '' }}">
                 <span class="idcard-inner">
                     <span class="idcard-face idcard-front">
@@ -64,6 +64,9 @@
         </li>
     @endforeach
 </ul>
+<nav class="news-pagination" data-staff-pagination aria-label="Halaman {{ strtolower($band) }}" @if($people->count() <= 20) hidden @endif>
+    <div class="news-pagination-btns" data-staff-pagination-btns></div>
+</nav>
 <div class="empty-state guru-empty" hidden>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <p><b>Tidak ada yang cocok dengan pencarian.</b> Coba kata kunci lain atau <button type="button" class="link-btn" data-reset>tampilkan semua</button>.</p>

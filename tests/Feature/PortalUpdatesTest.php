@@ -257,4 +257,32 @@ class PortalUpdatesTest extends TestCase
             ->assertSee($expectedGreet)
             ->assertSee('WIB');
     }
+
+    public function test_guru_and_tendik_limit_initial_visible_cards_to_twenty_with_pagination(): void
+    {
+        for ($i = 1; $i <= 25; $i++) {
+            Teacher::create([
+                'name' => sprintf('Pendidik %02d', $i),
+                'role' => 'Guru Matematika',
+                'staff_type' => 'pendidik',
+                'is_active' => true,
+                'sort_order' => $i,
+            ]);
+            Teacher::create([
+                'name' => sprintf('Tendik %02d', $i),
+                'role' => 'Staf TU',
+                'staff_type' => 'tendik',
+                'is_active' => true,
+                'sort_order' => $i,
+            ]);
+        }
+
+        $html = $this->get('/guru')->assertOk()
+            ->assertSee('Pendidik 20')
+            ->assertSee('Tendik 20')
+            ->assertSee('data-staff-pagination', false)
+            ->getContent();
+
+        $this->assertSame(10, preg_match_all('/<li class="guru-item"[^>]*\bhidden\b/', $html));
+    }
 }
